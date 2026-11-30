@@ -30,6 +30,12 @@ for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))
   for (const tag of new Set(data.tags || [])) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
 }
 
+// Topic pages with a curated reading path last changed when their guide text did.
+const readingGuideSource = readFileSync(new URL('./src/data/topic-reading.ts', import.meta.url), 'utf8');
+for (const [, tag] of readingGuideSource.matchAll(/^  '?([a-z0-9-]+)'?: \{/gm)) {
+  editorialDates.set('https://nomadtaxhelp.com/blog/tag/' + tag, '2026-11-25');
+}
+
 export default defineConfig({
   site: 'https://nomadtaxhelp.com',
   base: '/blog',

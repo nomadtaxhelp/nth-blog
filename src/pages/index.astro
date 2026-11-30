@@ -2,6 +2,8 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import { felix } from '../data/felix';
 import { getCollection } from 'astro:content';
+import { readingGuides } from '../data/topic-reading';
+import { navigationOnly } from '../data/archive-policy.mjs';
 
 const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 const sortedPosts = allPosts
@@ -55,6 +57,11 @@ const jsonLd = {
   ],
 };
 
+const tagCounts = new Map<string, number>();
+for (const post of sortedPosts) for (const tag of new Set(post.data.tags)) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+const readingPaths = Object.entries(readingGuides)
+  .filter(([tag]) => tagCounts.has(tag) && !navigationOnly(tag, tagCounts.get(tag)))
+  .map(([tag, guide]) => ({ href: `/blog/tag/${tag}`, title: guide.title }));
 const featured = sortedPosts.find(p => p.data.slug.includes('requirements')) || sortedPosts[0];
 const category = (p: typeof sortedPosts[number]) => /bank|ueno|llc|crypto/.test(p.data.slug) ? 'Money & business' : /-vs-|best-tax-residency|portugal|europe/.test(p.data.slug) ? 'Comparisons & tax exit' : 'Paraguay residency';
 ---
@@ -71,6 +78,7 @@ const category = (p: typeof sortedPosts[number]) => /bank|ueno|llc|crypto/.test(
    <p id="guide-count" class="library-count" aria-live="polite">{sortedPosts.length} guides</p>
    <div class="library-grid">{sortedPosts.map((post,i)=><article class="library-guide" data-category={category(post)} data-search={`${post.data.title} ${post.data.description}`.toLowerCase()}><div class="library-guide-top"><span>{category(post)}</span><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span></div><h3><a href={`/blog/posts/${post.data.slug}`}>{post.data.title}</a></h3><p>{post.data.description}</p><div class="library-guide-bottom"><span>Updated {new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(post.data.updatedDate||post.data.publishDate)}</span><a href={`/blog/posts/${post.data.slug}`} aria-label={`Read ${post.data.title}`}><span aria-hidden="true">↗</span></a></div></article>)}</div>
    <p id="guide-empty" hidden>No matching guides. Try “residency”, “banking” or “tax”.</p>
+   <nav class="library-topics" aria-label="Reading paths by topic" style="margin-top:48px"><p class="library-eyebrow" style="margin-bottom:14px">READING PATHS BY TOPIC</p><ul style="display:flex;flex-wrap:wrap;gap:9px;list-style:none;padding:0;margin:0">{readingPaths.map(path => <li><a href={path.href} style="display:inline-block;border:1px solid #c4d1c8;padding:10px 16px;border-radius:4px;font-size:12px;line-height:1.4;color:#245747">{path.title}</a></li>)}</ul></nav>
   </section>
   <section class="library-service"><div><p class="library-eyebrow">FROM RESEARCH TO REALITY</p><h2>Have our team handle<br /><em>your Paraguay setup.</em></h2><p>If you want help preparing the paperwork, attending appointments in Asunción and organising the first year of filings, book a 40-minute consultation with an expert for $67 and tell us where you live and how you earn. The expert will walk you through what the team can handle and what you need to do in person.</p></div><a class="library-button" href={calLink}>Book your consultation for $67 <span aria-hidden="true">↗</span></a></section>
  </div>
