@@ -7,6 +7,7 @@ import vercel from '@astrojs/vercel';
 import { readdirSync, readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 import { navigationOnly } from './src/data/archive-policy.mjs';
+import indexNow from './src/integrations/indexnow.mjs';
 
 // Keep sitemap dates tied to each page's editorial update, not each deployment.
 const editorialDates = new Map([
@@ -46,7 +47,7 @@ export default defineConfig({
       return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag, tagCounts.get(tag));
     },
     serialize: (item) => ({ ...item, ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
-  })],
+  }), indexNow()],
   vite: {
     plugins: [tailwindcss()],
   },
