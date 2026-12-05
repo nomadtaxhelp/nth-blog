@@ -25,7 +25,7 @@ const tagCounts = new Map();
 for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))) {
   if (!name.endsWith('.mdx')) continue;
   const source = readFileSync(new URL('./src/content/posts/' + name, import.meta.url), 'utf8');
-  const data = yaml.load(source.split('---')[1], { schema: yaml.JSON_SCHEMA });
+  const data = yaml.load(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1], { schema: yaml.JSON_SCHEMA });
   if (data.draft) continue;
   editorialDates.set('https://nomadtaxhelp.com/blog/posts/' + data.slug, data.updatedDate || data.publishDate);
   for (const tag of new Set(data.tags || [])) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
