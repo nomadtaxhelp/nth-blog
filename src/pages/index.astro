@@ -66,7 +66,7 @@ const featured = sortedPosts.find(p => p.data.slug.includes('requirements')) || 
 const category = (p: typeof sortedPosts[number]) => /bank|ueno|llc|crypto/.test(p.data.slug) ? 'Money & business' : /-vs-|best-tax-residency|portugal|europe/.test(p.data.slug) ? 'Comparisons & tax exit' : 'Paraguay residency';
 ---
 
-<BaseLayout editorial title="Paraguay Residency & Tax Guides | Nomad Tax Help" description="Understand Paraguay residency, banking, tax and your options abroad. Practical guides from Felix and the Nomad Tax Help team." jsonLd={jsonLd}>
+<BaseLayout editorial title="Paraguay Residency & Tax Guides | Nomad Tax Help" description="Understand Paraguay residency, banking, tax and your options abroad. Practical, sourced guides from Felix and the Nomad Tax Help team for digital nomads." jsonLd={jsonLd}>
  <Fragment slot="head"><link rel="stylesheet" href="/blog/library.css" /></Fragment>
  <header class="library-header"><a class="library-brand" href="/">Nomad Tax Help<span>RESIDENCY · TAX · FREEDOM</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="#guides" aria-current="page">Guides</a><a href="/blog/about">Our team</a><a class="library-button" href={calLink}>Book your consultation for $67 <span aria-hidden="true">↗</span></a></nav></header>
  <div class="library-main">
