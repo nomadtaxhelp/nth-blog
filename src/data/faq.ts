@@ -215,7 +215,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: 'What do the $7 masterclass and the $67 consultation each include?',
-        a: "The $7 masterclass is self-study training that walks you through the residency steps. The $67 consultation is a private 40-minute call with a Paraguay residency expert about your own plan, and it includes the masterclass. If you are considering our managed setup, you discuss it in that same consultation. Premium+ is our $5,950 managed service.",
+        a: "The $7 masterclass is self-study training that walks you through the residency steps. The $67 consultation is a private 40-minute call with a Paraguay residency expert about your own plan, and it includes the masterclass. If you are considering our managed setup, you can apply for a free service consultation instead, which is a separate call. Premium+ is our $5,950 managed service.",
       },
       {
         q: "Why don't you serve US citizens?",
