@@ -42,7 +42,8 @@ const posthogScript = String.raw`<script id="nth-posthog">${POSTHOG_SNIPPET}</sc
 
 // Conversion event tracking — fires named events for clarity_call_click (kept as
 // the event name; it now means a click to the $67 consultation at /call) and
-// health_check_click so the PostHog funnel can show "page view -> CTA click"
+// free_consultation_click (a click to the free service consultation application at
+// /application, a separate free call) and health_check_click so the PostHog funnel can show "page view -> CTA click"
 // without having to filter by element selector. Location property tells you
 // WHERE on the page the user converted (header, footer, sidebar, exit-intent,
 // inline-cta, hero, etc.) so we can iterate on which placements work best.
@@ -59,6 +60,8 @@ document.addEventListener("click", function(e) {
                  "hero-or-page";
   if (/nomadtaxhelp\.com\/call(?:[?#]|$)/.test(href)) {
     posthog.capture("clarity_call_click", { location: location, page: path });
+  } else if (/nomadtaxhelp\.com\/application(?:[?#/]|$)/.test(href)) {
+    posthog.capture("free_consultation_click", { location: location, page: path });
   } else if (href.indexOf("nomadtaxhelp.com/health-check") !== -1) {
     posthog.capture("health_check_click", { location: location, page: path });
   }
