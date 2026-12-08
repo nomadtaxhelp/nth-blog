@@ -59,6 +59,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'digital-nomad-taxes': 'Start here if clients, employers and bank accounts are spread across countries.',
       'paraguay-digital-nomad-visa': 'Read this if you are looking for a Paraguayan visa for remote workers and want to understand the available residence route.',
       'paraguay-vs-georgia-tax-residency': 'Compare how a plan built around spending time in Georgia differs from one using Paraguay.',
+      'remote-worker-take-home-pay-by-country': 'Compare take-home pay on a US$100,000 salary across 34 countries.',
     },
   },
   dubai: {
@@ -176,6 +177,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-residency-requirements': 'Prepare a checklist based on nationality and previous places of residence.',
       'paraguay-residency-days-and-timeline': 'Separate the appointment trip from the later processing stages.',
       'paraguay-residency-diy-vs-agency': 'Decide who will check the documents and follow up after submission.',
+      'paraguay-residency-with-children': 'Check what each child needs if your family is moving with you.',
     },
   },
   'nomad-tax': {
@@ -194,6 +196,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-tax-residency-guide': 'See the route from initial preparation through later registrations.',
       'paraguay-tax-residency-cost-2026': 'Estimate the initial and continuing cost for your own route.',
       'paraguay-residency-ruc-tax-certificate': 'Identify what each document can demonstrate when someone asks for proof.',
+      'paraguay-residency-vs-citizenship': 'See how residency, permanent residence and citizenship differ.',
     },
   },
   'territorial-tax': {
@@ -212,6 +215,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-residency-us-llc': 'Review ownership, US filings and how your activity affects the analysis.',
       'paraguay-residency-banking': 'Check what the bank needs from the business and its owners.',
       'paraguay-foreign-income-tax': 'Trace the income separately from the location of the account.',
+      'foreign-owned-us-llc-first-year-filings': 'Follow the first-year IRS filings, including Form 5472, for a foreign-owned LLC.',
     },
   },
   visa: {
@@ -221,6 +225,8 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-digital-nomad-visa': 'Understand the difference between a visitor stay and an ordinary residence application.',
       'paraguay-residency-requirements': 'Check the documents for your route before making travel arrangements.',
       'maintaining-paraguay-residency': 'Plan for absence rules and the later permanent-residency stage.',
+      'paraguay-permanent-residency': 'Check the deadline on your temporary card and what the permanent application asks for.',
+      'paraguay-residency-by-investment': 'See who the Investor Pass fits and how it compares with the ordinary route.',
     },
   },
 };
