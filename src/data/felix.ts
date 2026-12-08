@@ -47,7 +47,7 @@ export const organization = {
   ],
   sameAs: [
     'https://www.instagram.com/nomadtaxhelp_/',
-    'https://www.facebook.com/993032817220040',
+    'https://www.facebook.com/profile.php?id=61584571485302',
     'https://www.linkedin.com/company/nomad-tax-help/',
   ],
 };
