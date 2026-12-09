@@ -32,6 +32,9 @@ export const felix = {
 export const organization = {
   name: 'Nomad Tax Help',
   legalName: 'Nomad Help LLC',
+  alternateName: 'NomadTaxHelp',
+  disambiguatingDescription:
+    'Nomad Tax Help (nomadtaxhelp.com) is an education and facilitation company for Paraguay residency, co-founded by Felix Yanez-Bowker. It is not a tax or legal adviser and works with licensed partners on the ground.',
   url: 'https://nomadtaxhelp.com',
   logo: 'https://nomadtaxhelp.com/nomad-tax-help-icon.svg',
   description:
