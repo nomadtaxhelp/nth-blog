@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import bankingTranscript from '../../public/videos/felix-paraguay-banking-20261111.txt?raw';
+import bankingTranscript from '../../public/videos/felix-paraguay-banking-20261210.txt?raw';
 
 export function articleMarkdown(post: CollectionEntry<'posts'>): string {
   const { data, body } = post;
@@ -41,7 +41,8 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
     `**Category:** ${data.category}`,
   ];
   if (data.video) {
-    frontmatterLines.push(`**Video:** [${data.video.title}](${data.video.contentUrl})`, `**Captions:** ${data.video.captions}`);
+    if (data.video.youtubeId) frontmatterLines.push(`**Video:** [${data.video.title}](https://www.youtube.com/watch?v=${data.video.youtubeId})`);
+    else frontmatterLines.push(`**Video:** [${data.video.title}](${data.video.contentUrl})`, `**Captions:** ${data.video.captions}`);
   }
   if (data.tags?.length) {
     frontmatterLines.push(`**Tags:** ${data.tags.join(', ')}`);

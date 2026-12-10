@@ -15,16 +15,23 @@ const posts = defineCollection({
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
     readingTime: z.number().optional(),
+    // A film is either our own file (contentUrl + captions) or a YouTube film (youtubeId), shown with a
+    // click-to-load player and its chapter list.
     video: z.object({
       title: z.string(),
       description: z.string(),
-      contentUrl: z.string().url(),
+      contentUrl: z.string().url().optional(),
+      youtubeId: z.string().regex(/^[\w-]{11}$/).optional(),
       poster: z.string().url(),
-      captions: z.string().url(),
+      captions: z.string().url().optional(),
       visualGuide: z.boolean().optional(),
       uploadDate: z.coerce.date(),
-      duration: z.string(),
-    }).optional(),
+      duration: z.string().regex(/^PT(\d+M)?(\d+S)?$/),
+      chapters: z.array(z.object({ start: z.number().int().nonnegative(), title: z.string() })).optional(),
+      note: z.string().optional(),
+    }).refine((video) => Boolean(video.youtubeId) !== Boolean(video.contentUrl), 'a video is either a YouTube film or our own file')
+      .refine((video) => Boolean(video.youtubeId) || Boolean(video.captions), 'our own file needs captions')
+      .optional(),
     answerCapsule: z.string().optional(),
     sources: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
     faqItems: z

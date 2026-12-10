@@ -100,7 +100,9 @@ const jsonLd = {
       thumbnailUrl: [data.video.poster],
       uploadDate: data.video.uploadDate.toISOString(),
       duration: data.video.duration,
-      contentUrl: data.video.contentUrl,
+      ...(data.video.youtubeId
+        ? { embedUrl: `https://www.youtube.com/embed/${data.video.youtubeId}`, sameAs: `https://www.youtube.com/watch?v=${data.video.youtubeId}` }
+        : { contentUrl: data.video.contentUrl }),
       mainEntityOfPage: canonicalUrl,
       inLanguage: 'en',
       isAccessibleForFree: true,

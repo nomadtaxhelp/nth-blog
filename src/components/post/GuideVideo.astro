@@ -2,21 +2,88 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props { video: NonNullable<CollectionEntry<'posts'>['data']['video']> }
 const { video } = Astro.props;
+// A YouTube film shows our own preview image and loads YouTube's no-cookie player only when the reader presses play
+// (or a chapter); without scripts both are plain links to the film on YouTube.
+const youtube = video.youtubeId ? `https://www.youtube.com/watch?v=${video.youtubeId}` : undefined;
+const [, minutes = '0', seconds = '0'] = video.duration.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/) ?? [];
+const length = [Number(minutes) && `${minutes} minute${minutes === '1' ? '' : 's'}`, Number(seconds) && `${seconds} second${seconds === '1' ? '' : 's'}`].filter(Boolean).join(', ');
+const clock = (start: number) => `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')}`;
 ---
+{youtube ? (
+<figure class="guide-video youtube-film" data-youtube={video.youtubeId}>
+  <div class="youtube-frame">
+    <a class="youtube-launch" href={youtube} aria-label={`Play the film: ${video.title}`}>
+      <img src={new URL(video.poster).pathname} alt="" width="1280" height="720" decoding="async" />
+      <span class="youtube-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#123e32"/><path d="m45 24-18-10.4v20.8L45 24Z" fill="#fff"/></svg></span>
+    </a>
+  </div>
+  <figcaption><strong>{video.title}</strong><span>{length} · Plays from YouTube when you press play</span></figcaption>
+  {video.chapters && video.chapters.length > 0 && (
+    <div class="youtube-chapters">
+      <p>What Felix covers in the film</p>
+      <ol>{video.chapters.map(({ start, title }) => (
+        <li><a href={`${youtube}&t=${start}s`} data-start={start}><time datetime={`PT${start}S`}>{clock(start)}</time> {title}</a></li>
+      ))}</ol>
+    </div>
+  )}
+  {video.note && <p class="recording-note">{video.note}</p>}
+</figure>
+) : (
 <figure class="guide-video" class:list={{ visual: video.visualGuide }}>
   <video controls playsinline preload="none" poster={video.poster} aria-label={video.title} width={video.visualGuide ? 960 : 1920} height={video.visualGuide ? 720 : 1080}>
     <source src={video.contentUrl} type="video/mp4" />
     <track kind="captions" src={video.captions} srclang="en" label="English" />
     <a href={video.contentUrl}>Download {video.title}</a>
   </video>
-  <figcaption><strong>{video.visualGuide ? video.title : "Watch Felix explain the setup"}</strong><span>{video.visualGuide ? "48 seconds · Silent visual guide" : "6½ minutes · English subtitles included"}</span></figcaption>
-  {!video.visualGuide && <p class="recording-note">The recording describes deposit protection broadly. Coverage depends on the bank, account and scheme limits; the guide below explains those limits and distinguishes personal from business account eligibility.</p>}
+  <figcaption><strong>{video.visualGuide ? video.title : "Watch Felix explain the setup"}</strong><span>{video.visualGuide ? "48 seconds · Silent visual guide" : `${length} · English subtitles included`}</span></figcaption>
+  {video.note && <p class="recording-note">{video.note}</p>}
 </figure>
+)}
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('figure.youtube-film')) {
+    const id = figure.dataset.youtube;
+    const frame = figure.querySelector('.youtube-frame');
+    const title = figure.querySelector('figcaption strong')?.textContent ?? 'Felix, Nomad Tax Help';
+    const play = (start: number) => {
+      if (!id || !frame) return;
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${start}`;
+      player.title = title;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      frame.replaceChildren(player);
+      player.focus();
+    };
+    figure.addEventListener('click', (event) => {
+      const mouse = event as MouseEvent;
+      if (mouse.ctrlKey || mouse.metaKey || mouse.shiftKey || mouse.altKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a.youtube-launch, .youtube-chapters a');
+      if (!link) return;
+      event.preventDefault();
+      play(Number(link.dataset.start ?? 0));
+    });
+  }
+</script>
 <style>
 .guide-video { margin: 0 0 2rem; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #102c22; border: 1px solid #90a89b; border-radius: 12px; }
 .visual video { aspect-ratio: 4/3; }
+.youtube-frame { position: relative; aspect-ratio: 16/9; background: #102c22; border: 1px solid #90a89b; border-radius: 12px; overflow: hidden; }
+.youtube-frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.youtube-launch { display: block; position: absolute; inset: 0; }
+.youtube-launch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.youtube-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 0; opacity: .92; transition: opacity .15s; }
+.youtube-launch:hover .youtube-play, .youtube-launch:focus-visible .youtube-play { opacity: 1; }
+.youtube-launch:focus-visible { outline: 3px solid #e8b04a; outline-offset: -3px; }
 figcaption { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; padding: .85rem 0; color: #173d2c; font-size: .9rem; }
 figcaption span { color: #476254; }
+/* The film block takes its text colour from where it sits (the light article top, or the dark banking-guide hero). */
+.youtube-film figcaption, .youtube-film figcaption span { color: inherit; }
+.youtube-film figcaption span { opacity: .8; }
+.youtube-chapters { font-size: .9rem; }
+.youtube-chapters p { font-weight: 600; margin: 0 0 .4rem; }
+.youtube-chapters ol { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .3rem 1.25rem; }
+.youtube-chapters a { text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+.youtube-chapters time { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: .4em; }
 .recording-note { border-left: 2px solid #8da396; padding-left: .85rem; font-size: .82rem; line-height: 1.6; color: #476254; }
 </style>
