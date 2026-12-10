@@ -1,7 +1,8 @@
 // 10 Dec 2026: every built blog page (the bare 404 included) carries Microsoft Clarity (project ximurz2gm0, the same
 // project as the rest of nomadtaxhelp.com) and the Google tag (the Google Tag Manager container GTM-NHKKVFGJ of the
 // Google Ads account), each once, in the head, Google's install code first; and the blog's Content-Security-Policy
-// (vercel.json) lets both load and send. Run after `npm run build`: node scripts/check-tracking-tags.mjs (exits 1 on
+// (vercel.json) lets both load and send. The live check of 10 Dec 2026 saw the container's Google Ads tag load its
+// remarketing script from googleads.g.doubleclick.net, which Google's CSP list does not name for script-src. Run after `npm run build`: node scripts/check-tracking-tags.mjs (exits 1 on
 // any failure).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -31,9 +32,9 @@ const csp = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8')).hea
   .flatMap((rule) => rule.headers).find((header) => header.key === 'Content-Security-Policy')?.value || '';
 const directive = (name) => (csp.split(';').map((part) => part.trim()).find((part) => part.startsWith(`${name} `)) || '').split(/\s+/);
 const needs = {
-  'script-src': ['https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://www.google.com', 'https://*.clarity.ms', 'https://c.bing.com'],
+  'script-src': ['https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://www.google.com', 'https://googleads.g.doubleclick.net', 'https://*.clarity.ms', 'https://c.bing.com'],
   'connect-src': ['https://www.googletagmanager.com', 'https://www.google.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://pagead2.googlesyndication.com', 'https://ad.doubleclick.net', 'https://*.google-analytics.com', 'https://*.clarity.ms', 'https://c.bing.com'],
-  'frame-src': ['https://www.googletagmanager.com'],
+  'frame-src': ['https://www.googletagmanager.com', 'https://td.doubleclick.net'],
 };
 for (const [name, hosts] of Object.entries(needs)) for (const host of hosts) if (!directive(name).includes(host)) problems.push(`CSP ${name} lacks ${host}`);
 if (!directive('img-src').includes('https:')) problems.push('CSP img-src no longer allows https:');
