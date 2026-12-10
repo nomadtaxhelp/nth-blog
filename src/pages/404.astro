@@ -25,6 +25,9 @@
   <script is:inline type="text/javascript">
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      // Everyone is recorded as one visit across pages, wherever they are (Fran, 17 Nov 2026: tracking on for everyone).
+      // Without this Clarity treats visitors from the EEA, UK and Switzerland as not consenting: no cookie, each page its own recording.
+      c[a]("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window, document, "clarity", "script", "ximurz2gm0");
