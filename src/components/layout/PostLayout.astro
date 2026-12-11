@@ -26,6 +26,8 @@ const { post, headings, relatedPosts = [] } = Astro.props;
 const { data } = post;
 const relatedTopics = Object.entries(readingGuides).filter(([, guide]) => Object.keys(guide.articles)[0] === data.slug);
 const isBankingGuide = data.slug === "paraguay-residency-after-ueno";
+// A film's length in seconds, from its ISO duration (PT4M39S), as the video sitemap reads it.
+const videoSeconds = (duration: string) => { const [, m = '0', sec = '0'] = duration.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/) ?? []; return Number(m) * 60 + Number(sec); };
 
 const categoryLabels: Record<string, string> = {
   'paraguay': 'Paraguay',
@@ -103,6 +105,17 @@ const jsonLd = {
       ...(data.video.youtubeId
         ? { embedUrl: `https://www.youtube.com/embed/${data.video.youtubeId}`, sameAs: `https://www.youtube.com/watch?v=${data.video.youtubeId}` }
         : { contentUrl: data.video.contentUrl }),
+      // 11 Dec 2026: the chapter list under a YouTube film is also marked up as Clips (Google's key-moments markup),
+      // each pointing at that moment of the film on YouTube, as the visible chapter links do.
+      ...(data.video.youtubeId && data.video.chapters?.length ? {
+        hasPart: data.video.chapters.map(({ start, title }, index, chapters) => ({
+          '@type': 'Clip',
+          name: title,
+          startOffset: start,
+          endOffset: chapters[index + 1]?.start ?? videoSeconds(data.video!.duration),
+          url: `https://www.youtube.com/watch?v=${data.video!.youtubeId}&t=${start}s`,
+        })),
+      } : {}),
       mainEntityOfPage: canonicalUrl,
       inLanguage: 'en',
       isAccessibleForFree: true,
