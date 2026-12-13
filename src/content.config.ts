@@ -33,6 +33,7 @@ const posts = defineCollection({
       .refine((video) => Boolean(video.youtubeId) || Boolean(video.captions), 'our own file needs captions')
       .optional(),
     answerCapsule: z.string().optional(),
+    dataset: z.object({ name: z.string(), description: z.string(), temporalCoverage: z.string() }).optional(),
     sources: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
     faqItems: z
       .array(

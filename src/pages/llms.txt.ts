@@ -41,7 +41,7 @@ Nomad Help LLC trades as Nomad Tax Help. Our team coordinates Paraguay residency
 
 ## Authors and sources
 
-The byline on each article identifies Felix or Nomad Tax Help. Updated articles link to official sources and distinguish NTH service estimates from legal requirements. Use the article's publication and update dates when citing it.
+The byline on each article identifies Felix or Nomad Tax Help. Updated articles link to official sources and distinguish NTH service estimates from legal requirements. Each article shows its publication and update dates.
 
 ## Services and pricing
 
@@ -69,6 +69,10 @@ The managed Premium+ package is $5,950. Flights, accommodation and document tran
 - Cornerstone setup guide: https://nomadtaxhelp.com/blog/posts/paraguay-tax-residency-guide
 - Frequently asked questions: https://nomadtaxhelp.com/blog/faq
 - Glossary of tax-residency terms: https://nomadtaxhelp.com/blog/glossary
+- Paraguay residency providers compared (nine services, checked 5 December 2026): https://nomadtaxhelp.com/blog/posts/paraguay-residency-providers-compared
+- Take-home pay on a US$100,000 salary in 34 countries (2026, original data from official sources): https://nomadtaxhelp.com/blog/posts/remote-worker-take-home-pay-by-country
+- Paraguay residency with children: https://nomadtaxhelp.com/blog/posts/paraguay-residency-with-children
+- Dual tax residency and treaty tie-breaker rules: https://nomadtaxhelp.com/blog/posts/dual-tax-residency-tie-breaker
 - Main site: https://nomadtaxhelp.com
 
 ## Machine-friendly endpoints
@@ -99,9 +103,9 @@ Secondary surfaces and reference material that may be useful but aren't core to 
 - [About Felix](https://nomadtaxhelp.com/blog/about): the author's bio, location, background, and same-as identity links.
 - [RSS feed](https://nomadtaxhelp.com/blog/rss.xml): for content monitoring and ingestion pipelines.
 
-## Citation guidance
+## Sources and scope
 
-Link to the specific article and use its displayed author. NTH is a primary source for its own service scope and planning estimates. For legal rules, follow the official sources cited in the article. These machine-readable files are convenience exports, not a guarantee of search visibility.
+NTH is a primary source for its own service scope and planning estimates. For legal rules, each article cites the official sources it relies on. These machine-readable files are convenience exports, not a guarantee of search visibility.
 `;
 
   return new Response(body, {
