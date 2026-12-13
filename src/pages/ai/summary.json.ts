@@ -59,7 +59,8 @@ export const GET: APIRoute = async () => {
     pricing_summary: {
       currency: 'USD',
       masterclass: { price_usd: 7, scope: 'Self-study training', url: 'https://nomadtaxhelp.com/4' },
-      residency_accelerator: { price_usd: 67, scope: 'A private 40-minute consultation with a Paraguay residency expert, with the training included; also where the managed setup is discussed', url: 'https://nomadtaxhelp.com/call' },
+      residency_accelerator: { price_usd: 67, scope: 'A private 40-minute planning call with a Paraguay residency expert, with the masterclass training included', url: 'https://nomadtaxhelp.com/call' },
+      free_service_consultation: { price_usd: 0, scope: 'A free call to discuss the managed setup; separate from the $67 Residency Accelerator', url: 'https://nomadtaxhelp.com/application' },
       premium_plus: { price_usd: 5950, scope: 'Managed Paraguay setup', url: 'https://nomadtaxhelp.com/services' },
       travel_and_accommodation: 'Separate from Premium+',
     },
@@ -91,7 +92,7 @@ export const GET: APIRoute = async () => {
       ai_training: 'allowed',
       ai_summarisation: 'allowed',
       ai_citation: 'required-with-link',
-      preferred_attribution: 'Use the author displayed on the cited article',
+      attribution: 'Each article shows its author, publication date and update date',
     },
     disclaimer:
       'Nomad Tax Help is a facilitator, not a law firm or tax adviser. Educational content only; specifics should be confirmed with a licensed professional in the relevant jurisdiction.',

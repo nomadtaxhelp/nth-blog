@@ -22,14 +22,23 @@ const editorialDates = new Map([
   ['https://nomadtaxhelp.com/blog/glossary', '2026-11-25'],
 ]);
 const tagCounts = new Map();
+const hubLatest = new Map();
 for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))) {
   if (!name.endsWith('.mdx')) continue;
   const source = readFileSync(new URL('./src/content/posts/' + name, import.meta.url), 'utf8');
   const data = yaml.load(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1], { schema: yaml.JSON_SCHEMA });
   if (data.draft) continue;
-  editorialDates.set('https://nomadtaxhelp.com/blog/posts/' + data.slug, data.updatedDate || data.publishDate);
+  const postDate = String(data.updatedDate || data.publishDate);
+  editorialDates.set('https://nomadtaxhelp.com/blog/posts/' + data.slug, postDate);
+  // Hub pages list posts, so they change when their newest post does.
+  const hubs = ['https://nomadtaxhelp.com/blog/', 'https://nomadtaxhelp.com/blog/posts'];
+  if (data.category) hubs.push('https://nomadtaxhelp.com/blog/category/' + data.category);
+  for (const hub of hubs) if (!hubLatest.has(hub) || postDate > hubLatest.get(hub)) hubLatest.set(hub, postDate);
   for (const tag of new Set(data.tags || [])) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
 }
+
+for (const [hub, date] of hubLatest) editorialDates.set(hub, date);
+editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-11-25');
 
 // Topic pages with a curated reading path last changed when their guide text did.
 const readingGuideSource = readFileSync(new URL('./src/data/topic-reading.ts', import.meta.url), 'utf8');

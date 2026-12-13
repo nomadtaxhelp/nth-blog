@@ -129,6 +129,20 @@ const jsonLd = {
         { '@type': 'ListItem', position: 3, name: data.title },
       ],
     },
+    ...(data.dataset
+      ? [{
+          '@type': 'Dataset',
+          '@id': `${canonicalUrl}#dataset`,
+          name: data.dataset.name,
+          description: data.dataset.description,
+          temporalCoverage: data.dataset.temporalCoverage,
+          creator: publisherOrg,
+          isBasedOn: data.sources.map((source: { url: string }) => source.url),
+          url: canonicalUrl,
+          isAccessibleForFree: true,
+          inLanguage: 'en',
+        }]
+      : []),
     ...(data.faqItems && data.faqItems.length > 0
       ? [{
           '@type': 'FAQPage',
