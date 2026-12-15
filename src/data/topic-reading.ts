@@ -33,6 +33,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'leaving-the-uk-tax-checklist': 'Use the UK checklist to record departure, subsequent visits and workdays.',
       'can-digital-nomads-be-tax-resident-nowhere': 'See what changes if you keep travelling instead of settling immediately.',
       'bank-tax-residency-self-certification-paraguay': 'Match the answer about your tax residence to what a bank asks you to declare.',
+      'uk-split-year-treatment-when-leaving': 'Check the three HMRC departure cases if you left the UK partway through the tax year.',
     },
   },
   cost: {
@@ -42,6 +43,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-tax-residency-cost-2026': 'Start with the government charges, service options and costs to budget for separately.',
       'paraguay-residency-days-and-timeline': 'Work out when you would travel and where waiting for a document could affect your travel budget.',
       'paraguay-residency-diy-vs-agency': 'Compare what you would arrange yourself with the work included in a managed service.',
+      'paraguay-residency-providers-compared': 'See what nine providers publish on price, trips, RUC, tax certificates and banking, checked on their own sites.',
     },
   },
   crypto: {
@@ -79,6 +81,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'european-nomad-tax-playbook': 'Start with the evidence you need to understand your current position.',
       'portugal-nhr-replacement-2026': 'Read this if Portugal features in your plans, particularly if you have seen older advice about NHR.',
       'paraguay-tax-residency-guide': 'Follow the Paraguay process if you are also considering a base outside Europe.',
+      'leaving-the-netherlands-tax-residency': 'Read this if you are leaving the Netherlands: BRP deregistration, the M return and what happens to a BV, AOW and Box 3.',
     },
   },
   panama: {
@@ -106,6 +109,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-tax-residency-guide': 'Follow the steps from deciding whether Paraguay fits to putting your records in order.',
       'digital-nomad-taxes': 'Start here instead if your first question is which country currently has a claim on your income.',
       'paraguay-residency-ruc-tax-certificate': 'Use this if a bank or former tax authority has asked for proof of tax residence.',
+      'dual-tax-residency-tie-breaker': 'Read this if two countries both treat you as tax resident, and see the order a treaty tie-breaker runs its tests in.',
     },
   },
   ueno: {
@@ -133,6 +137,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'best-tax-residency-digital-nomads': 'Compare several bases using the same work and travel pattern.',
       'paraguay-vs-dubai-tax-residency': 'Compare the presence, administration and costs of Paraguay and Dubai.',
       'paraguay-vs-panama-tax-residency': 'Distinguish an investment requirement from a fee or a recurring cost.',
+      'remote-worker-take-home-pay-by-country': 'Compare what a single employee on US$100,000 keeps after income tax and social security in 34 countries.',
     },
   },
   'foreign-income': {
