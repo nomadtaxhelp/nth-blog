@@ -33,5 +33,6 @@
   "portugal-nhr-replacement-2026": ["european-nomad-tax-playbook", "best-tax-residency-digital-nomads", "can-digital-nomads-be-tax-resident-nowhere"],
   "remote-worker-take-home-pay-by-country": ["best-tax-residency-digital-nomads", "digital-nomad-taxes", "european-nomad-tax-playbook"],
   "uk-split-year-treatment-when-leaving": ["leaving-the-uk-tax-checklist", "uk-to-paraguay-tax-residency", "can-digital-nomads-be-tax-resident-nowhere"],
+  "uk-statutory-residence-test": ["leaving-the-uk-tax-checklist", "uk-split-year-treatment-when-leaving", "dual-tax-residency-tie-breaker"],
   "uk-to-paraguay-tax-residency": ["uk-split-year-treatment-when-leaving", "paraguay-residency-uk-documents", "paraguay-foreign-income-tax"]
 }

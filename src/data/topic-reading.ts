@@ -20,6 +20,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
     articles: {
       'leaving-the-uk-tax-checklist': 'Start here for your departure date, HMRC notification and records of UK income.',
       'uk-split-year-treatment-when-leaving': 'Check the three departure cases if you moved during the tax year.',
+      'uk-statutory-residence-test': 'Work through the residence tests and the UK ties table for each tax year.',
       'uk-to-paraguay-tax-residency': 'Use the worked timeline if you intend to keep running a UK limited company.',
       'paraguay-residency-uk-documents': 'Prepare your UK police record, birth certificate and apostilles before the Paraguay trip.',
     },
