@@ -30,9 +30,10 @@ const clock = (start: number) => `${Math.floor(start / 60)}:${String(start % 60)
 </figure>
 ) : (
 <figure class="guide-video" class:list={{ visual: video.visualGuide }}>
-  <video controls playsinline preload="none" poster={video.poster} aria-label={video.title} width={video.visualGuide ? 960 : 1920} height={video.visualGuide ? 720 : 1080}>
+  {/* 15 Dec 2026: the English captions are added by script once the film is open (data-captions, script below), never
+      as a <track src>: such a track makes some iPhones on iOS 27 refuse the whole film (src/lib/scriptTextTrack.ts). */}
+  <video controls playsinline preload="none" poster={video.poster} aria-label={video.title} width={video.visualGuide ? 960 : 1920} height={video.visualGuide ? 720 : 1080} data-captions={video.captions}>
     <source src={video.contentUrl} type="video/mp4" />
-    <track kind="captions" src={video.captions} srclang="en" label="English" />
     <a href={video.contentUrl}>Download {video.title}</a>
   </video>
   <figcaption><strong>{video.visualGuide ? video.title : "Watch Felix explain the setup"}</strong><span>{video.visualGuide ? "48 seconds · Silent visual guide" : `${length} · English subtitles included`}</span></figcaption>
@@ -40,6 +41,11 @@ const clock = (start: number) => `${Math.floor(start / 60)}:${String(start % 60)
 </figure>
 )}
 <script>
+  import { captionsByScript } from '../../lib/scriptTextTrack';
+  import { installFilmGuard } from '../../lib/filmGuard';
+  // Our own film: its captions by script once it is open, and a message with "Try again" if it fails or stops loading.
+  for (const film of document.querySelectorAll<HTMLVideoElement>('figure.guide-video video[data-captions]')) captionsByScript(film, film.dataset.captions!);
+  if (document.querySelector('figure.guide-video video')) installFilmGuard(document);
   for (const figure of document.querySelectorAll<HTMLElement>('figure.youtube-film')) {
     const id = figure.dataset.youtube;
     const frame = figure.querySelector('.youtube-frame');
