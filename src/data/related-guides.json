@@ -11,7 +11,7 @@
   "leaving-the-uk-tax-checklist": ["uk-split-year-treatment-when-leaving", "uk-to-paraguay-tax-residency", "paraguay-residency-uk-documents"],
   "maintaining-paraguay-residency": ["paraguay-permanent-residency", "paraguay-residency-days-and-timeline", "paraguay-residency-ruc-tax-certificate"],
   "paraguay-crypto-tax-residency": ["paraguay-foreign-income-tax", "bank-tax-residency-self-certification-paraguay", "paraguay-residency-banking"],
-  "paraguay-digital-nomad-visa": ["paraguay-residency-requirements", "digital-nomad-taxes", "paraguay-residency-by-investment"],
+  "paraguay-digital-nomad-visa": ["paraguay-residency-requirements", "paraguay-residency-with-children", "paraguay-residency-by-investment"],
   "paraguay-foreign-income-tax": ["paraguay-crypto-tax-residency", "paraguay-residency-us-llc", "paraguay-tax-residency-guide"],
   "paraguay-permanent-residency": ["maintaining-paraguay-residency", "paraguay-residency-vs-citizenship", "paraguay-residency-days-and-timeline"],
   "paraguay-residency-after-ueno": ["paraguay-residency-banking", "bank-tax-residency-self-certification-paraguay", "paraguay-residency-us-llc"],
@@ -22,7 +22,7 @@
   "paraguay-residency-providers-compared": ["choose-paraguay-residency-agency", "paraguay-residency-diy-vs-agency", "paraguay-tax-residency-cost-2026"],
   "paraguay-residency-requirements": ["paraguay-residency-days-and-timeline", "paraguay-residency-uk-documents", "paraguay-permanent-residency"],
   "paraguay-residency-ruc-tax-certificate": ["bank-tax-residency-self-certification-paraguay", "paraguay-tax-residency-guide", "maintaining-paraguay-residency"],
-  "paraguay-residency-uk-documents": ["paraguay-residency-requirements", "paraguay-residency-days-and-timeline", "leaving-the-uk-tax-checklist"],
+  "paraguay-residency-uk-documents": ["paraguay-residency-requirements", "paraguay-residency-client-timelines", "leaving-the-uk-tax-checklist"],
   "paraguay-residency-us-llc": ["foreign-owned-us-llc-first-year-filings", "paraguay-residency-banking", "paraguay-foreign-income-tax"],
   "paraguay-residency-vs-citizenship": ["paraguay-permanent-residency", "maintaining-paraguay-residency", "paraguay-residency-by-investment"],
   "paraguay-tax-residency-cost-2026": ["paraguay-residency-diy-vs-agency", "paraguay-residency-days-and-timeline", "choose-paraguay-residency-agency"],
@@ -34,5 +34,5 @@
   "remote-worker-take-home-pay-by-country": ["best-tax-residency-digital-nomads", "digital-nomad-taxes", "european-nomad-tax-playbook"],
   "uk-split-year-treatment-when-leaving": ["leaving-the-uk-tax-checklist", "uk-to-paraguay-tax-residency", "can-digital-nomads-be-tax-resident-nowhere"],
   "uk-statutory-residence-test": ["leaving-the-uk-tax-checklist", "uk-split-year-treatment-when-leaving", "dual-tax-residency-tie-breaker"],
-  "uk-to-paraguay-tax-residency": ["uk-split-year-treatment-when-leaving", "paraguay-residency-uk-documents", "paraguay-foreign-income-tax"]
+  "uk-to-paraguay-tax-residency": ["uk-split-year-treatment-when-leaving", "paraguay-residency-uk-documents", "remote-worker-take-home-pay-by-country"]
 }
