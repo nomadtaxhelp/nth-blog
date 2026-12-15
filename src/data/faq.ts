@@ -78,6 +78,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'Do I need to be a tax resident somewhere?',
         a: "Establish your position under each relevant country’s rules rather than assuming constant travel makes you non-resident everywhere. Banks may also request tax-residence information. Use an accurate, documented position that fits your actual circumstances.",
+        seeAlso: { url: '/blog/posts/can-digital-nomads-be-tax-resident-nowhere', label: 'Can a digital nomad be tax resident nowhere?' },
       },
       {
         q: "What documents prove I've actually exited?",
@@ -98,6 +99,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'Why Paraguay over Dubai?',
         a: "Compare your actual income, intended time in each country, immigration route, personal and company taxes, banking and recurring costs. Paraguay and the UAE have different rules; neither a short visit nor a company registration automatically establishes a tax-free personal position.",
+        seeAlso: { url: '/blog/posts/paraguay-vs-dubai-tax-residency', label: 'Paraguay vs Dubai tax residency compared' },
       },
       {
         q: 'Is Portugal NHR still available?',
@@ -127,6 +129,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'How long does Paraguay residency take to set up?',
         a: "NTH currently plans around 4–7 days for initial appointments. Residence approval, the cédula, RUC and fiscal certificate are separate later stages. Government processing times are not guaranteed. Confirm your route and current estimates before booking travel.",
+        seeAlso: { url: '/blog/posts/paraguay-residency-days-and-timeline', label: 'Paraguay residency timeline and visits' },
       },
       {
         q: 'What does Paraguay residency cost?',
@@ -140,6 +143,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'What documents do I need to set up?',
         a: "The ordinary temporary route includes identity and entry documents, a birth record, applicable background checks and civil-status records where relevant, plus local requirements. Authentication, translations, prior residence and nationality can change the checklist. Check the current official list before travel.",
+        seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency document checklist' },
       },
       {
         q: 'Can my home country still tax me after Paraguay residency?',
@@ -160,6 +164,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'Will European banks accept Paraguay tax residency?',
         a: "Each bank decides under its own onboarding and ongoing-review requirements. Ask what it needs for identity, address, tax residence, business activity and source of funds. No single document pack guarantees acceptance by every bank.",
+        seeAlso: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'What to give a bank that asks for your tax residence' },
       },
       {
         q: 'What is OECD CRS and how does it affect me?',
