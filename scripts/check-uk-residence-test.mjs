@@ -111,8 +111,8 @@ check('no deeming without recent residence', run({ ...newcomer, family: 'yes', a
 check('exceptional days, 60 of 61 left out', run({ midnights: 100, exceptional: 61 }).days, 40);
 
 // ---- 'Not sure' answers ----
-check('an unsure answer that cannot matter', residence({ ...none, midnights: 10, family: 'unsure' }), { status: 'not-resident', detail: null, unsure: [] });
-check('an unsure answer that decides it', residence({ ...none, midnights: 100, family: 'yes', accommodation: 'unsure' }), { status: 'depends', detail: null, unsure: ['accommodation'] });
+check('an unsure answer that cannot matter', residence({ ...none, midnights: 10, family: 'unsure' }), { status: 'not-resident', rule: 'overseas1', detail: null, unsure: [] });
+check('an unsure answer that decides it', residence({ ...none, midnights: 100, family: 'yes', accommodation: 'unsure' }), { status: 'depends', rule: null, detail: null, unsure: ['accommodation'] });
 check('only the unsure answers that matter are listed', residence({ ...none, midnights: 130, fullTimeUk: 'unsure', fullTimeAbroad: 'unsure' }).unsure, ['fullTimeUk']);
 
 console.log(`PASS: ${checks} checks, including every HMRC worked example with a day or tie result`);

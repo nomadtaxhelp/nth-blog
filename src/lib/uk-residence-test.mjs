@@ -48,8 +48,9 @@ export function residence(answers) {
     return assess(known);
   });
   if (runs.every((run) => run.resident === runs[0].resident)) {
-    return { status: runs[0].resident ? 'resident' : 'not-resident', detail: runs.length === 1 ? runs[0] : null, unsure: [] };
+    const rule = runs.every((run) => run.rule === runs[0].rule) ? runs[0].rule : null;
+    return { status: runs[0].resident ? 'resident' : 'not-resident', rule, detail: runs.length === 1 ? runs[0] : null, unsure: [] };
   }
   const matters = open.filter((_, i) => runs.some((run, n) => run.resident !== runs[n ^ (1 << i)].resident));
-  return { status: 'depends', detail: null, unsure: matters };
+  return { status: 'depends', rule: null, detail: null, unsure: matters };
 }

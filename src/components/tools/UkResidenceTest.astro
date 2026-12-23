@@ -66,7 +66,7 @@ const groups: { title: string; fields: Field[] }[] = [
     <button type="submit" disabled>Show my result</button>
   </form>
   <div class="srt-result" role="status" aria-live="polite" hidden></div>
-  <p class="srt-help">It does not cover the year someone dies, or jobs on board a vehicle, ship or aircraft that crosses the UK border. It gives the result for the whole tax year, before any split-year treatment or tax treaty. To check a result against HMRC’s own tool, use its <a href="https://www.tax.service.gov.uk/guidance/check-your-uk-residence-status">residence status checker</a>.</p>
+  <p class="srt-help">It does not cover the year someone dies, or jobs on board a vehicle, ship or aircraft that crosses the UK border. For the two earlier years it counts midnights only. It gives the result for the whole tax year, before any split-year treatment or tax treaty. To check a result against HMRC’s own tool, use its <a href="https://www.tax.service.gov.uk/guidance/check-your-uk-residence-status">residence status checker</a>.</p>
 </section>
 
 <script>
@@ -139,7 +139,7 @@ const groups: { title: string; fields: Field[] }[] = [
         return;
       }
 
-      const { status, detail, unsure } = residence(answers);
+      const { status, rule, detail, unsure } = residence(answers);
       out.dataset.state = status;
       const headline = {
         resident: 'On these answers, you would be UK resident for this tax year.',
@@ -152,23 +152,32 @@ const groups: { title: string; fields: Field[] }[] = [
         say('p', 'The result changes with these questions, which you marked “Not sure”:');
         const list = say('ul', '');
         unsure.forEach((name: string) => list.append(Object.assign(document.createElement('li'), { textContent: form.querySelector(`label[for="srt-${name}"]`)!.textContent })));
-      } else if (!detail) {
-        say('p', 'The result is the same whichever way your “Not sure” answers fall.');
       } else {
-        const { days, deemed, ignored, ties, recent, rule, residentFrom } = detail;
-        say('p', `UK days counted: ${days}.${ignored ? ` ${plural(ignored, 'night')} left out as exceptional.` : ''}${deemed ? ` ${plural(deemed, 'day')} added by the deeming rule, because you have 3 or more ties and were here on more than 30 days without staying the night.` : ''}`);
-        say('p', `UK ties counted: ${ties.length}${ties.length ? ` (${ties.map((tie: string) => tieNames[tie]).join(', ')})` : ''}.`);
+        if (detail) {
+          const { days, deemed, ignored, ties } = detail;
+          say('p', `UK days counted: ${days}.${ignored ? ` ${plural(ignored, 'night')} left out as exceptional.` : ''}${deemed ? ` ${plural(deemed, 'day')} added by the deeming rule, because you have 3 or more ties and were here on more than 30 days without staying the night.` : ''}`);
+          say('p', `UK ties counted: ${ties.length}${ties.length ? ` (${ties.map((tie: string) => tieNames[tie]).join(', ')})` : ''}.`);
+        } else {
+          say('p', 'The result is the same whichever way your “Not sure” answers fall.');
+        }
         const why = say('p', '');
+        const strong = (text: string) => why.append(Object.assign(document.createElement('strong'), { textContent: text }));
         const text = rules[rule];
         if (text) {
-          why.append(Object.assign(document.createElement('strong'), { textContent: `${text.name}: ` }), text.text);
+          strong(`${text.name}: `);
+          why.append(text.text);
           link(why, guide, `HMRC RDR3, section ${text.section}`);
-        } else {
+        } else if (detail) {
+          const { ties, residentFrom, recent } = detail;
           const limit = residentFrom === 183
-            ? `With ${plural(ties.length, 'tie')} on your record, HMRC’s table does not make you resident at any number of days. The 183-day test still does.`
+            ? `With ${plural(ties.length, 'tie')}, HMRC’s table does not make you resident at any number of days. The 183-day test still does.`
             : `With ${plural(ties.length, 'tie')}, HMRC’s table makes you resident from ${residentFrom} counted days.`;
-          why.append(Object.assign(document.createElement('strong'), { textContent: 'Sufficient ties test: ' }), `no automatic test settles it, so your ties and days decide. ${limit}`);
+          strong('Sufficient ties test: ');
+          why.append(`no automatic test settles it, so your ties and days decide. ${limit}`);
           link(why, guide, `HMRC RDR3, section 4, table ${recent ? 'A' : 'B'}`);
+        } else {
+          why.append('More than one of HMRC’s tests can lead to it, depending on those answers.');
+          link(why, guide, 'HMRC RDR3');
         }
       }
       const next = say('p', status === 'not-resident' ? 'One more trip or one more tie can change this, so keep counting to 5 April.' : 'If this is the year you leave, part of it may still be treated as non-resident.');
