@@ -12,7 +12,7 @@ const groups: { title: string; fields: Field[] }[] = [
       { name: 'midnights', label: 'Nights you were in the UK at midnight', help: 'Leave out a night spent only changing planes, if you did nothing else here.', source: 'rfig20710', number: true },
       { name: 'exceptional', label: 'How many of those nights were outside your control?', help: 'For example, a sudden serious illness stopped you leaving. No more than 60 can be left out.', source: 'rfig22220', number: true, value: 0 },
       { name: 'otherDays', label: 'Other days you were in the UK but left before midnight', help: 'Include the day you fly out.', source: 'rfig20720', number: true },
-      { name: 'ukWorkDays', label: 'Days with more than 3 hours of work in the UK', help: 'Emails and calls count as work, and so does business travel inside the UK.', source: 'rfig20770', number: true },
+      { name: 'ukWorkDays', label: 'Days with more than 3 hours of work in the UK', help: 'Business travel inside the UK and job training count as work. Unpaid voluntary work does not.', source: 'rfig20740', number: true },
     ],
   },
   {
