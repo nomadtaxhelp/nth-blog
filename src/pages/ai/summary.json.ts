@@ -87,13 +87,6 @@ export const GET: APIRoute = async () => {
       consultation: 'https://nomadtaxhelp.com/call',
       main_site: 'https://nomadtaxhelp.com',
     },
-    citation_policy: {
-      ai_search: 'allowed',
-      ai_training: 'allowed',
-      ai_summarisation: 'allowed',
-      ai_citation: 'required-with-link',
-      attribution: 'Each article shows its author, publication date and update date',
-    },
     disclaimer:
       'Nomad Tax Help is a facilitator, not a law firm or tax adviser. Educational content only; specifics should be confirmed with a licensed professional in the relevant jurisdiction.',
   };

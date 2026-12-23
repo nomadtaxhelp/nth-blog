@@ -58,11 +58,6 @@ export const GET: APIRoute = async () => {
       answer: item.a,
     })),
     total_questions: allFaqItems.length,
-    citation_policy: {
-      ai_citation: 'required-with-link',
-      preferred_attribution: 'Nomad Tax Help FAQ',
-      canonical_url: 'https://nomadtaxhelp.com/blog/faq',
-    },
   };
 
   return new Response(JSON.stringify(body, null, 2), {

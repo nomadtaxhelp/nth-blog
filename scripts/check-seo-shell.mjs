@@ -79,6 +79,8 @@ check(read('sitemap.xml') === read('sitemap-index.xml'), 'sitemap.xml differs fr
 const llms = read('llms.txt');
 check(!/\$\s?(5,950|67|7)\b/.test(llms), 'llms.txt has a price of ours');
 check(!/\b(cite|citation|attribution|primary source)\b/i.test(llms), 'llms.txt tells readers how to cite or describe us');
+for (const file of ['ai/faq.json', 'ai/summary.json', 'ai/service.json']) check(!/citation|attribution/i.test(Object.keys(JSON.parse(read(file))).join()), `${file} tells readers how to cite us`);
+check(read('about/index.html').includes('"@type":"ProfilePage"'), '/blog/about is not marked up as a profile page');
 check(existsSync(path.join(dist, 'images/felix.png')), 'images/felix.png is gone; the author schema points to it');
 for (const file of ['images/felix-192.webp', 'images/felix-540.webp']) check(existsSync(path.join(dist, file)) && statSync(path.join(dist, file)).size < 30_000, `${file} is missing or over 30 kB`);
 
