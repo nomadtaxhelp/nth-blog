@@ -117,6 +117,7 @@ const pageJsonLd = {
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      try{if(localStorage.getItem('nth_ga4_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){} /* our team's visits */
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8" />
