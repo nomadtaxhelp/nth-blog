@@ -11,6 +11,7 @@ const walk = (dir) => readdirSync(dir).flatMap((name) => {
 const files = walk(path.join(root, 'dist/client')).filter((f) => /\.(html|md|txt)$/.test(f));
 const failures = [];
 let guides = 0;
+const stories = {};
 for (const file of files) {
   const text = readFileSync(file, 'utf8');
   const name = path.relative(root, file);
@@ -21,8 +22,14 @@ for (const file of files) {
     const start = text.indexOf(`data-offer-placement="${place}"`);
     const part = start < 0 ? '' : text.slice(start, start + 3500);
     if (!part.includes('/paraguay-setup') || !part.includes('nomadtaxhelp.com/4"')) failures.push(`${name}: ${place} lacks one of the two choices`);
+    // 23 Dec 2026: the two boxes also carry the approval line and one client story (or all the reviews).
+    if (place !== 'end' && place !== 'sidebar') continue;
+    const links = [...part.slice(0, part.search(/<\/div>\s*<\/div>\s*<\/div>/)).matchAll(/href="https:\/\/nomadtaxhelp\.com\/reviews(?:\/(joel|steve|luka|julia|miri))?"/g)];
+    if (!part.includes('100% approval rate so far.') || links.length !== 1) failures.push(`${name}: ${place} box lacks the approval line or its one client link`);
+    else if (place === 'end') stories[links[0][1] ?? 'all'] = (stories[links[0][1] ?? 'all'] ?? 0) + 1;
   }
+  if (text.includes('Meet the team and see our services')) failures.push(`${name}: the link to /services does not say what the page is`);
 }
 if (guides < 30) failures.push(`only ${guides} guides were checked`);
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
-console.log(`PASS: ${files.length} pages, ${guides} guides, both choices in every place and no $67 call`);
+console.log(`PASS: ${files.length} pages, ${guides} guides, both choices in every place, proof beside them and no $67 call`, stories);
