@@ -43,7 +43,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-tax-residency-cost-2026': 'Start with the government charges, service options and costs to budget for separately.',
       'paraguay-residency-days-and-timeline': 'Work out when you would travel and where waiting for a document could affect your travel budget.',
       'paraguay-residency-diy-vs-agency': 'Compare what you would arrange yourself with the work included in a managed service.',
-      'paraguay-residency-providers-compared': 'See what nine providers publish on price, trips, RUC, tax certificates and banking, checked on their own sites.',
+      'paraguay-residency-providers-compared': 'See what eleven providers publish on price, trips, RUC, tax certificates and banking, checked on their own sites.',
     },
   },
   crypto: {
@@ -137,6 +137,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'best-tax-residency-digital-nomads': 'Compare several bases using the same work and travel pattern.',
       'paraguay-vs-dubai-tax-residency': 'Compare the presence, administration and costs of Paraguay and Dubai.',
       'paraguay-vs-panama-tax-residency': 'Distinguish an investment requirement from a fee or a recurring cost.',
+      'paraguay-vs-georgia-tax-residency': 'See how a 1% turnover tax differs from 0% on income earned outside Paraguay.',
       'remote-worker-take-home-pay-by-country': 'Compare what a single employee on US$100,000 keeps after income tax and social security in 34 countries.',
     },
   },
@@ -197,9 +198,10 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   paraguay: {
     title: 'Where to start with Paraguayan residency',
-    introduction: 'The residency route, the budget for your trip and your tax documentation are separate planning decisions. Start with these three guides and follow the subject that matches your next decision.',
+    introduction: 'The residency route, the budget for your trip and your tax documentation are separate planning decisions. Start with these guides and follow the subject that matches your next decision.',
     articles: {
       'paraguay-tax-residency-guide': 'See the route from initial preparation through later registrations.',
+      'paraguay-residency-requirements': 'Check the documents and the steps before you order anything.',
       'paraguay-tax-residency-cost-2026': 'Estimate the initial and continuing cost for your own route.',
       'paraguay-residency-ruc-tax-certificate': 'Identify what each document can demonstrate when someone asks for proof.',
       'paraguay-residency-vs-citizenship': 'See how residency, permanent residence and citizenship differ.',

@@ -37,11 +37,12 @@ export const faqSections: FAQSection[] = [
       {
         q: 'Can I just leave the country and stop paying tax?',
         a: "Not automatically. Apply your home country’s residence rules to your actual move and check continuing source-country tax, filings and any exit charges. Deregistration or a new foreign permit alone does not settle all of those questions.",
-        seeAlso: { url: '/blog/posts/european-nomad-tax-playbook', label: 'The European nomad tax playbook' },
+        seeAlso: { url: '/blog/posts/european-nomad-tax-playbook', label: 'How to leave a European tax system' },
       },
       {
         q: "What's the difference between citizenship and tax residency?",
         a: "Citizenship is nationality. Tax residence is a status determined under tax rules. The two are different, although nationality can also affect taxation. This service is designed for non-US persons; US tax connections need separate specialist advice.",
+        seeAlso: { url: '/blog/posts/paraguay-residency-vs-citizenship', label: 'Paraguay residency or citizenship' },
       },
       {
         q: 'Is the 183-day rule the only test that matters?',
@@ -63,17 +64,17 @@ export const faqSections: FAQSection[] = [
       {
         q: "I'm a UK resident. How do I cleanly exit?",
         a: "Apply HMRC’s Statutory Residence Test, including automatic tests and sufficient ties. Split-year treatment has separate conditions, as do temporary non-residence rules on a later return. Confirm the appropriate departure filings for your circumstances with a UK adviser.",
-        seeAlso: { url: '/blog/glossary#uk-srt', label: 'UK Statutory Residence Test in the glossary' },
+        seeAlso: { url: '/blog/posts/leaving-the-uk-tax-checklist', label: 'Checklist for leaving the UK tax system' },
       },
       {
         q: "I'm a Spanish resident. What's the exit?",
         a: "Review days, economic interests and the rebuttable family presumption under Spain’s rules. More than 183 days is one test; sporadic absences may count. Administrative address changes do not alone determine the result. Use a Spanish adviser for the move-year position and filings.",
-        seeAlso: { url: '/blog/glossary#renta-mundial', label: 'Renta mundial in the glossary' },
+        seeAlso: { url: '/country-guides', label: 'Country guides, including leaving Spain' },
       },
       {
         q: 'What is the German Wegzugsteuer and does it apply to me?',
         a: "German exit-tax rules can affect people with qualifying ownership interests when relevant conditions are met. It is not a universal charge on every emigrant. Have a German adviser review your holdings, residence history and planned move before restructuring or selling.",
-        seeAlso: { url: '/blog/glossary#wegzugsteuer', label: 'Wegzugsteuer in the glossary' },
+        seeAlso: { url: '/blog/posts/european-nomad-tax-playbook', label: 'Leaving Germany: exit tax and tax residence' },
       },
       {
         q: 'Do I need to be a tax resident somewhere?',
@@ -83,6 +84,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "What documents prove I've actually exited?",
         a: "Keep travel and work-location records, evidence about available homes and family ties, relevant filings and tax certificates, and written advice. The required evidence depends on the country and issue; no generic document pack guarantees an accepted exit.",
+        seeAlso: { url: '/blog/posts/dual-tax-residency-tie-breaker', label: 'Records that show where you are tax resident' },
       },
     ],
   },
@@ -94,7 +96,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'What is the cheapest 0% tax residency I can get?',
         a: 'Compare the complete first-year and renewal costs for your circumstances. NTH Premium+ is $5,950, with flights, accommodation and translations separate. Presence requirements and tax eligibility differ between Paraguay, Cyprus and the UAE.',
-        seeAlso: { url: '/blog/posts/paraguay-tax-residency-cost-2026', label: 'Full Paraguay cost breakdown' },
+        seeAlso: { url: '/blog/posts/best-tax-residency-digital-nomads', label: 'First-year costs of 12 tax residencies' },
       },
       {
         q: 'Why Paraguay over Dubai?',
@@ -109,10 +111,12 @@ export const faqSections: FAQSection[] = [
       {
         q: 'Can I just live in Bali, Bangkok, or Tbilisi without setting anything up?',
         a: "Review immigration permission, work rights, local tax rules and your previous tax residence before a long stay. Constant movement does not itself remove obligations. The answer depends on what you do, where and for how long.",
+        seeAlso: { url: '/blog/posts/paraguay-vs-georgia-tax-residency', label: 'Paraguay and Georgia compared' },
       },
       {
         q: 'What about Italy, Bulgaria, or other low-tax EU options?',
         a: "Compare the current rules for your move date and income type, including qualification, social contributions, residence requirements and renewal costs. Do not rely on old flat-tax figures or assume a headline rate covers every kind of income.",
+        seeAlso: { url: '/blog/posts/remote-worker-take-home-pay-by-country', label: 'Take-home pay in Italy, Bulgaria and 32 other countries' },
       },
     ],
   },
@@ -124,30 +128,32 @@ export const faqSections: FAQSection[] = [
       {
         q: "How does Paraguay's tax system actually work?",
         a: "Paraguay’s personal-income rules focus on Paraguayan-source income. Source depends on the activity, asset or right producing income, not just the payer or bank location. Work performed in Paraguay for foreign clients needs its own analysis. Company and crypto activity also require specific review.",
-        seeAlso: { url: '/blog/posts/paraguay-tax-residency-guide', label: 'Complete Paraguay tax residency guide' },
+        seeAlso: { url: '/blog/posts/paraguay-foreign-income-tax', label: 'Tax in Paraguay: rates and worked examples' },
       },
       {
         q: 'How long does Paraguay residency take to set up?',
         a: "NTH currently plans around 4–7 days for initial appointments. Residence approval, the cédula, RUC and fiscal certificate are separate later stages. Government processing times are not guaranteed. Confirm your route and current estimates before booking travel.",
-        seeAlso: { url: '/blog/posts/paraguay-residency-days-and-timeline', label: 'Paraguay residency timeline and visits' },
+        seeAlso: { url: '/blog/posts/paraguay-residency-days-and-timeline', label: 'How long Paraguay residency takes' },
       },
       {
         q: 'What does Paraguay residency cost?',
         a: "Nomad Tax Help offers Premium+ at $5,950 for a coordinated Paraguay residency and US business setup. Flights, accommodation and document translations are separate. See the current services page for inclusions and confirm renewal costs in your proposal.",
-        seeAlso: { url: '/blog/posts/paraguay-tax-residency-cost-2026', label: 'Full cost breakdown' },
+        seeAlso: { url: '/blog/posts/paraguay-tax-residency-cost-2026', label: 'What Paraguay residency costs' },
       },
       {
         q: 'Do I actually have to live in Paraguay?',
         a: "Immigration absence limits, fiscal residence and your other countries’ tax rules are different questions. The migration law addresses unjustified absences over one year for temporary residents and three consecutive years for permanent residents, subject to authorisation provisions. This is not a universal tax-residence day count.",
+        seeAlso: { url: '/blog/posts/maintaining-paraguay-residency', label: 'How to keep your Paraguay residency' },
       },
       {
         q: 'What documents do I need to set up?',
         a: "The ordinary temporary route includes identity and entry documents, a birth record, applicable background checks and civil-status records where relevant, plus local requirements. Authentication, translations, prior residence and nationality can change the checklist. Check the current official list before travel.",
-        seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency document checklist' },
+        seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency requirements' },
       },
       {
         q: 'Can my home country still tax me after Paraguay residency?',
         a: "Yes, depending on residence rules, local-source income and other obligations. A Paraguay permit alone does not end those claims. NTH can discuss service fit; your home-country tax position needs the appropriate professional review.",
+        seeAlso: { url: '/blog/posts/paraguay-tax-residency-guide', label: 'Paraguay tax residency, and what your old country can still tax' },
       },
     ],
   },
@@ -159,7 +165,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'Is Paraguay residency actually legitimate?',
         a: "Yes, Paraguay has a statutory immigration process and tax rules. That does not approve every provider’s claim or guarantee a particular tax outcome. Check the official requirements, the written service scope and the treatment of your income.",
-        seeAlso: { url: '/blog/posts/is-paraguay-tax-residency-legit', label: 'Full legitimacy deep-dive' },
+        seeAlso: { url: '/blog/posts/is-paraguay-tax-residency-legit', label: 'Is Paraguay tax residency legit?' },
       },
       {
         q: 'Will European banks accept Paraguay tax residency?',
@@ -213,10 +219,12 @@ export const faqSections: FAQSection[] = [
       {
         q: 'What exactly does Nomad Tax Help do?',
         a: 'Premium+ coordinates Paraguay residency, local appointments, US company formation and applications for overseas banking. The written scope sets out the first-year accounting and filing support. Government authorities decide residence and tax-document applications, and each bank decides whether to accept an applicant.',
+        seeAlso: { url: '/services', label: 'What our Paraguay residency service includes' },
       },
       {
         q: 'Are you tax advisers?',
         a: "No. Nomad Tax Help is a facilitator, not a law firm or tax adviser. We don't file your taxes, draft contracts, or give formal legal opinions. We coordinate with licensed partners who do. Everything on this blog is educational; specifics for your situation should be confirmed with a professional.",
+        seeAlso: { url: '/our-story', label: 'Who is behind Nomad Tax Help' },
       },
       {
         q: 'What do the $7 masterclass and the done-for-you setup each include?',
@@ -229,6 +237,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "What if I've already moved abroad without doing this properly?",
         a: "Bring the timeline and existing documents to the discussion. Any correction of past filings or tax positions needs review by the relevant professional; a retrospective fix is not guaranteed.",
+        seeAlso: { url: '/tax-check', label: 'Free check of the tax ties you may have left behind' },
       },
     ],
   },
