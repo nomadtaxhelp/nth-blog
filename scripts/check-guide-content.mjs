@@ -50,6 +50,13 @@ for (const [slug, words] of [
   ['where-is-your-company-taxed-while-you-travel', /accounts depend on where the directors and owners live/],
 ]) check(words.test(text(pages[slug])), `${slug}: missing ${words}`);
 
+// The guide to living in Paraguay: its figures, its warning about this summer, and the way to it from five guides.
+{
+  const words = text(pages['living-in-paraguay'] ?? '');
+  for (const part of [/US\$920 to US\$1,060 a month/, /PYG 4,300,000, about US\$690/, /US\$2,000 to US\$2,500/, /6\.1 homicides per 100,000/, /141 for an ambulance/, /300 days on Medical Plus/, /state of climate disaster/, /8% to 10% of your net income/, /one visit a year/]) check(part.test(words), `living-in-paraguay: missing ${part}`);
+  for (const slug of ['paraguay-residency-requirements', 'paraguay-foreign-income-tax', 'maintaining-paraguay-residency', 'paraguay-digital-nomad-visa', 'paraguay-residency-days-and-timeline']) check(prose(slug).includes('/blog/posts/living-in-paraguay'), `${slug}: no link to the guide on living in Paraguay`);
+}
+
 // The Paraguayan terms lead to the glossary where a main guide first uses them.
 const glossary = read('glossary/index.html');
 for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-tax-residency-cost-2026', 'paraguay-residency-ruc-tax-certificate', 'paraguay-tax-residency-guide', 'paraguay-residency-diy-vs-agency', 'paraguay-digital-nomad-visa']) {

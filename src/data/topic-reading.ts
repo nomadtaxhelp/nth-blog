@@ -47,6 +47,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-tax-residency-cost-2026': 'Start with the government charges, service options and costs to budget for separately.',
       'paraguay-residency-days-and-timeline': 'Work out when you would travel and where waiting for a document could affect your travel budget.',
       'paraguay-residency-diy-vs-agency': 'Compare what you would arrange yourself with the work included in a managed service.',
+      'living-in-paraguay': 'Price a month in Asunción, the cash to move into a flat and a private health plan, if you may want to live there too.',
       'paraguay-residency-providers-compared': 'See what fourteen providers publish on price, trips, RUC, tax certificates and banking, checked on their own sites.',
     },
   },
