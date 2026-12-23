@@ -68,7 +68,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
     sections: [
       {
         heading: 'Which tax residency suits someone who keeps travelling?',
-        text: 'It depends on how much of the year you want to spend in one place. Paraguay charges 0% on income earned outside Paraguay and asks for one visit a year while your residence is temporary. The United Arab Emirates has no income tax on a salary, but you live there for 183 days a year, or for 90 with a residence permit and a home or work there. Georgia taxes a small business at 1% of its turnover and expects you to spend 183 days in the country. Our <a href="/blog/posts/best-tax-residency-digital-nomads">comparison of 12 tax residencies</a> puts the days, costs and rates side by side.',
+        text: 'It depends on how much of the year you want to spend in one place. Paraguay charges 0% on income earned outside Paraguay and asks for one visit a year while your residence is temporary. The United Arab Emirates has no income tax on a salary, but you live there for 183 days a year, or for 90 with a residence permit and a home or work there. Georgia taxes an approved small business at 1% of its turnover, up to GEL 500,000 a year, and expects you to spend 183 days in the country. Our <a href="/blog/posts/best-tax-residency-digital-nomads">comparison of 12 tax residencies</a> puts the days, costs and rates side by side.',
       },
       {
         heading: 'How can digital nomads get help with filing taxes?',
@@ -136,7 +136,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       },
       {
         heading: 'What proves where you are tax resident?',
-        text: 'A tax residency certificate from the tax office does, for the period printed on it. A residence card only shows where you may live. In Paraguay the tax office issues the certificate for one year at a time, and it asks for a valid ID card, a tax number with its returns up to date and the record of your entries and exits, with no minimum number of days. The <a href="/blog/posts/paraguay-residency-ruc-tax-certificate">certificate guide</a> shows how to apply. A bank asks for something else as well, a signed form that lists every country where you are resident.',
+        text: 'A tax residency certificate from the tax office does, for the period printed on it. A residence card only shows where you may live. In Paraguay the tax office issues the certificate for one year at a time, and it asks for a valid ID card, the record of your entries and exits and, if you are registered as a taxpayer, returns that are up to date, with no minimum number of days. The <a href="/blog/posts/paraguay-residency-ruc-tax-certificate">certificate guide</a> shows how to apply. A bank asks for something else as well, a signed form that lists every country where you are resident.',
       },
       {
         heading: 'What if two countries both say you are resident?',
