@@ -23,7 +23,8 @@ export const GET: APIRoute = async ({ props }) => {
     '',
     'Nomad Tax Help is not a tax or legal adviser. We coordinate with licensed partners. Educational content only. Confirm specifics with a professional.',
     '',
-    'Book a 40-minute consultation with an expert for $67: https://nomadtaxhelp.com/call',
+    'Have our team do it for you, a fully done-for-you Paraguay residency setup: https://nomadtaxhelp.com/paraguay-setup',
+    'Do it yourself with the $7 Paraguay masterclass: https://nomadtaxhelp.com/4',
     'Main site: https://nomadtaxhelp.com',
     '',
   ].join('\n');

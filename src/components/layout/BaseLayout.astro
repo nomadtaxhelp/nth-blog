@@ -62,6 +62,10 @@ document.addEventListener("click", function(e) {
     posthog.capture("clarity_call_click", { location: location, page: path });
   } else if (/nomadtaxhelp\.com\/application(?:[?#/]|$)/.test(href)) {
     posthog.capture("free_consultation_click", { location: location, page: path });
+  } else if (/nomadtaxhelp\.com\/paraguay-setup(?:[?#/]|$)/.test(href)) {
+    posthog.capture("setup_page_click", { location: location, page: path });
+  } else if (/nomadtaxhelp\.com\/4(?:[?#/]|$)/.test(href)) {
+    posthog.capture("masterclass_click", { location: location, page: path });
   } else if (href.indexOf("nomadtaxhelp.com/health-check") !== -1) {
     posthog.capture("health_check_click", { location: location, page: path });
   }

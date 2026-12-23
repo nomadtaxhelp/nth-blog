@@ -1,9 +1,10 @@
 ---
+import { choices } from '../lib/choices';
 import { faqSections as sections, allFaqItems as allItems } from "../data/faq";
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import BlogBreadcrumb from '../components/ui/BlogBreadcrumb.astro';
 
-const calLink = 'https://nomadtaxhelp.com/call';
+const offers = choices(Astro.url.pathname);
 
 
 // FAQPage schema with every Q&A pair. Strips link-syntax artifacts from
@@ -98,19 +99,14 @@ const jsonLd = {
 
     {/* Bottom CTA */}
     <section class="surface-cream p-8 sm:p-10 text-center mt-16" style="box-shadow: 0 14px 30px -12px rgba(0,0,0,0.4);">
-      <p class="font-heading text-amber-600 text-xs font-semibold uppercase tracking-[0.18em] mb-3">Need help with your tax setup?</p>
+      <p class="font-heading text-amber-600 text-xs font-semibold uppercase tracking-[0.18em] mb-3">Ready to get your Paraguay residency?</p>
       <p class="text-teal-900/75 mb-7 max-w-[480px] mx-auto font-body">
-        Book a 40-minute consultation with an expert for $67 to explore your situation and find a more tax-efficient setup.
+        Have our team do it all for you, or learn how to do it yourself with the masterclass.
       </p>
-      <a
-        href={calLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-shimmer inline-flex items-center px-7 py-3.5 font-heading font-semibold no-underline"
-        style="border-radius: 0.625rem;"
-      >
-        Book your consultation for $67
-      </a>
+      <div class="flex flex-wrap justify-center gap-3" data-offer-placement="end">
+      <a href={offers[0].href} class="btn-shimmer inline-flex items-center px-7 py-3.5 font-heading font-semibold no-underline" style="border-radius: 0.625rem;">{offers[0].button}</a>
+      <a href={offers[1].href} class="offer-second inline-flex items-center px-7 py-3.5 font-heading font-semibold no-underline" style="border-radius: 0.625rem;">{offers[1].button}</a>
+    </div>
     </section>
   </article>
 </BaseLayout>

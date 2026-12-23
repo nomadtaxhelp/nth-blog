@@ -387,3 +387,7 @@ body.decision-guide { --color-teal-900: #173e38; --color-teal-deep: #102b22; --c
 
 /* Keep comparison columns readable within the existing mobile table scroller. */
 @media (max-width:767px){.country-comparison .prose th,.country-comparison .prose td{min-width:190px}.country-comparison .prose th:first-child,.country-comparison .prose td:first-child{min-width:150px}}
+
+/* The second of the two offers in the footer strip and page bottoms */
+.offer-second { border: 1px solid #f5c542; color: #f5c542 !important; }
+.surface-cream .offer-second { border-color: #123e32; color: #123e32 !important; }

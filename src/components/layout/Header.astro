@@ -1,4 +1,5 @@
 ---
+import { choices } from '../../lib/choices';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
@@ -6,7 +7,7 @@ const navLinks = [
   { label: 'FAQ', href: '/blog/faq' },
   { label: 'About', href: '/blog/about' },
 ];
-const calLink = 'https://nomadtaxhelp.com/call';
+const [lead, other] = choices(Astro.url.pathname);
 
 const currentPath = Astro.url.pathname;
 ---
@@ -35,14 +36,10 @@ const currentPath = Astro.url.pathname;
           </a>
         );
       })}
-      <a
-        href={calLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-shimmer inline-flex items-center px-5 py-2 rounded-lg text-sm font-heading font-semibold no-underline"
-      >
-        Book your consultation for $67
-      </a>
+      <span class="flex items-center gap-4" data-offer-placement="header">
+        <a href={other.href} class="hidden lg:inline text-sm font-heading font-semibold text-cream-100 underline underline-offset-4 whitespace-nowrap">{other.label}</a>
+        <a href={lead.href} class="btn-shimmer inline-flex items-center px-5 py-2 rounded-lg text-sm font-heading font-semibold no-underline whitespace-nowrap">{lead.label}</a>
+      </span>
     </nav>
 
     <!-- Mobile hamburger -->
@@ -70,27 +67,17 @@ const currentPath = Astro.url.pathname;
         {link.label}
       </a>
     ))}
-    <a
-      href={calLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-shimmer mt-3 block text-center px-5 py-3 rounded-lg text-sm font-heading font-semibold no-underline"
-    >
-      Book your consultation for $67
-    </a>
+    <span class="mt-3 grid gap-2" data-offer-placement="header">
+      <a href={lead.href} class="btn-shimmer block text-center px-5 py-3 rounded-lg text-sm font-heading font-semibold no-underline">{lead.label}</a>
+      <a href={other.href} class="block text-center px-5 py-3 rounded-lg text-sm font-heading font-semibold no-underline border border-cream-100/40 text-cream-100">{other.label}</a>
+    </span>
   </nav>
 </header>
 
 <!-- Mobile floating CTA -->
-<div class="md:hidden fixed bottom-4 left-4 right-4 z-40">
-  <a
-    href={calLink}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="btn-shimmer block text-center px-5 py-3 rounded-lg text-sm font-heading font-semibold no-underline shadow-lg"
-  >
-    Book your consultation for $67 &rarr;
-  </a>
+<div class="offer-bar md:hidden fixed bottom-4 left-4 right-4 z-40" data-offer-placement="bar">
+  <a href={lead.href} class="offer-bar-lead">{lead.label}</a>
+  <a href={other.href}>{other.label}</a>
 </div>
 
 <script>
@@ -118,6 +105,13 @@ const currentPath = Astro.url.pathname;
   setHeaderState();
   window.addEventListener('scroll', setHeaderState, { passive: true });
 </script>
+
+<style is:global>
+  .offer-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (min-width: 768px) { .offer-bar { display: none; } }
+  .offer-bar a { padding: 13px 6px; border: 1px solid #123e32; border-radius: 8px; background: #fff; color: #123e32; font-size: 14px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); }
+  .offer-bar .offer-bar-lead { background: #f5c542; border-color: #f5c542; }
+</style>
 
 <style>
   /* Tailwind v4 doesn't auto-emit unused arbitrary class lookups; ensure these

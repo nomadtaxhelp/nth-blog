@@ -329,10 +329,10 @@ const jsonLd = {
     }
     function offerLink(link: HTMLAnchorElement) {
       if (link.relList.contains('noreferrer') || link.referrerPolicy === 'no-referrer') return;
-      const placement = link.closest('.prose') ? 'article' : link.closest('header') ? 'header' : link.closest('[data-guide-author]') ? 'author' : null;
+      const placement = link.closest<HTMLElement>('[data-offer-placement]')?.dataset.offerPlacement ?? (link.closest('.prose') ? 'article' : link.closest('header') ? 'header' : link.closest('[data-guide-author]') ? 'author' : null);
       if (!placement) return;
       const destination = new URL(link.href);
-      if (destination.origin !== location.origin || !['/4', '/call', '/services', '/application'].includes(destination.pathname)) return;
+      if (destination.origin !== location.origin || !['/4', '/call', '/services', '/application', '/paraguay-setup'].includes(destination.pathname)) return;
       if (destination.search && !destination.searchParams.has('nth_guide_entry')) return;
       return { placement, destination };
     }

@@ -14,8 +14,8 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
     .replace(/<p className="sm:hidden text-sm">Swipe the table to compare both countries\.<\/p>/g, '')
     // Remove import lines
     .replace(/^import\s+.+from\s+['"].+['"];?\s*$/gm, '')
-    // Remove <InlineCTA ...>...</InlineCTA> blocks (multiline)
-    .replace(/<InlineCTA[\s\S]*?<\/InlineCTA>/g, '')
+    // Remove the two-offer box; its links are in the footer of the markdown copy
+    .replace(/<TwoChoices[^>]*\/>/g, '')
     // Remove self-closing or block <Callout> components — keep their text
     .replace(/<Callout[^>]*>([\s\S]*?)<\/Callout>/g, (_, inner) => `> ${inner.trim()}`)
     // Remove <div class="not-prose ...">...</div> wrappers around SVGs / cards (keep nothing)
