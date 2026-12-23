@@ -196,13 +196,14 @@
     for (const tool of document.querySelectorAll<HTMLElement>('.thp')) {
       const input = tool.querySelector('input')!, message = tool.querySelector('.thp-message')!, body = tool.querySelector('tbody')!;
       const show = (n: number) => n.toLocaleString('en-GB');
+      const place = (name: string) => (/^(United|Netherlands|Czech)/.test(name) ? `the ${name}` : name);
       const draw = () => {
         const salary = Number(input.value);
         const valid = salary >= 50000 && salary <= 250000;
         input.setAttribute('aria-invalid', String(!valid));
         if (!valid) { message.textContent = 'Type a salary between US$50,000 and US$250,000.'; body.replaceChildren(); return; }
         const rows = takeHome(salary), best = rows[0], last = rows[rows.length - 1];
-        message.textContent = `On US$${show(salary)} you keep between US$${show(last.usd)} (${last.name}) and US$${show(best.usd)} (${best.name}).`;
+        message.textContent = `On US$${show(salary)} you keep from US$${show(last.usd)} in ${place(last.name)} to US$${show(best.usd)} in ${place(best.name)}.`;
         body.replaceChildren(...rows.map((row, i) => {
           const tr = document.createElement('tr');
           for (const text of [String(i + 1), row.name, show(row.usd), `${row.tax.toFixed(1)}%`, `${row.ss.toFixed(1)}%`, `${row.currency} ${show(row.local)}`]) {
@@ -229,6 +230,7 @@
   .thp-message { margin: 0.75rem 0; min-height: 1.75rem; }
   .thp-scroll { max-height: 28rem; overflow: auto; }
   .thp table { width: 100%; margin: 0; font-size: 0.9rem; }
-  .thp th { position: sticky; top: 0; background: #edf3ed; text-align: left; }
-  .thp :global(td) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .thp th { position: sticky; top: 0; background: #edf3ed; text-align: left; vertical-align: bottom; }
+  .thp :global(:is(th, td)) { padding: 0.5rem 0.4rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .thp :global(td:not(:nth-child(2))) { white-space: nowrap; }
 </style>
