@@ -17,7 +17,7 @@ const terms = [
     section: 'Paraguay',
     definition:
       "A fiscal residence certificate issued through DNIT under the relevant procedure. General Resolution 65/2020 provides one-year validity from issuance. The certified period and the recipient’s requirements matter; it is distinct from an immigration permit.",
-    seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'Which Paraguay document do you need?' },
+    seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'How to get a Paraguay tax residency certificate' },
   },
   {
     id: 'ruc',
@@ -25,7 +25,7 @@ const terms = [
     section: 'Paraguay',
     definition:
       "Registro Único de Contribuyentes, Paraguay’s taxpayer register. Registration identifies the taxpayer and applicable obligations. It is not itself a fiscal residence certificate or a blanket tax exemption.",
-    seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'Which Paraguay document do you need?' },
+    seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'How the Paraguayan RUC works' },
   },
   {
     id: 'cedula',
@@ -33,7 +33,7 @@ const terms = [
     section: 'Paraguay',
     definition:
       'Paraguay national identity card. Issued after the residency application is approved and biometrics are taken. Your local proof of identity for banking, leases, contracts, and tax filings.',
-    seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'Which Paraguay document do you need?' },
+    seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'Cédula, RUC and tax certificate compared' },
   },
   {
     id: 'territorial-taxation',
@@ -41,7 +41,7 @@ const terms = [
     section: 'Paraguay',
     definition:
       "An approach that taxes income according to its source. Paraguay’s personal-income rules require classification under domestic law; a foreign client or foreign bank does not by itself make income foreign-source. Company rules require separate review.",
-    seeAlso: { url: '/blog/posts/paraguay-tax-residency-guide', label: 'Paraguay tax residency guide' },
+    seeAlso: { url: '/blog/posts/paraguay-foreign-income-tax', label: 'Tax in Paraguay, with rates and examples' },
   },
   {
     id: 'paraguay-residency-types',
@@ -60,6 +60,7 @@ const terms = [
     definition:
       "The UK test for residence in a particular tax year. At 183 UK days you meet the first automatic UK test. Below that, apply the automatic overseas tests and the automatic UK tests. If those leave the question open, look at UK days alongside family, accommodation, work, the 90-day tie and, for certain previous residents, the country tie.",
     seeAlso: { url: "https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3", label: "HMRC\u2019s Statutory Residence Test notes" },
+    guide: { url: '/blog/posts/uk-statutory-residence-test', label: 'UK Statutory Residence Test calculator' },
   },
   {
     id: 'wegzugsteuer',
@@ -67,7 +68,7 @@ const terms = [
     section: 'Tax exit tests',
     definition:
       "German exit tax. It can apply to qualifying ownership interests when statutory conditions are met. An adviser must review the holdings, residence history and proposed move rather than assuming every departure triggers the same charge.",
-    seeAlso: { url: '/blog/posts/european-nomad-tax-playbook', label: 'European nomad tax playbook' },
+    seeAlso: { url: '/blog/posts/european-nomad-tax-playbook', label: 'What Germany can tax when you leave' },
   },
   {
     id: 'renta-mundial',
@@ -139,7 +140,7 @@ const terms = [
     section: 'International compliance',
     definition:
       "The Common Reporting Standard for automatic financial-account information exchange. The OECD’s list of 8 December 2026 has Paraguay starting exchanges by 2028. It does not certify an individual tax setup.",
-    seeAlso: { url: '/blog/posts/is-paraguay-tax-residency-legit', label: 'Is Paraguay tax residency legit?' },
+    seeAlso: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'How to fill in a bank’s tax residency form' },
   },
   {
     id: 'fatca',
@@ -169,7 +170,7 @@ const terms = [
     section: 'International compliance',
     definition:
       'Certified verification of a public document for international use, under the 1961 Hague Convention. Paraguay accepts apostilled documents from any signatory country. Nomad Tax Help-required apostilles: birth certificate, criminal record certificate, marriage or divorce certificate (if applicable).',
-    seeAlso: { url: '/blog/posts/paraguay-residency-uk-documents', label: 'Paraguay residency documents from the UK' },
+    seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Documents and apostilles for Paraguay residency' },
   },
 
   // Other regimes
@@ -195,7 +196,7 @@ const terms = [
     section: 'Other regimes',
     definition:
       "Cyprus has a conditional 60-day tax-residence route. Residence and non-dom status are separate concepts. Check the current Tax Department criteria and treatment of each income stream instead of treating 60 days as the only condition.",
-    seeAlso: { url: '/blog/posts/portugal-nhr-replacement-2026', label: 'Portugal NHR and IFICI explained' },
+    seeAlso: { url: '/blog/posts/best-tax-residency-digital-nomads', label: 'How Cyprus compares with 11 other tax residencies' },
   },
   {
     id: 'uae',
@@ -276,6 +277,7 @@ const jsonLd = {
                         <a href={t.seeAlso.url} class="text-amber-600 hover:text-amber-700 underline underline-offset-2">
                           {t.seeAlso.label}
                         </a>
+                        {t.guide && <> · <a href={t.guide.url} class="text-amber-600 hover:text-amber-700 underline underline-offset-2">{t.guide.label}</a></>}
                       </p>
                     )}
                   </dd>
