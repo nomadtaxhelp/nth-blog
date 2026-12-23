@@ -31,7 +31,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: 'How do I compare prices for digital nomad tax filing help?',
-        a: "Ask two preparers to quote the same work. Specify the tax year, each country, the personal or company returns involved, and whether earlier years need correcting. Ask who prepares and submits each return, whether advice on residence is included, and what an additional country costs. The $67 Nomad Tax Help call is a planning session. The cost of filing a return is a separate question for the preparer.",
+        a: "Ask two preparers to quote the same work. Specify the tax year, each country, the personal or company returns involved, and whether earlier years need correcting. Ask who prepares and submits each return, whether advice on residence is included, and what an additional country costs. The cost of filing a return is a separate question for the preparer.",
         seeAlso: { url: '/blog/posts/digital-nomad-taxes', label: 'How to brief a tax preparer across countries' },
       },
       {
@@ -219,8 +219,8 @@ export const faqSections: FAQSection[] = [
         a: "No. Nomad Tax Help is a facilitator, not a law firm or tax adviser. We don't file your taxes, draft contracts, or give formal legal opinions. We coordinate with licensed partners who do. Everything on this blog is educational; specifics for your situation should be confirmed with a professional.",
       },
       {
-        q: 'What do the $7 masterclass and the $67 consultation each include?',
-        a: "The $7 masterclass is self-study training that walks you through the residency steps. The $67 consultation is a private 40-minute call with a Paraguay residency expert about your own plan, and it includes the masterclass. If you are considering our managed setup, you can apply for a free service consultation instead, which is a separate call. Premium+ is our $5,950 managed service.",
+        q: 'What do the $7 masterclass and the done-for-you setup each include?',
+        a: "The $7 masterclass is self-study training that walks you through the residency steps. Premium+ is our fully done-for-you setup at $5,950. Our team takes care of your residency, cédula, tax number, US company and bank applications, and goes with you to every appointment. You can apply for a free call with Felix to talk it through first.",
       },
       {
         q: "Why don't you serve US citizens?",

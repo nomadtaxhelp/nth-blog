@@ -1,5 +1,5 @@
 ---
-const calLink = 'https://nomadtaxhelp.com/call';
+import TwoChoices from './TwoChoices.astro';
 // The pages someone thinking about the move needs next, without the one they are reading.
 const here = Astro.url.pathname.replace(/\/$/, '');
 const buyerPages = [
@@ -11,22 +11,7 @@ const buyerPages = [
 ---
 
 <div class="space-y-5">
-  <!-- $67 consultation card (cream on teal) -->
-  <div class="bg-cream-100 text-teal-900 p-5" style="border-radius: 0.625rem; box-shadow: 0 8px 20px -10px rgba(0,0,0,0.3);">
-    <p class="font-heading text-amber-600 text-[10px] font-semibold uppercase tracking-[0.15em] mb-2">Need help with your tax setup?</p>
-    <p class="text-sm text-teal-900/85 mb-4 font-body leading-relaxed">
-      Discuss your Paraguay residency and business setup with an expert in a 40-minute consultation for $67.
-    </p>
-    <a
-      href={calLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-shimmer inline-flex items-center px-4 py-2 font-heading font-semibold text-xs no-underline"
-      style="border-radius: 0.5rem;"
-    >
-      Book your consultation for $67
-    </a>
-  </div>
+  <TwoChoices placement="sidebar" size="small" />
 
   <!-- Buyer pages (surface-muted) -->
   <nav class="surface-muted p-5" aria-label="Paraguay residency guides">
