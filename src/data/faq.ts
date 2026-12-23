@@ -148,7 +148,7 @@ export const faqSections: FAQSection[] = [
       {
         q: 'What documents do I need to set up?',
         a: "The ordinary temporary route includes identity and entry documents, a birth record, applicable background checks and civil-status records where relevant, plus local requirements. Authentication, translations, prior residence and nationality can change the checklist. Check the current official list before travel.",
-        seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency requirements' },
+        seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency requirements, document by document' },
       },
       {
         q: 'Can my home country still tax me after Paraguay residency?',
