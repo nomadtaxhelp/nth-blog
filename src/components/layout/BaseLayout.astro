@@ -135,6 +135,35 @@ const pageJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{title}</title>
+    {/* How a visitor first reached the site (23 Dec 2026): page, outside referrer without its query, time; first and
+        latest, 90 days. The main website and the masterclass app share this address and write the same record under the
+        same key (src/lib/landingRecord.ts in both); an application reads it. Change all three together. */}
+    <script is:inline id="nth-landing">
+      (function () {
+        try {
+          var KEY = 'nth-landing-v1', MAX = 90 * 24 * 60 * 60 * 1000;
+          var ours = /(^|\.)(nomadtaxhelp\.com|leadconnectorhq\.com|msgsndr\.com|stripe\.com|paypal\.com)$/;
+          var landing = { url: location.origin + location.pathname, captured_at: new Date().toISOString() };
+          var tags = new URLSearchParams();
+          new URLSearchParams(location.search).forEach(function (value, key) {
+            var name = key.toLowerCase(), kept = value.trim().slice(0, 300);
+            if (kept && !/[{}]/.test(kept) && !tags.has(name) && /^(utm_[a-z0-9_]{1,60}|gclid|gbraid|wbraid|msclkid|fbclid|ad_id|adset_id|campaign_id)$/.test(name)) tags.set(name, kept);
+          });
+          var tagged = tags.toString();
+          if (tagged) landing.url += '?' + tagged;
+          if (document.referrer) {
+            var from = new URL(document.referrer);
+            if (from.host === location.host || ours.test(from.hostname)) return;
+            landing.referrer = (from.protocol + '//' + from.host + from.pathname).slice(0, 500);
+          }
+          var stored = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+          var fresh = function (saved) { return saved && Date.now() - Date.parse(saved.captured_at) <= MAX ? saved : undefined; };
+          var known = fresh(stored.first) || fresh(stored.latest);
+          if (known && !landing.referrer && !tagged) return;
+          localStorage.setItem(KEY, JSON.stringify({ first: known || landing, latest: landing }));
+        } catch (e) { /* best effort: never in the way of the page */ }
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, follow" />}
