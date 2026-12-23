@@ -17,6 +17,10 @@ const costs = [
     <p class="imprint">Nomad Tax Help · nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes</p>
     <h1>{title}</h1>
     <p class="intro">A lower package price can cost more once you add a second trip, translations or a year of filings. Use your written quotes to work out what you would actually spend with each provider.</p>
+    <section class="fair">
+      <h2>What should a fair quote include?</h2>
+      <p>A fair quote prices the whole route for the number of people travelling: the government fees, apostilles and translations, the ID card, the tax number and certificate, how many trips you make and who goes with you to the offices. It also says what you will pay in year two and what you get back if you are refused. If one of these is missing, ask for it in writing before you compare totals.</p>
+    </section>
     <p class="instructions">Compare the same number of people, residency stage and period. Enter all amounts in US dollars using the same exchange rate. Enter 0 for a cost you know is included or does not apply. Leave an unconfirmed amount blank.</p>
     <div class="worksheet" role="region" aria-label="Residency quote comparison">
       <div class="grid row head">
@@ -37,7 +41,7 @@ const costs = [
     </div>
     <noscript><p>You can print the worksheet and total each column by hand.</p></noscript>
     <div class="actions"><button type="button" id="print-quotes" hidden>Print or save your comparison</button><a href="/blog/pdfs/paraguay-residency-quote-worksheet.pdf" download>Download a blank worksheet (PDF)</a></div>
-    <p class="follow">Before you sign, ask each provider to confirm any blank line in writing. The <a href="/blog/posts/paraguay-tax-residency-cost-2026">Paraguay residency cost guide</a> explains the fee categories, and our <a href="/blog/posts/paraguay-residency-providers-compared">comparison of Paraguay residency agencies</a> lists eight questions to send each one.</p>
+    <p class="follow">Before you sign, ask each provider to confirm any blank line in writing. The <a href="/blog/posts/paraguay-tax-residency-cost-2026">Paraguay residency cost guide</a> explains the fee categories, and our <a href="/blog/posts/paraguay-residency-providers-compared">comparison of Paraguay residency agencies</a> lists the questions to send each one.</p>
   </div>
 </BaseLayout>
 <script>
@@ -71,7 +75,7 @@ printButton.addEventListener('click',()=>window.print());
 .sheet{max-width:54rem;margin:auto;padding:2.5rem 1.25rem 4rem;color:#19382b}
 nav, .follow{font-size:.92rem}a{text-decoration:underline;text-underline-offset:3px}
 h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.04;margin:1.5rem 0 1rem}
-.intro{font-size:1.18rem;line-height:1.55}.instructions,.follow{line-height:1.55;margin:1.2rem 0}
+.intro{font-size:1.18rem;line-height:1.55}.instructions,.follow,.fair p{line-height:1.55;margin:1.2rem 0}.fair h2{font-size:1.5rem;line-height:1.2;margin:1.8rem 0 0}.fair p{margin-top:.5rem}
 .worksheet{border:1px solid #adbfb3;border-radius:.75rem;overflow:hidden;background:#fff}
 .grid{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(2,minmax(0,1fr));gap:1rem;align-items:center}
 .row,.totals{padding:1rem 1.2rem}.row+.row{border-top:1px solid #dbe3dd}
@@ -84,7 +88,7 @@ button{background:#164b36;color:#fff;border:0;border-radius:.4rem;padding:.75rem
 @media(max-width:550px){.row,.totals{padding:.75rem}.grid{gap:.5rem;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr))}.label small{font-size:.8rem}.sheet{padding-inline:1rem}}
 @media print{
   @page{size:A4;margin:13mm}
-  :global(body > :not(main)),nav,.actions{display:none!important}.imprint{display:block;font-size:8pt;margin-bottom:8pt}
+  :global(body > :not(main)),nav,.actions,.fair{display:none!important}.imprint{display:block;font-size:8pt;margin-bottom:8pt}
   .sheet{padding:0;max-width:none}.sheet h1{font-size:23pt;margin:0 0 8pt}.intro,.instructions,.follow,.row,.totals{font-size:10pt}
   .row,.totals{padding:6pt 8pt}.label small{font-size:9pt}.grid{grid-template-columns:minmax(0,2.4fr) repeat(2,minmax(0,1fr))}
   input{min-height:23pt}.worksheet{break-inside:avoid}.follow{margin-bottom:0}

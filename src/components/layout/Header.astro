@@ -1,120 +1,93 @@
 ---
+// The menu of the main site (24 Dec 2026): the same four links as SiteFrame.tsx in remix-of-nth-website-v2 and /services.
+// Where that menu has "Talk to Felix", the blog keeps its two offers.
 import { choices } from '../../lib/choices';
-const navLinks = [
-  { label: 'Home', href: '/' },
+const menu = [
   { label: 'Services', href: '/services' },
-  { label: 'All Posts', href: '/blog/posts' },
-  { label: 'FAQ', href: '/blog/faq' },
-  { label: 'About', href: '/blog/about' },
+  { label: 'Client stories', href: '/reviews' },
+  { label: 'Guides', href: '/blog' },
+  { label: 'About', href: '/our-story' },
 ];
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => href !== '/blog' ? undefined : path === '/blog' ? 'page' : 'true';
 const [lead, other] = choices(Astro.url.pathname);
-
-const currentPath = Astro.url.pathname;
 ---
 
-<header id="site-header" class="text-cream-100 sticky top-0 z-50 transition-colors duration-200">
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
-    <!-- Logo -->
-    <a href="/" class="flex items-center gap-2 shrink-0 no-underline">
-      <img src="/blog/brand/nth-logo-green.svg" alt="Nomad Tax Help" width="148" height="56" class="h-11 w-auto" />
-    </a>
-
-    <!-- Desktop nav -->
-    <nav class="hidden md:flex items-center gap-6">
-      {navLinks.map((link) => {
-        const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
-        return (
-          <a
-            href={link.href}
-            class:list={[
-              'text-sm font-heading font-medium text-cream-100 tracking-[0.01em] no-underline transition-colors duration-200 pb-1',
-              isActive ? 'border-b-2 border-amber-600' : 'border-b-2 border-transparent hover:text-amber-600',
-            ]}
-            {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >
-            {link.label}
-          </a>
-        );
-      })}
-      <span class="flex items-center gap-4" data-offer-placement="header">
-        <a href={other.href} class="hidden lg:inline text-sm font-heading font-semibold text-cream-100 underline underline-offset-4 whitespace-nowrap">{other.label}</a>
-        <a href={lead.href} class="btn-shimmer inline-flex items-center px-5 py-2 rounded-lg text-sm font-heading font-semibold no-underline whitespace-nowrap">{lead.label}</a>
-      </span>
+<header class="site-header">
+  <div class="site-header-row">
+    <a class="site-brand" href="/"><img src="/blog/brand/nth-oneline-green.svg" alt="Nomad Tax Help" width="200" height="26" /></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      {menu.map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </nav>
-
-    <!-- Mobile hamburger -->
-    <button
-      id="mobile-menu-btn"
-      class="md:hidden p-2 text-cream-100"
-      aria-label="Toggle menu"
-      aria-expanded="false"
-    >
-      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+    <span class="site-offers" data-offer-placement="header">
+      <a class="site-offer-second" href={other.href}>{other.label}</a>
+      <a class="site-offer-lead" href={lead.href}>{lead.label}</a>
+    </span>
+    <button type="button" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="menu-open" d="M4 6h16M4 12h16M4 18h16" />
+        <path class="menu-close" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
-
-  <!-- Mobile menu -->
-  <nav id="mobile-menu" class="hidden md:hidden bg-teal-deep/95 backdrop-blur-sm border-t border-cream-100/10 px-5 pb-4">
-    {navLinks.map((link) => (
-      <a
-        href={link.href}
-        class="block py-3 text-cream-100 hover:text-amber-600 no-underline font-heading text-sm font-medium border-b border-cream-100/10 transition-colors duration-200"
-        {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        {link.label}
-      </a>
-    ))}
-    <span class="mt-3 grid gap-2" data-offer-placement="header">
-      <a href={lead.href} class="btn-shimmer block text-center px-5 py-3 rounded-lg text-sm font-heading font-semibold no-underline">{lead.label}</a>
-      <a href={other.href} class="block text-center px-5 py-3 rounded-lg text-sm font-heading font-semibold no-underline border border-cream-100/40 text-cream-100">{other.label}</a>
+  <nav id="mobile-menu" aria-label="Phone menu" hidden>
+    {menu.map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    <span data-offer-placement="header">
+      <a class="site-offer-lead" href={lead.href}>{lead.label}</a>
+      <a class="site-offer-second" href={other.href}>{other.label}</a>
     </span>
   </nav>
 </header>
 
-<!-- Mobile floating CTA -->
+<!-- The two offers at the bottom of the screen on a phone -->
 <div class="offer-bar md:hidden fixed bottom-4 left-4 right-4 z-40" data-offer-placement="bar">
   <a href={lead.href} class="offer-bar-lead">{lead.label}</a>
   <a href={other.href}>{other.label}</a>
 </div>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
+  const button = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
-  const hamburgerIcon = document.getElementById('hamburger-icon');
-  const closeIcon = document.getElementById('close-icon');
-
-  btn?.addEventListener('click', () => {
-    const isOpen = menu?.classList.toggle('hidden') === false;
-    btn.setAttribute('aria-expanded', String(isOpen));
-    hamburgerIcon?.classList.toggle('hidden', isOpen);
-    closeIcon?.classList.toggle('hidden', !isOpen);
+  button?.addEventListener('click', () => {
+    if (!menu) return;
+    menu.hidden = !menu.hidden;
+    button.setAttribute('aria-expanded', String(!menu.hidden));
   });
-
-  // Header bg: transparent at top, teal-deep/95 with backdrop blur once scrolled.
-  const header = document.getElementById('site-header');
-  const setHeaderState = () => {
-    if (!header) return;
-    const scrolled = window.scrollY > 8;
-    header.classList.toggle('bg-teal-deep/95', scrolled);
-    header.classList.toggle('backdrop-blur-md', scrolled);
-    header.classList.toggle('shadow-[0_1px_0_0_rgba(255,228,196,0.08)]', scrolled);
-  };
-  setHeaderState();
-  window.addEventListener('scroll', setHeaderState, { passive: true });
 </script>
 
 <style is:global>
+  .site-header { position: sticky; top: 0; z-index: 50; background: #fff; color: #123e32; border-bottom: 1px solid #d8e1dc; font-family: 'NTH Instrument', Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+  .site-header *, .site-header { box-sizing: border-box; }
+  .site-header a { color: #123e32; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .site-header :is(a, button):focus-visible { outline: 3px solid #36856b; outline-offset: 3px; }
+  .site-header-row { display: flex; align-items: center; gap: 24px; max-width: 1200px; min-height: 64px; margin-inline: auto; padding-inline: 32px; }
+  .site-brand { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+  .site-brand img { display: block; width: 190px; height: auto; }
+  .site-nav { display: flex; gap: 22px; }
+  .site-nav a { padding: 11px 0; }
+  .site-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .site-header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .site-offers { display: flex; align-items: center; gap: 18px; }
+  .site-offers .site-offer-second { padding: 11px 0; text-decoration: underline; text-underline-offset: 5px; }
+  .site-header .site-offer-lead { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 5px; background: #123e32; color: #fff; }
+  .site-header .site-offer-lead:hover { background: #245747; }
+  #mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  #mobile-menu-btn[aria-expanded='false'] .menu-close, #mobile-menu-btn[aria-expanded='true'] .menu-open { display: none; }
+  #mobile-menu { padding: 0 20px 18px; border-top: 1px solid #d8e1dc; }
+  #mobile-menu[hidden] { display: none; }
+  #mobile-menu > a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid #d8e1dc; }
+  #mobile-menu span { display: grid; gap: 8px; margin-top: 14px; }
+  #mobile-menu .site-offer-second { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #8ca497; border-radius: 5px; }
+  @media (max-width: 1023px) { .site-offers .site-offer-second { display: none; } }
+  @media (min-width: 861px) { #mobile-menu { display: none; } }
+  @media (max-width: 860px) {
+    .site-header-row { padding-inline: 20px; }
+    .site-nav, .site-offers { display: none; }
+    #mobile-menu-btn { display: inline-flex; }
+    .site-brand img { width: 172px; }
+  }
   .offer-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (min-width: 768px) { .offer-bar { display: none; } }
   .offer-bar a { padding: 13px 6px; border: 1px solid #123e32; border-radius: 8px; background: #fff; color: #123e32; font-size: 14px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); }
   .offer-bar .offer-bar-lead { background: #f5c542; border-color: #f5c542; }
-</style>
-
-<style>
-  /* Tailwind v4 doesn't auto-emit unused arbitrary class lookups; ensure these
-     are kept by referencing them at the same specificity here. */
-  #site-header.bg-teal-deep\/95 { background-color: rgb(0 53 54 / 0.95); }
 </style>

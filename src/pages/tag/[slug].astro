@@ -53,9 +53,21 @@ const jsonLd = {
     <h1 class="font-heading font-bold text-cream-100 mb-3 text-4xl sm:text-5xl tracking-[-0.01em]">
       {guide ? guide.title : <>Posts tagged <span class="text-amber-600">"{slug}"</span></>}
     </h1>
-    <p class="text-cream-soft/85 max-w-2xl leading-relaxed mb-10">
+    <p class:list={["text-cream-soft/85 max-w-2xl leading-relaxed", guide?.sections ? "mb-6" : "mb-10"]}>
       {guide?.introduction ?? `${tagged.length} post${tagged.length !== 1 ? 's' : ''} with this tag.`}
     </p>
+
+    {guide?.sections && (
+      <div class="topic-introduction max-w-2xl mb-12">
+        {guide.sections.map(({ heading, text }) => (
+          <section class="mb-7">
+            <h2 class="font-heading font-bold text-2xl mb-2">{heading}</h2>
+            <p class="text-cream-soft/85 leading-relaxed" set:html={text} />
+          </section>
+        ))}
+        <h2 class="font-heading font-bold text-2xl mt-10">The guides, in reading order</h2>
+      </div>
+    )}
 
     {sortedPosts.length > 0 ? (
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,3 +96,7 @@ const jsonLd = {
     )}
   </div>
 </BaseLayout>
+
+<style is:global>
+  .topic-introduction p a { color: #245747; text-decoration: underline; text-underline-offset: 3px; }
+</style>

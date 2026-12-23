@@ -8,6 +8,7 @@
 .prose .gv figcaption{margin-top:18px;padding-top:14px;border-top:1px solid #d8e1dc;font-size:14.5px;line-height:1.55;color:#415850}
 .prose .gv .gv-head{font-size:16.5px;line-height:1.35}
 .prose .gv .gv-when{display:block;font-size:14px;font-weight:700;color:#53645c}
+.prose .gv .gv-save{display:block;width:fit-content;margin-top:6px;padding:8px 0;font-weight:600}
 @media(max-width:600px){.prose .gv{margin-inline:-14px;padding:18px 14px 16px}.prose .gv .gv-title{font-size:20px}}
 @media(forced-colors:active){.prose .gv :is(.gv-num,.gv-bar i,.gv-sheets i){forced-color-adjust:none}}
 @media print{.prose .gv{break-inside:avoid;print-color-adjust:exact}}

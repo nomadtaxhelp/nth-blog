@@ -113,5 +113,24 @@ check(existsSync(path.join(root, csv)) && pages['paraguay-residency-in-numbers']
 const checked = readFileSync(path.resolve(root, '../../scripts/build-doc-prep.py'), 'utf8').match(/CHECKED = '([^']+)'/)[1];
 check(text(prose('paraguay-residency-requirements')).includes(`last checked on ${checked}`), `requirements guide: the checklist date is not ${checked}`);
 
+// Batch 3 (24 Dec 2026, jobs 55, 92, 119, 130, 146 and 149): companies from four more countries, the Dutch one-person
+// business, clear short answers, and links that open.
+for (const [slug, words] of [
+  ['where-is-your-company-taxed-while-you-travel', /incorporated there after 26 April 1965[\s\S]*loses the 9% rate/],
+  ['where-is-your-company-taxed-while-you-travel', /normally lives in Australia[\s\S]*choose to leave that gain out/],
+  ['where-is-your-company-taxed-while-you-travel', /European Economic Area[\s\S]*€25,000 bond[\s\S]*ordinarily resident/],
+  ['where-is-your-company-taxed-while-you-travel', /formed in South Africa[\s\S]*a sale of everything you own in the world/],
+  ['where-is-your-company-taxed-while-you-travel', /None of the four has a tax treaty with Paraguay/],
+  ['paraguay-residency-for-canadians', /What happens to my Canadian corporation if I move to Paraguay\?/],
+  ['leaving-the-netherlands-tax-residency', /What happens to your eenmanszaak when you emigrate\?[\s\S]*only to people who live in the EU or EEA/],
+  ['european-nomad-tax-playbook', /Yes, until you stop being tax resident there\./],
+]) check(words.test(text(pages[slug])), `${slug}: missing ${words}`);
+check(!/^It can\./.test(text(pages['european-nomad-tax-playbook'].match(/data-answer-capsule[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? 'It can.').trim()), 'european-nomad-tax-playbook: the short answer opens with "It can." or was not found');
+check(prose('can-digital-nomads-be-tax-resident-nowhere').includes('/blog/posts/paraguay-residency-banking'), 'the "resident nowhere" guide does not link to the banking guide');
+check(/What should a fair quote include\?/.test(text(read('resources/compare-paraguay-residency-quotes/index.html'))), 'the quote worksheet does not say what a fair quote includes');
+for (const file of everyPage) for (const gone of ['what-is-aow/building-up-an-aow-pension', 'rijksoverheid.nl/onderwerpen/']) check(!read(file).includes(gone), `${file}: links to an address that is gone or has moved, ${gone}`);
+// The rates paragraphs of the tax guide hold three links at most, ours and other sites' together.
+for (const [paragraph] of prose('paraguay-foreign-income-tax').split('id="how-are-digital-nomads-taxed-in-paraguay"')[0].matchAll(/<p>[\s\S]*?<\/p>/g)) check((paragraph.match(/<a /g) ?? []).length < 4, `paraguay-foreign-income-tax: four or more links in one paragraph (${text(paragraph).trim().slice(0, 50)})`);
+
 if (problems.length) { console.error(`check-guide-content: ${problems.length} problems\n  ${problems.join('\n  ')}`); process.exit(1); }
 console.log(`check-guide-content: ok, ${slugs.length} guides, ${everyPage.length} files`);

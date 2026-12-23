@@ -20,11 +20,6 @@ body.green-editorial{background:#fff;color:#142a23;--color-amber-600:#315b4c;--c
 .green-editorial aside.bg-teal-900 .btn-shimmer,.green-editorial>section .btn-shimmer{background:#edf3ed;color:#123e32}
 .green-editorial .text-shimmer-on-light,.green-editorial .prose-shimmer-links a{background:none;-webkit-text-fill-color:currentColor;color:#245747;animation:none}
 .green-editorial .text-shimmer-on-dark{background:none;-webkit-text-fill-color:currentColor;color:#d8e9d9;animation:none}
-.green-editorial #site-header,.green-editorial #site-header.bg-teal-deep\/95{background:white;border-bottom:1px solid #d8e1dc;color:#123e32}
-.green-editorial #site-header [class*="text-cream"]{color:#123e32}
-.green-editorial #site-header .btn-shimmer{color:white}
-.green-editorial #mobile-menu{background:white;border-color:#d8e1dc}
-.green-editorial #mobile-menu a{min-height:44px}
 .green-editorial>section.bg-teal-deep,.green-editorial>footer{background:#123e32}
 .green-editorial>section .text-amber-600{color:#d8e9d9}
 .green-editorial>footer a:hover{color:white}

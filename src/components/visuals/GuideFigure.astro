@@ -1,4 +1,5 @@
 ---
+import drawings from '../../data/drawings.json';
 // The shared frame of the guide diagrams (24 Dec 2026): a title, the drawing in the slot, and a caption that adds
 // something the drawing does not say. Plain HTML and CSS, so the words stay sharp, can be read by search engines and
 // need no script. Each diagram's plain-text version for the .md copy of a guide is in src/lib/guide-visual-text.ts.
@@ -8,10 +9,12 @@ const files = import.meta.glob<string>('../../styles/guide-visuals/*.css', { que
 const css = (file: string) => files[`../../styles/guide-visuals/${file}.css`].replace(/\/\*[\s\S]*?\*\/\s*/g, '');
 interface Props { name: string; title: string }
 const { name, title } = Astro.props;
+// The same drawing as a picture file (scripts/render-drawings.py), listed in sitemap-0.xml for image search.
+const picture = (drawings as Record<string, { file: string }>)[name]?.file;
 ---
 <style is:inline set:html={css('frame') + css(name)}></style>
 <figure class:list={['gv', `gv-${name}`]} role="group" aria-labelledby={`gv-${name}`} data-guide-visual={name}>
   <p class="gv-title" id={`gv-${name}`}>{title}</p>
   <slot />
-  <figcaption><slot name="caption" /></figcaption>
+  <figcaption><slot name="caption" />{picture && <a class="gv-save" href={picture} target="_blank" rel="noopener">Open this drawing as a picture</a>}</figcaption>
 </figure>

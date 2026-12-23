@@ -1,7 +1,8 @@
 type ReadingGuide = {
   title: string;
   introduction: string;
-  description?: string; // for search results: 160 characters at most, on the six topics search engines may list
+  description?: string; // for search results: 160 characters at most, on the two topics search engines may list
+  sections?: { heading: string; text: string }[]; // the written introduction of those two; the text is HTML
   articles: Record<string, string>;
 };
 
@@ -63,7 +64,21 @@ export const readingGuides: Record<string, ReadingGuide> = {
   'digital-nomads': {
     title: 'Tax and residency guides for digital nomads',
     description: 'Where digital nomads pay tax, which residency suits constant travel, and what you keep of a salary in 34 countries. Start with the guide for your situation.',
-    introduction: 'Someone who moves every few weeks has different questions from someone looking for a home base. Start with where you already work and live, then compare the residency routes that fit your travel plans.',
+    introduction: 'Digital nomads pay tax in the country where they are tax resident, and sometimes also in a country where they do the work. Travelling all year does not end that by itself, but you can change which country it is.',
+    sections: [
+      {
+        heading: 'Which tax residency suits someone who keeps travelling?',
+        text: 'It depends on how much of the year you want to spend in one place. Paraguay charges 0% on income earned outside Paraguay and asks for one visit a year while your residence is temporary. The United Arab Emirates has no income tax on a salary, but you live there for 183 days a year, or for 90 with a residence permit and a home or work there. Georgia taxes an approved small business at 1% of its turnover, up to GEL 500,000 a year, and expects you to spend 183 days in the country. Our <a href="/blog/posts/best-tax-residency-digital-nomads">comparison of 12 tax residencies</a> puts the days, costs and rates side by side.',
+      },
+      {
+        heading: 'How can digital nomads get help with filing taxes?',
+        text: 'Begin with the country where you last filed a return, because it can go on expecting one until you have left under its rules. Hire a preparer for each country that wants a return, or one firm that covers them all, and give them your travel dates, the places where you worked, your types of income and your last returns. Ask which countries and years they cover and who submits each return. Our <a href="/blog/posts/digital-nomad-taxes">guide to digital nomad taxes</a> has the questions to ask and the order to file in.',
+      },
+      {
+        heading: 'Can you simply have no tax residency?',
+        text: 'It can happen, but it rarely helps. Banks ask for a country and a tax number, and your old country can keep treating you as its resident while you have no new base. We explain this in <a href="/blog/posts/can-digital-nomads-be-tax-resident-nowhere">what happens if you are tax resident nowhere</a>.',
+      },
+    ],
     articles: {
       'digital-nomad-taxes': 'Start here if clients, employers and bank accounts are spread across countries.',
       'paraguay-digital-nomad-visa': 'Read this if you are looking for a Paraguayan visa for remote workers and want to understand the available residence route.',
@@ -113,7 +128,21 @@ export const readingGuides: Record<string, ReadingGuide> = {
   'tax-residency': {
     title: 'How to establish and document tax residency',
     description: 'How to become tax resident somewhere new and prove it: the steps, the certificate a bank asks for, and what happens when two countries both claim you.',
-    introduction: 'When someone asks where you pay tax, the useful answer depends on where you live, where you work and what you can document. Start with these three guides, followed by the country and income questions below.',
+    introduction: 'Your tax residency is the country that taxes you as one of its own people, often on income from anywhere in the world. Each country decides it with its own test, so a residence permit or a flight home does not settle it.',
+    sections: [
+      {
+        heading: 'How do you change your tax residency?',
+        text: 'Two separate things have to happen. Your old country has to stop treating you as resident, and a new country has to accept you. The first part is where most people slip, because many countries look at more than days. The UK can treat you as resident on far fewer than 183 days if you keep a home, family or work there, which you can check with our <a href="/blog/posts/uk-statutory-residence-test">UK residence calculator</a>. For the second part, Paraguay gives you a residence permit, an ID card and a tax number in that order, and the <a href="/blog/posts/paraguay-tax-residency-guide">Paraguay tax residency guide</a> goes through each step.',
+      },
+      {
+        heading: 'What proves where you are tax resident?',
+        text: 'A tax residency certificate from the tax office does, for the period printed on it. A residence card only shows where you may live. In Paraguay the tax office issues the certificate for one year at a time, and it asks for a valid ID card, the record of your entries and exits and, if you are registered as a taxpayer, returns that are up to date, with no minimum number of days. The <a href="/blog/posts/paraguay-residency-ruc-tax-certificate">certificate guide</a> shows how to apply. A bank asks for something else as well, a signed form that lists every country where you are resident.',
+      },
+      {
+        heading: 'What if two countries both say you are resident?',
+        text: 'Both can be right, because each one applies its own law. If they have a tax treaty with each other, it usually picks one of them, starting with the country where you have a permanent home. If they have no treaty, nothing picks for you and both can tax you. The <a href="/blog/posts/dual-tax-residency-tie-breaker">dual tax residency guide</a> takes you through the tests in order.',
+      },
+    ],
     articles: {
       'paraguay-tax-residency-guide': 'Follow the steps from deciding whether Paraguay fits to putting your records in order.',
       'digital-nomad-taxes': 'Start here instead if your first question is which country currently has a claim on your income.',

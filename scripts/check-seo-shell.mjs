@@ -16,6 +16,7 @@ const listed = new Set([...read('sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g
 const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('.html'));
 const footerLinks = ['/services', '/reviews', '/paraguay-residency-for-digital-nomads', '/paraguay-residency-for-founders', '/country-guides', '/paraguay-faqs'];
 const buyerPages = ['/blog/posts/paraguay-tax-residency-guide', '/blog/posts/paraguay-residency-requirements', '/blog/posts/paraguay-tax-residency-cost-2026', '/reviews'];
+const siteMenu = 'Services /services,Client stories /reviews,Guides /blog,About /our-story';
 const legalLinks = ['/privacy', '/terms', '/contact'];
 const indexedTags = [];
 const titles = new Map();
@@ -60,6 +61,14 @@ for (const file of files) {
     else check(existsSync(path.join(dist, decodeURIComponent(target.slice('/blog/'.length)))) && !target.endsWith('/'), `${page}: ${moved.includes(target) ? 'link to a redirect' : 'dead link'}: ${target}`);
   }
 
+  // One menu with the main site (SiteFrame.tsx in remix-of-nth-website-v2), on a phone too, with the blog's two offers.
+  const header = html.match(/<header class="site-header[\s\S]*?<\/header>/)?.[0] ?? '';
+  const menus = [...header.matchAll(/<nav[\s\S]*?<\/nav>/g)].map(([nav]) => [...nav.replace(/<span[\s\S]*?<\/span>/, '').matchAll(/<a[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, label]) => `${label} ${href}`).join());
+  if (page !== '/blog/404' && !html.includes('http-equiv="refresh"')) {
+    check(menus.length === 2 && menus.every((menu) => menu === siteMenu), `${page}: the menu is not the main site's: ${menus.join(' | ')}`);
+    for (const offer of ['https://nomadtaxhelp.com/paraguay-setup', 'https://nomadtaxhelp.com/4']) check(header.split(`href="${offer}"`).length === 3, `${page}: the menu lacks ${offer}, or has it on one screen size only`);
+  }
+
   // The homepage (src/pages/index.astro) has its own footer.
   const home = page === '/blog';
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
@@ -73,7 +82,12 @@ for (const file of files) {
 // /country-guides, in the funnels project, links to this heading for Spain and Germany.
 check(hasId('/blog/posts/european-nomad-tax-playbook', 'two-departures-that-go-wrong'), 'the playbook heading that /country-guides links to is gone');
 check(files.length > 50, `only ${files.length} built pages`);
-check(indexedTags.sort().join() === 'comparison,digital-nomads,nomad-setup,paraguay,tax-exit,tax-residency', `indexable tag pages: ${indexedTags}`);
+check(indexedTags.sort().join() === 'digital-nomads,tax-residency', `indexable tag pages: ${indexedTags}`);
+// Those two carry a written introduction, not only a list of guides.
+for (const tag of indexedTags) {
+  const introduction = read(`tag/${tag}/index.html`).match(/<div class="topic-introduction[\s\S]*?<\/div>/)?.[0].replace(/<[^>]+>/g, ' ') ?? '';
+  check(introduction.split(/\s+/).length > 180, `/blog/tag/${tag}: open to Google without a written introduction`);
+}
 
 check(read('sitemap.xml') === read('sitemap-index.xml'), 'sitemap.xml differs from sitemap-index.xml');
 const llms = read('llms.txt');
