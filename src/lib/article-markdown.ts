@@ -12,7 +12,6 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
   // markdown is clean for LLM ingestion. Keep the prose, drop the JSX.
   const cleanBody = (body || '')
     .replace('<BankingTranscript />', bankingTranscript.trim().split(/\r?\n\r?\n/).slice(2).join('\n\n'))
-    .replace(/<p className="sm:hidden text-sm">Swipe the table to compare both countries\.<\/p>/g, '')
     // The guide diagrams become plain text
     .replace(/<([A-Z]\w+) \/>/g, (tag, name) => guideVisualText[name] ?? tag)
     // Remove import lines

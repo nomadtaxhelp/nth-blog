@@ -59,8 +59,7 @@ export const GET: APIRoute = async () => {
     pricing_summary: {
       currency: 'USD',
       masterclass: { price_usd: 7, scope: 'Self-study training', url: 'https://nomadtaxhelp.com/4' },
-      residency_accelerator: { price_usd: 67, scope: 'A private 40-minute planning call with a Paraguay residency expert, with the masterclass training included', url: 'https://nomadtaxhelp.com/call' },
-      free_service_consultation: { price_usd: 0, scope: 'A free call to discuss the managed setup; separate from the $67 Residency Accelerator', url: 'https://nomadtaxhelp.com/application' },
+      free_service_consultation: { price_usd: 0, scope: 'A free call to discuss the managed setup', url: 'https://nomadtaxhelp.com/application' },
       premium_plus: { price_usd: 5950, scope: 'Managed Paraguay setup', url: 'https://nomadtaxhelp.com/services' },
       travel_and_accommodation: 'Separate from Premium+',
     },
@@ -84,7 +83,7 @@ export const GET: APIRoute = async () => {
     },
     contact: {
       email: organization.email,
-      consultation: 'https://nomadtaxhelp.com/call',
+      consultation: 'https://nomadtaxhelp.com/application',
       main_site: 'https://nomadtaxhelp.com',
     },
     disclaimer:
