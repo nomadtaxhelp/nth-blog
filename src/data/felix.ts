@@ -1,3 +1,6 @@
+import companyRecord from './company-record.json';
+
+export { companyRecord };
 // Centralised author + organisation entity data.
 // Used across JSON-LD schemas, About page, post bios, and llms.txt.
 
@@ -29,17 +32,11 @@ export const felix = {
   ],
 };
 
+// The company record every page prints: the same file, word for word, in the main site and the funnels project
+// (src/data/company-record.json in all three). src/integrations/profile-check.mjs fails the build when a page's record
+// changes or drops a line of it. The blog adds who we work with and what we write about.
 export const organization = {
-  name: 'Nomad Tax Help',
-  legalName: 'Nomad Help LLC',
-  alternateName: 'NomadTaxHelp',
-  disambiguatingDescription:
-    'Nomad Tax Help (nomadtaxhelp.com) is an education and facilitation company for Paraguay residency, co-founded by Felix Yanez-Bowker. It is not a tax or legal adviser and works with licensed partners on the ground.',
-  url: 'https://nomadtaxhelp.com',
-  logo: 'https://nomadtaxhelp.com/nomad-tax-help-icon.svg',
-  description:
-    'Paraguay residency education and practical setup coordination for digital nomads, remote workers and travelling founders.',
-  email: 'hello@nomadtaxhelp.com',
+  ...companyRecord,
   areaServed: 'Worldwide (excluding United States persons)',
   knowsAbout: [
     'Paraguay tax residency',
@@ -47,16 +44,6 @@ export const organization = {
     'US LLC formation for non-residents',
     'Tax exit strategy',
     'Digital nomad compliance',
-  ],
-  // The same six as the main site (src/lib/pageSchema.ts there). src/integrations/profile-check.mjs fails the build
-  // when a page's organisation record differs.
-  sameAs: [
-    'https://www.instagram.com/nomadtaxhelp_/',
-    'https://www.linkedin.com/company/nomad-tax-help/',
-    'https://www.facebook.com/profile.php?id=61584571485302',
-    'https://www.trustpilot.com/review/nomadtaxhelp.com',
-    'https://x.com/nomadtaxhelp',
-    'https://www.youtube.com/@nomad-tax-help',
   ],
 };
 

@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../components/layout/BaseLayout.astro';
+import { breadcrumb } from '../lib/breadcrumb';
 import { getCollection } from 'astro:content';
 
 const upgrades = await getCollection('upgrades');
 ---
 
 <BaseLayout
+  jsonLd={breadcrumb(['Free resources', '/blog/resources'])}
   title="Free Resources | Nomad Tax Help Blog"
   description="Free Paraguay residency checklists, a document prep PDF and a quote worksheet for digital nomads sorting tax residency, a US LLC and an international setup."
 >

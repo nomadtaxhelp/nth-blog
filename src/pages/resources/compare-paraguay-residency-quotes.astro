@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import { breadcrumb } from '../../lib/breadcrumb';
 const title = 'Compare two Paraguay residency quotes';
 const costs = [
   ['Provider’s package price', 'Enter the full package price shown in the written quote.'],
@@ -10,7 +11,7 @@ const costs = [
   ['Other agreed costs', 'Include later appointments or a change of residency category only if both quotes cover that stage.'],
 ];
 ---
-<BaseLayout title={title + ' | Nomad Tax Help'} description="Compare two Paraguay residency quotes side by side. Add fees, travel and ongoing costs, see which figures are missing, and print the worksheet.">
+<BaseLayout jsonLd={breadcrumb(['Free resources', '/blog/resources'], [title, '/blog/resources/compare-paraguay-residency-quotes'])} title={title + ' | Nomad Tax Help'} description="Compare two Paraguay residency quotes side by side. Add fees, travel and ongoing costs, see which figures are missing, and print the worksheet.">
   <div class="sheet">
     <nav aria-label="Breadcrumb"><a href="/blog">Blog</a> / <a href="/blog/resources">Free resources</a> / Quote worksheet</nav>
     <p class="imprint">Nomad Tax Help · nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes</p>
