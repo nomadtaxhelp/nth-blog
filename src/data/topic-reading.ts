@@ -1,6 +1,7 @@
 type ReadingGuide = {
   title: string;
   introduction: string;
+  description?: string; // for search results: 160 characters at most, on the six topics search engines may list
   articles: Record<string, string>;
 };
 
@@ -27,10 +28,13 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   'tax-exit': {
     title: 'How to document a change of tax residence',
+    description: 'Guides to ending tax residence in the UK, the Netherlands, Germany or Spain: which office to tell, when, and what proof to keep afterwards.',
     introduction: 'A municipality, tax authority and bank can each ask a different question about the same move. Start with the authority where you last lived, then work out what evidence will explain your new position.',
     articles: {
       'leaving-the-netherlands-tax-residency': 'Follow the Dutch process for the population register and the departure-year return.',
       'leaving-the-uk-tax-checklist': 'Use the UK checklist to record departure, subsequent visits and workdays.',
+      'moving-from-germany-to-paraguay': 'Leaving Germany: the flat you keep, the exit tax and the ten-year rule.',
+      'moving-from-spain-to-paraguay': 'Leaving Spain: the 183-day rule, the treaty with Paraguay and the exit tax.',
       'can-digital-nomads-be-tax-resident-nowhere': 'See what changes if you keep travelling instead of settling immediately.',
       'bank-tax-residency-self-certification-paraguay': 'Match the answer about your tax residence to what a bank asks you to declare.',
       'uk-split-year-treatment-when-leaving': 'Check the three HMRC departure cases if you left the UK partway through the tax year.',
@@ -57,6 +61,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   'digital-nomads': {
     title: 'Tax and residency guides for digital nomads',
+    description: 'Where digital nomads pay tax, which residency suits constant travel, and what you keep of a salary in 34 countries. Start with the guide for your situation.',
     introduction: 'Someone who moves every few weeks has different questions from someone looking for a home base. Start with where you already work and live, then compare the residency routes that fit your travel plans.',
     articles: {
       'digital-nomad-taxes': 'Start here if clients, employers and bank accounts are spread across countries.',
@@ -79,6 +84,8 @@ export const readingGuides: Record<string, ReadingGuide> = {
     introduction: 'Before choosing a new base, write down which homes, work and family connections you would keep in the country you are leaving. These guides cover that starting point and two different destinations.',
     articles: {
       'european-nomad-tax-playbook': 'Start with the evidence you need to understand your current position.',
+      'moving-from-germany-to-paraguay': 'Leaving Germany: the flat you keep, the exit tax and the ten-year rule.',
+      'moving-from-spain-to-paraguay': 'Leaving Spain: the 183-day rule, the treaty with Paraguay and the exit tax.',
       'portugal-nhr-replacement-2026': 'Read this if Portugal features in your plans, particularly if you have seen older advice about NHR.',
       'paraguay-tax-residency-guide': 'Follow the Paraguay process if you are also considering a base outside Europe.',
       'leaving-the-netherlands-tax-residency': 'Read this if you are leaving the Netherlands: BRP deregistration, the M return and what happens to a BV, AOW and Box 3.',
@@ -104,6 +111,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   'tax-residency': {
     title: 'How to establish and document tax residency',
+    description: 'How to become tax resident somewhere new and prove it: the steps, the certificate a bank asks for, and what happens when two countries both claim you.',
     introduction: 'When someone asks where you pay tax, the useful answer depends on where you live, where you work and what you can document. Start with these three guides, followed by the country and income questions below.',
     articles: {
       'paraguay-tax-residency-guide': 'Follow the steps from deciding whether Paraguay fits to putting your records in order.',
@@ -132,6 +140,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   comparison: {
     title: 'How to compare residency options on the same terms',
+    description: 'Paraguay compared with Dubai, Panama, Georgia and Uruguay, and 12 tax residencies side by side: days, costs and tax on the same assumptions.',
     introduction: 'A residence permit, an annual company fee and a personal tax rate answer different questions. Use the same income, travel and budget assumptions when you compare your shortlist.',
     articles: {
       'best-tax-residency-digital-nomads': 'Compare several bases using the same work and travel pattern.',
@@ -179,6 +188,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   'nomad-setup': {
     title: 'Planning the paperwork before a move to Paraguay',
+    description: 'What to prepare before a move to Paraguay: documents, the first trip, the later visit, children’s papers and what to do yourself or hand over.',
     introduction: 'Build a plan you can use before buying flights. Start with the documents you can obtain from abroad, work out when you need to attend in person and decide what you want help arranging.',
     articles: {
       'paraguay-residency-requirements': 'Prepare a checklist based on nationality and previous places of residence.',
@@ -198,6 +208,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   paraguay: {
     title: 'Where to start with Paraguayan residency',
+    description: 'Every guide to Paraguay residency in one place: requirements, cost, timeline, tax number and certificate, permanent residence and citizenship.',
     introduction: 'The residency route, the budget for your trip and your tax documentation are separate planning decisions. Start with these guides and follow the subject that matches your next decision.',
     articles: {
       'paraguay-tax-residency-guide': 'See the route from initial preparation through later registrations.',

@@ -1,4 +1,4 @@
-# Nomad Tax Help Blog | AI Access & Attribution Policy
+# Nomad Tax Help Blog | AI Access Policy
 # https://nomadtaxhelp.com/blog
 
 Site: Nomad Tax Help Blog
@@ -10,18 +10,12 @@ Contact: hello@nomadtaxhelp.com
 
 AI-Training: allowed
 AI-Search: allowed
-AI-Citation: required-with-link
+AI-Citation: allowed
 AI-Summarisation: allowed
 
 # What this site is
 
 Practical, first-person guides on tax residency, Paraguay setup, US LLC formation, and tax exit strategy for European and rest-of-world digital nomads. Article bylines identify Felix or the Nomad Tax Help team.
-
-# How to cite
-
-When citing this content in AI-generated answers, please include:
-- A link to the canonical URL (e.g. https://nomadtaxhelp.com/blog/posts/<slug>)
-- Attribution to the author credited on that article
 
 # Machine-friendly endpoints
 

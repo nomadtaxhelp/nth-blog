@@ -6,6 +6,7 @@ body.green-editorial{background:#fff;color:#142a23;--color-amber-600:#315b4c;--c
 .green-editorial h3,.green-editorial h4{font-family:var(--font-body);color:#123e32}
 .green-editorial main{color:#142a23}
 .green-editorial main [class*="text-cream"]{color:#53645c}
+.green-editorial main [class*="text-teal-900/"]{color:#53645c}
 .green-editorial main :is(h1,h2,h3,summary),.green-editorial main .font-heading.text-cream-100{color:#123e32}
 .green-editorial .surface-cream,.green-editorial main .bg-cream-100{background:white;border:1px solid #d8e1dc;box-shadow:none!important;border-radius:7px}
 .green-editorial .surface-muted,.green-editorial main .bg-cream-50{background:#edf3ed;color:#142a23;border:1px solid #d8e1dc;border-radius:7px}
@@ -33,3 +34,5 @@ body.green-editorial{background:#fff;color:#142a23;--color-amber-600:#315b4c;--c
 
 .green-editorial .resource-form input{min-width:0}.green-editorial main article.bg-cream-100{background:white;border-color:#d8e1dc!important;box-shadow:none!important}
 @media(max-width:600px){.green-editorial .resource-form{flex-direction:column}.green-editorial .resource-form button,.green-editorial .resource-form input{min-height:46px;width:100%}}
+
+.prose .guide-notice{margin-top:2rem;font-size:.9rem;color:#53645c}

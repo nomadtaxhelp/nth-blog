@@ -26,8 +26,17 @@ const { post, headings, relatedPosts = [] } = Astro.props;
 const { data } = post;
 const relatedTopics = Object.entries(readingGuides).filter(([, guide]) => Object.keys(guide.articles)[0] === data.slug);
 const isBankingGuide = data.slug === "paraguay-residency-after-ueno";
-// These show the short answer above the film.
-const answerAboveFilm = ["paraguay-residency-banking", "paraguay-residency-us-llc", "best-tax-residency-digital-nomads"].includes(data.slug);
+// The short answer comes before the film (the Ueno guide has its own opening).
+const answerAboveFilm = Boolean(data.video) && !isBankingGuide;
+// The title is the words people search for; Google shows our name above it (WebSite data in BaseLayout). These two keep
+// their old title until 31 December 2026: empty the list then, here and in scripts/check-guide-template.mjs.
+const pageTitle = ['paraguay-crypto-tax-residency', 'portugal-nhr-replacement-2026'].includes(data.slug) ? `${data.title} | Nomad Tax Help` : data.title;
+// The two guides with a calculator say so in their page data.
+const calculators: Record<string, { name: string; description: string }> = {
+  'uk-statutory-residence-test': { name: 'UK Statutory Residence Test calculator', description: 'Enter your UK days, homes, work and ties for one tax year to see whether HMRC’s tests make you UK tax resident.' },
+  'remote-worker-take-home-pay-by-country': { name: 'Take-home pay calculator for 34 countries', description: 'Enter a gross salary in US dollars to see what one employee keeps after income tax and social security in 34 countries, under 2026 rules.' },
+};
+const calculator = calculators[data.slug];
 // A film's length in seconds, from its ISO duration (PT4M39S), as the video sitemap reads it.
 const videoSeconds = (duration: string) => { const [, m = '0', sec = '0'] = duration.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/) ?? []; return Number(m) * 60 + Number(sec); };
 
@@ -75,6 +84,7 @@ const jsonLd = {
         : ogImageUrl,
       mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
       isPartOf: { '@id': 'https://nomadtaxhelp.com/blog/#blog' },
+      publishingPrinciples: 'https://nomadtaxhelp.com/blog/about#how-we-check-our-guides',
       inLanguage: 'en',
       articleSection: categoryLabel,
       keywords: (data.tags || []).join(', '),
@@ -117,6 +127,18 @@ const jsonLd = {
         { '@type': 'ListItem', position: 3, name: data.title },
       ],
     },
+    ...(calculator ? [{
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#calculator`,
+      ...calculator,
+      url: canonicalUrl,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      inLanguage: 'en',
+      publisher: publisherOrg,
+    }] : []),
     ...(data.dataset
       ? [{
           '@type': 'Dataset',
@@ -146,7 +168,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`${data.title} | Nomad Tax Help`}
+  title={pageTitle}
   description={data.description}
   canonicalUrl={canonicalUrl}
   ogImage={data.heroImage ? new URL(data.heroImage, 'https://nomadtaxhelp.com').href : ogImageUrl}
@@ -158,9 +180,9 @@ const jsonLd = {
     <!-- Breadcrumb -->
     <nav class="text-sm text-cream-soft/60 mb-5" aria-label="Breadcrumb">
       <ol class="flex items-center gap-1.5 flex-wrap">
-        <li><a href="/blog" class="hover:text-amber-600 no-underline text-cream-soft/60">Blog</a></li>
+        <li><a href="/blog" class="inline-block py-1.5 hover:text-amber-600 no-underline text-cream-soft/60">Blog</a></li>
         <li class="text-cream-soft/40">/</li>
-        <li><a href={`/blog/category/${data.category}`} class="hover:text-amber-600 no-underline text-cream-soft/60">{categoryLabel}</a></li>
+        <li><a href={`/blog/category/${data.category}`} class="inline-block py-1.5 hover:text-amber-600 no-underline text-cream-soft/60">{categoryLabel}</a></li>
         <li class="text-cream-soft/40">/</li>
         <li class="text-cream-100 truncate max-w-[300px]">{data.title}</li>
       </ol>
@@ -230,6 +252,7 @@ const jsonLd = {
                 <ul>{data.sources.map((source) => <li><a href={source.url}>{source.name}</a></li>)}</ul>
               </section>
             )}
+            <p class="guide-notice">This guide is general information, not tax or legal advice for your situation.</p>
           </div>
         </div>
 
@@ -274,12 +297,14 @@ const jsonLd = {
               <p class="text-sm text-cream-soft/80">
                 Felix helps digital nomads and remote entrepreneurs build legal, low-tax setups.
                 <a href="/blog/about" class="text-amber-600 hover:text-amber-700">Read more about Felix &rarr;</a>
+                <a href="/blog/about#how-we-check-our-guides" class="inline-block py-1 text-amber-600 hover:text-amber-700">How we check and correct our guides</a>
               </p>
             </div>
           </div>
         </div> : <div class="mt-12 p-6 surface-muted" data-guide-author>
           <p class="font-heading font-semibold text-cream-100">Nomad Tax Help</p>
           <p class="text-sm text-cream-soft/80">Practical residency guides using official sources and NTH's published service information. <a href="/services" class="text-amber-600 hover:text-amber-700">See our Paraguay residency service</a>.</p>
+          <p class="mt-2 text-sm"><a href="/blog/about#how-we-check-our-guides" class="inline-block py-1 text-amber-600 hover:text-amber-700">How we check and correct our guides</a></p>
         </div>}
 
         <!-- End-of-post CTA -->
