@@ -1,0 +1,28 @@
+---
+import GuideFigure from './GuideFigure.astro';
+---
+<GuideFigure name="papers" title="How each paper unlocks the next one">
+  <ol class="gv-papers-list">
+    <li>
+      <span class="gv-num" aria-hidden="true">1</span>
+      <div class="gv-box"><p class="gv-head"><strong>Residence permit</strong> <em lang="es">carnet</em></p><p>From Migraciones, the immigration office. It says you may live in Paraguay.</p></div>
+    </li>
+    <li class="gv-feeds">
+      <span class="gv-num" aria-hidden="true">2</span>
+      <div class="gv-box"><p class="gv-head"><strong>ID card</strong> <em lang="es">cédula</em></p><p>From the National Police, once the permit is granted. It says who you are.</p></div>
+    </li>
+    <li class="gv-feeds">
+      <span class="gv-num" aria-hidden="true">3</span>
+      <div class="gv-box"><p class="gv-head"><strong>Tax number</strong> <em lang="es">RUC</em></p><p>From DNIT, the tax office. You need the cédula to register, and your tax returns start here.</p></div>
+    </li>
+    <li class="gv-feeds gv-side">
+      <span class="gv-num" aria-hidden="true">+</span>
+      <div class="gv-box"><p class="gv-head"><strong>Record of your entries and exits</strong></p><p>Asked for at Migraciones, for the period you want certified.</p></div>
+    </li>
+    <li class="gv-goal">
+      <span class="gv-num" aria-hidden="true">4</span>
+      <div class="gv-box"><p class="gv-head"><strong>Tax residency certificate</strong></p><p>From DNIT. The only one of the four that says you are tax resident, for a stated period.</p></div>
+    </li>
+  </ol>
+  <Fragment slot="caption">If you are registered as a taxpayer, the line on the right shows what goes into the certificate application: a valid cédula, a RUC with its returns and payments up to date, and your travel record. One missing return can hold up the last step.</Fragment>
+</GuideFigure>

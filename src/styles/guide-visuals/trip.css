@@ -1,0 +1,12 @@
+/* 2. The first trip, office by office */
+.prose .gv-trip-list>li{position:relative;display:grid;grid-template-columns:1fr 212px;gap:20px;align-items:center;padding:0 0 16px 30px}
+.prose .gv-trip-list>li:last-child{padding-bottom:0}
+.prose .gv-trip-list>li::before{content:'';position:absolute;left:3px;top:6px;width:13px;height:13px;border-radius:50%;background:#123e32;z-index:1}
+.prose .gv-trip-list>li:not(:last-child)::after{content:'';position:absolute;left:8.5px;top:12px;height:100%;border-left:2px solid #8fa99c}
+.prose .gv-trip-list .gv-folder{padding:10px 12px;background:#fff;border:1px solid #cbd8d0;border-radius:6px;font-size:14px;line-height:1.35}
+.prose .gv-trip-list .gv-sheets{display:flex;gap:4px;margin-bottom:7px}
+.prose .gv-trip-list .gv-sheets i{width:15px;height:20px;border:1.5px solid #6f8d7f;border-radius:2px;background:#edf3ed}
+.prose .gv-trip-list .gv-sheets i.new{background:#f5c542;border-color:#8a6500}
+.prose .gv-trip-list .gv-goal .gv-folder{display:flex;gap:8px;background:#123e32;border-color:#123e32;color:#fff}
+.prose .gv-trip-list .gv-out{color:#f5c542;font-weight:700}
+@container(max-width:520px){.prose .gv-trip-list>li{grid-template-columns:1fr;gap:9px;padding-bottom:22px}.prose .gv-trip-list .gv-folder{display:flex;align-items:center;gap:10px}.prose .gv-trip-list .gv-sheets{margin:0}}

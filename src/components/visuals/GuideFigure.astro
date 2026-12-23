@@ -1,0 +1,17 @@
+---
+// The shared frame of the guide diagrams (24 Dec 2026): a title, the drawing in the slot, and a caption that adds
+// something the drawing does not say. Plain HTML and CSS, so the words stay sharp, can be read by search engines and
+// need no script. Each diagram's plain-text version for the .md copy of a guide is in src/lib/guide-visual-text.ts.
+// The styles go into the page beside the diagram, not into a stylesheet: one more file in the head delayed the first
+// paint by about 50 ms on a slow phone, for something far below the first screen.
+const files = import.meta.glob<string>('../../styles/guide-visuals/*.css', { query: '?raw', import: 'default', eager: true });
+const css = (file: string) => files[`../../styles/guide-visuals/${file}.css`].replace(/\/\*[\s\S]*?\*\/\s*/g, '');
+interface Props { name: string; title: string }
+const { name, title } = Astro.props;
+---
+<style is:inline set:html={css('frame') + css(name)}></style>
+<figure class:list={['gv', `gv-${name}`]} role="group" aria-labelledby={`gv-${name}`} data-guide-visual={name}>
+  <p class="gv-title" id={`gv-${name}`}>{title}</p>
+  <slot />
+  <figcaption><slot name="caption" /></figcaption>
+</figure>

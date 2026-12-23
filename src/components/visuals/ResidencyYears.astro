@@ -1,0 +1,16 @@
+---
+import GuideFigure from './GuideFigure.astro';
+---
+<GuideFigure name="years" title="Your residency, year by year">
+  <ol class="gv-years-list">
+    <li class="gv-temp gv-start"><p class="gv-when">First trip</p><p><strong>You file for temporary residence</strong>, which lasts up to two years.</p></li>
+    <li class="gv-temp gv-gap"><p>No more than <strong>one year</strong> away in a row</p></li>
+    <li class="gv-temp"><p class="gv-when">Within a year of leaving</p><p><strong>First return visit.</strong> The count starts again on the day you fly out.</p></li>
+    <li class="gv-temp gv-gap"><p>No more than <strong>one year</strong> away in a row</p></li>
+    <li class="gv-switch"><p class="gv-when">Last three months of the temporary card</p><p><strong>Second return visit, and you apply for permanent residence.</strong> Timed well, one trip does both.</p></li>
+    <li class="gv-perm gv-gap gv-long"><p>No more than <strong>three years</strong> away in a row</p></li>
+    <li class="gv-perm"><p class="gv-when">Well inside every three years</p><p><strong>A visit keeps the status.</strong> Permanent residence has no end date.</p></li>
+    <li class="gv-perm"><p class="gv-when">Every ten years</p><p><strong>You renew the card</strong>, not the residence.</p></li>
+  </ol>
+  <Fragment slot="caption">Not drawn to scale. Time your first return visit so that the next one falls inside the three-month window. If you go back too early in the first year, the second visit comes due before the window opens and you need an extra trip.</Fragment>
+</GuideFigure>

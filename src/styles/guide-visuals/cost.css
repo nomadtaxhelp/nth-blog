@@ -1,0 +1,7 @@
+/* 6. Cost by step */
+.prose .gv-cost-list>li{display:grid;grid-template-columns:1fr auto;gap:7px 16px;align-items:end;padding:0 0 15px}
+.prose .gv-cost-list>li:last-child{padding:14px 0 0;border-top:1px solid #cbd8d0}
+.prose .gv-cost-list .gv-sum{font-weight:700;color:#123e32;font-variant-numeric:tabular-nums}
+.prose .gv-cost-list .gv-bar{position:relative;grid-column:1/-1;height:14px;background:linear-gradient(#d8e1dc,#d8e1dc) bottom/100% 1px no-repeat}
+.prose .gv-cost-list .gv-bar i{position:absolute;top:0;bottom:0;background:#36856b;border-radius:0 4px 4px 0}
+.prose .gv-cost-list .gv-total i{background:#123e32}

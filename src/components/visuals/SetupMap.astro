@@ -1,0 +1,29 @@
+---
+import GuideFigure from './GuideFigure.astro';
+---
+<GuideFigure name="setup" title="Where the money goes, and who asks about it">
+  <p class="gv-cols" aria-hidden="true"><span>The money</span><span>Who asks about it</span></p>
+  <ol class="gv-setup-list">
+    <li>
+      <p class="gv-node"><strong>Your clients</strong><span>pay the invoice</span></p>
+    </li>
+    <li>
+      <p class="gv-node"><strong>Your US LLC</strong><span>receives it in the business account and pays its own costs</span></p>
+      <ul class="gv-asks">
+        <li><strong>The bank</strong> asks what the company does, who owns it and where you really live.</li>
+        <li><strong>The IRS</strong> asks for Form 5472 for any year with a reportable transaction, even one with no sales.</li>
+      </ul>
+    </li>
+    <li class="gv-goal">
+      <p class="gv-node"><strong>You</strong><span>receive the profit in your personal account, as an owner distribution</span></p>
+      <ul class="gv-asks">
+        <li><strong>Paraguay</strong> asks where you did the work. Outside Paraguay it is 0%. Inside, it is 8% to 10% income tax, and VAT on the fee.</li>
+        <li><strong>Your old country</strong> asks whether you have really stopped being resident there.</li>
+      </ul>
+    </li>
+    <li>
+      <p class="gv-node"><strong>Your life</strong><span>rent, food and travel, never paid from the LLC</span></p>
+    </li>
+  </ol>
+  <Fragment slot="caption">Each one asks its own question, and an answer to one does not settle the others. A US company does not make you resident in Paraguay, and a Paraguayan residence card does not end your tax at home.</Fragment>
+</GuideFigure>
