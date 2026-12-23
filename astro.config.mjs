@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 import { navigationOnly } from './src/data/archive-policy.mjs';
 import indexNow from './src/integrations/indexnow.mjs';
+import profileCheck from './src/integrations/profile-check.mjs';
 
 // Keep sitemap dates tied to each page's editorial update, not each deployment.
 const editorialDates = new Map([
@@ -21,7 +22,6 @@ const editorialDates = new Map([
   ['https://nomadtaxhelp.com/blog/faq', '2026-12-15'],
   ['https://nomadtaxhelp.com/blog/glossary', '2026-12-15'],
 ]);
-const tagCounts = new Map();
 const hubLatest = new Map();
 for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))) {
   if (!name.endsWith('.mdx')) continue;
@@ -34,7 +34,6 @@ for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))
   const hubs = ['https://nomadtaxhelp.com/blog/', 'https://nomadtaxhelp.com/blog/posts'];
   if (data.category) hubs.push('https://nomadtaxhelp.com/blog/category/' + data.category);
   for (const hub of hubs) if (!hubLatest.has(hub) || postDate > hubLatest.get(hub)) hubLatest.set(hub, postDate);
-  for (const tag of new Set(data.tags || [])) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
 }
 
 for (const [hub, date] of hubLatest) editorialDates.set(hub, date);
@@ -55,10 +54,10 @@ export default defineConfig({
   integrations: [mdx(), sitemap({
     filter: (page) => {
       const tag = new URL(page).pathname.match(/^\/blog\/tag\/([^/]+)\/?$/)?.[1];
-      return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag, tagCounts.get(tag));
+      return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag);
     },
     serialize: (item) => ({ ...item, ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
-  }), indexNow()],
+  }), profileCheck(), indexNow()],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -43,7 +43,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  noindex={navigationOnly(slug, tagged.length)}
+  noindex={navigationOnly(slug)}
   jsonLd={jsonLd}
   title={guide ? `${guide.title} | Nomad Tax Help` : `Posts tagged "${slug}" | Nomad Tax Help Blog`}
   description={guide?.introduction ?? `All Nomad Tax Help blog posts tagged with "${slug}".`}
