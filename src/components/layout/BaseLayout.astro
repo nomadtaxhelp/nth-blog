@@ -88,21 +88,7 @@ posthog.register({
 // engines can identify the publisher entity consistently.
 const organizationJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': 'https://nomadtaxhelp.com/#organization',
-  name: organization.name,
-  legalName: organization.legalName,
-  alternateName: organization.alternateName,
-  disambiguatingDescription: organization.disambiguatingDescription,
-  url: organization.url,
-  logo: {
-    '@type': 'ImageObject',
-    url: organization.logo,
-  },
-  description: organization.description,
-  email: organization.email,
-  areaServed: organization.areaServed,
-  knowsAbout: organization.knowsAbout,
+  ...organization,
   founder: {
     '@type': 'Person',
     '@id': 'https://nomadtaxhelp.com/blog/about#felix',
@@ -112,8 +98,6 @@ const organizationJsonLd = {
     jobTitle: felix.jobTitle,
     sameAs: felix.sameAs,
   },
-  contactPoint: { "@type": "ContactPoint", contactType: "Customer support", email: organization.email, url: "https://nomadtaxhelp.com/contact" },
-  sameAs: organization.sameAs,
 };
 const collectionPage = /\/blog(?:\/(?:posts|category\/[^/]+|tag\/[^/]+|resources))?$/.test(Astro.url.pathname.replace(/\/$/, ''));
 const pageJsonLd = {

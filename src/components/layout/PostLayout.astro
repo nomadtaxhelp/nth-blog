@@ -13,7 +13,7 @@ import EndOfPostCTA from '../cta/EndOfPostCTA.astro';
 import SidebarCTA from '../cta/SidebarCTA.astro';
 import ExitIntentModal from '../cta/ExitIntentModal.astro';
 import CategoryPill from '../ui/CategoryPill.astro';
-import { felix, organization } from '../../data/felix';
+import { companyRecord, felix } from '../../data/felix';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -56,21 +56,7 @@ const personAuthor = {
   sameAs: felix.sameAs,
 };
 
-const publisherOrg = {
-  '@type': 'Organization',
-  '@id': 'https://nomadtaxhelp.com/#organization',
-  name: organization.name,
-  legalName: organization.legalName,
-  alternateName: organization.alternateName,
-  disambiguatingDescription: organization.disambiguatingDescription,
-  url: organization.url,
-  logo: {
-    '@type': 'ImageObject',
-    url: organization.logo,
-  },
-  contactPoint: { "@type": "ContactPoint", contactType: "Customer support", email: organization.email, url: "https://nomadtaxhelp.com/contact" },
-  sameAs: organization.sameAs,
-};
+const publisherOrg = companyRecord;
 
 const jsonLd = {
   '@context': 'https://schema.org',
