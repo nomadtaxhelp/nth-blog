@@ -26,6 +26,8 @@ const { post, headings, relatedPosts = [] } = Astro.props;
 const { data } = post;
 const relatedTopics = Object.entries(readingGuides).filter(([, guide]) => Object.keys(guide.articles)[0] === data.slug);
 const isBankingGuide = data.slug === "paraguay-residency-after-ueno";
+// These two show the short answer above the film.
+const answerAboveFilm = ["paraguay-residency-banking", "paraguay-residency-us-llc"].includes(data.slug);
 // A film's length in seconds, from its ISO duration (PT4M39S), as the video sitemap reads it.
 const videoSeconds = (duration: string) => { const [, m = '0', sec = '0'] = duration.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/) ?? []; return Number(m) * 60 + Number(sec); };
 
@@ -208,12 +210,13 @@ const jsonLd = {
         </div>
 
         {isBankingGuide && data.answerCapsule && <p class="mb-6 text-lg leading-relaxed" data-answer-capsule="true">{data.answerCapsule}</p>}
+        {answerAboveFilm && data.answerCapsule && <AnswerCapsule text={data.answerCapsule} />}
         {data.video && <GuideVideo video={data.video} />}
 
         </div>
 
         <!-- Answer capsule -->
-        {!isBankingGuide && data.answerCapsule && (
+        {!isBankingGuide && !answerAboveFilm && data.answerCapsule && (
           <AnswerCapsule text={data.answerCapsule} />
         )}
 
