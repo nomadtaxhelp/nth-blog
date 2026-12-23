@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import { breadcrumb } from '../../lib/breadcrumb';
 import CategoryPill from '../../components/ui/CategoryPill.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
@@ -72,7 +73,7 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, breadcrumb([label, `/blog/category/${slug}`])]}
   title={`${label} | Nomad Tax Help Blog`}
   description={description}
 >
