@@ -164,7 +164,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
     articles: {
       'is-paraguay-tax-residency-legit': 'Review the legal basis and the limits of a residency claim.',
       'paraguay-residency-ruc-tax-certificate': 'Check what a residence permit, cédula, RUC and tax certificate each document.',
-      'choose-paraguay-residency-agency': 'Test a proposed scope of work against specific documents and responsibilities.',
+      'paraguay-residency-providers-compared': 'Compare what eleven providers publish on price, trips and tax documents.',
     },
   },
   nhr: {
