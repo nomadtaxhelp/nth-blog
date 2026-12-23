@@ -18,14 +18,15 @@ export const guideVisualText: Record<string, string> = {
 - Outside Paraguay, 0%: work done in another country for clients abroad, pay from your own foreign company for work done abroad, and income from assets held abroad in your own name.
 - Inside Paraguay, 8% to 10%: the same work done from a flat in Asunción, once it brings in more than PYG 80 million a year. Gains on assets in Paraguay, and dividends from a Paraguayan company: 8%.
 - One project, two countries: code written in Colombia is 0%, testing done in Asunción is taxed.
-- Earned outside, but taxed as if it were inside: work abroad for a client who is a Paraguayan taxpayer, if you are one too, and money earned abroad through a Paraguayan company.`,
+- Earned outside, but taxed as if it were inside: work abroad for a client who is a Paraguayan taxpayer, if you are one too, and money earned abroad through a Paraguayan company.
+- This is income tax only. Freelance work done from Paraguay also carries VAT, from the first invoice.`,
   SetupMap: `**Diagram: where the money goes, and who asks about it**
 
 Your clients pay your US LLC. The LLC pays its own costs and sends the profit to your personal account as an owner distribution. You pay your rent, food and travel from there.
 
 - The bank asks what the company does, who owns it and where you really live.
 - The IRS asks for Form 5472 for any year with a reportable transaction.
-- Paraguay asks where you did the work: outside Paraguay is 0%, inside is 8% to 10%.
+- Paraguay asks where you did the work: outside Paraguay is 0%, inside is 8% to 10% income tax, and VAT on the fee.
 - Your old country asks whether you have really stopped being resident there.`,
   ResidencyYears: `**Diagram: your residency, year by year**
 
