@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { guideVisualText } from './guide-visual-text';
-import { filmText, stepFilms } from '../data/films';
+import { filmNote, filmText, stepFilms } from '../data/films';
 import bankingTranscript from '../../public/videos/felix-paraguay-banking-20261210.txt?raw';
 
 export function articleMarkdown(post: CollectionEntry<'posts'>): string {
@@ -76,6 +76,6 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
     ? '\n\n## Sources\n\n' + data.sources.map((source: { name: string; url: string }) => `- [${source.name}](${source.url})`).join('\n')
     : '';
   const words = data.slug === 'paraguay-residency-after-ueno' ? undefined : filmText[data.video?.youtubeId ?? ''];
-  const film = words ? `\n\n## What Felix says in the film\n\n${words.map(({ time, words }) => `${time} ${words}`).join('\n\n')}` : '';
+  const film = words ? `\n\n## What Felix says in the film\n\n${filmNote[data.video!.youtubeId!]}\n\n${words.map(({ time, words }) => `${time} ${words}`).join('\n\n')}` : '';
   return frontmatter + cleanBody + faqSection + film + sources;
 }

@@ -14,7 +14,7 @@ const guides = {
   'paraguay-residency-us-llc': ['setup', ['owner distribution', 'Form 5472', 'reportable transaction', '8% to 10%', 'no sales', '10% VAT on the fee']],
   'maintaining-paraguay-residency': ['years', ['Up to two years', 'One year in a row', 'Three years in a row', 'every ten years', 'last three months']],
   'paraguay-permanent-residency': ['years', ['three months before expiry', 'renewed every ten years', 'three years away', 'More than one year in a row']],
-  'paraguay-tax-residency-cost-2026': ['cost', ['US$2,995', 'US$1,075', 'US$1,300', 'six nights at US$70', 'US$200', 'US$470', 'the same fee again']],
+  'paraguay-tax-residency-cost-2026': ['cost', ['US$3,045', 'US$1,125', 'US$1,300', 'six nights at US$70', 'US$200', 'US$470', 'the same fee again']],
 };
 const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const failures = [];

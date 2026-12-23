@@ -1,10 +1,10 @@
 ---
 // What Felix says in the film above, folded shut.
-const { words: text } = Astro.props as { words: { time: string; words: string }[] };
+const { words: text, note } = Astro.props as { words: { time: string; words: string }[]; note: string };
 ---
+<p class="film-text-note">About this film: {note}</p>
 <details class="film-text">
   <summary>Read the film</summary>
-  <p class="film-text-note">Lightly edited for reading. Where a figure differs from the guide below, use the guide, because it is newer. The 0% in Paraguay is for income earned outside Paraguay.</p>
     {text.map(({ time, words }) => <p><span>{time}</span> {words}</p>)}
 </details>
 <style>
@@ -12,5 +12,5 @@ const { words: text } = Astro.props as { words: { time: string; words: string }[
   .film-text summary { cursor: pointer; padding: .6rem 0; font-weight: 600; color: #123e32; }
   .film-text p { margin: 0 0 .9rem; }
   .film-text span { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .3em; }
-  .film-text .film-text-note { color: #53645c; font-size: .88rem; }
+  .film-text-note { margin: 0 0 .9rem; color: #53645c; font-size: .88rem; line-height: 1.6; }
 </style>

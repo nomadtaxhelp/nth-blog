@@ -3,7 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import '../../styles/banking-guide.css';
 import GuideVideo from '../post/GuideVideo.astro';
 import FilmText from '../post/FilmText.astro';
-import { filmText } from '../../data/films';
+import { filmNote, filmText } from '../../data/films';
 import saved from '../../data/saved-copies.json';
 import AnswerCapsule from '../post/AnswerCapsule.astro';
 import TableOfContents from '../post/TableOfContents.astro';
@@ -107,7 +107,7 @@ const jsonLd = {
       thumbnailUrl: [data.video.poster],
       uploadDate: data.video.uploadDate.toISOString(),
       duration: data.video.duration,
-      ...(filmWords ? { transcript: filmWords.map(({ words }) => words).join(' ') } : {}),
+      ...(filmWords ? { transcript: `[Note from the editors: ${filmNote[data.video.youtubeId!]}] ${filmWords.map(({ words }) => words).join(' ')}` } : {}),
       ...(data.video.youtubeId
         ? { embedUrl: `https://www.youtube.com/embed/${data.video.youtubeId}`, sameAs: `https://www.youtube.com/watch?v=${data.video.youtubeId}` }
         : { contentUrl: data.video.contentUrl }),
@@ -229,7 +229,7 @@ const jsonLd = {
         {isBankingGuide && data.answerCapsule && <p class="mb-6 text-lg leading-relaxed" data-answer-capsule="true">{data.answerCapsule}</p>}
         {answerAboveFilm && data.answerCapsule && <AnswerCapsule text={data.answerCapsule} />}
         {data.video && <GuideVideo video={data.video} />}
-        {filmWords && <FilmText words={filmWords} />}
+        {filmWords && <FilmText words={filmWords} note={filmNote[data.video!.youtubeId!]} />}
 
         </div>
 

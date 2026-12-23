@@ -15,6 +15,16 @@ export const filmText: Record<string, { time: string; words: string }[]> = {
   'vWJ5DqYN-tk': paragraphs(banking),
 };
 
+// Printed above a film's words on the page, in the .md copy and in the page data. The words stay as spoken.
+const plain = 'Felix’s words are lightly edited for reading. Where a figure differs from the guide, use the guide, because it is newer. The 0% in Paraguay is for income earned outside Paraguay.';
+const oecd = `${plain} “OECD-aligned” is Felix’s own description: the OECD does not approve or certify residencies.`;
+export const filmNote: Record<string, string> = {
+  fFu8Ag2YGUA: `${plain} Three points are shorter in the film than in the rules. The UAE also has a 90-day route, for people with a residence permit and a home, job or business there. Panama also accepts a permanent home there instead of the days. UAE company tax is 9% on taxable profit above AED 375,000, not on revenue.`,
+  '4B19iCmO1Zw': oecd,
+  eRDEvaGMi1A: oecd,
+  'vWJ5DqYN-tk': plain,
+};
+
 export const stepFilms = {
   setup: {
     title: 'Paraguay residency and tax setup, explained by Felix',

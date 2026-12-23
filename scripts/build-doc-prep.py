@@ -21,7 +21,7 @@ SECTIONS = [
         'Names, dates and ID numbers match on every paper. If a paper shows another ID number, bring that ID too.',
         'The police certificate is valid on the day you file. With no expiry date on it, Migraciones counts six months from its issue.',
         'Spanish translations come after the apostille, from a sworn translator registered in Paraguay. A translation made abroad needs its own apostille.',
-        'Yellow fever certificate, at least 10 days old, if you arrive from a risk area such as São Paulo. A stop of up to 24 hours is exempt.',
+        'Yellow fever certificate, at least 10 days old, if you are aged 1 to 59 and arrive from a risk area such as São Paulo. A stop of up to 24 hours is exempt.',
         'A real address in Paraguay to declare. You need it again for the certificate of life and residence when you apply for the ID card.',
         'Four to seven days in Asunción, on working days.',
     ]),
@@ -30,7 +30,7 @@ SECTIONS = [
         'INTERPOL record and the police record for foreigners, both from age 14.',
         'The original and one certified copy of each record.',
         'The government fee: PYG 2,926,925 in cash, about US$470.',
-        'Two sworn declarations, signed when you file: your occupation and your address in Paraguay.',
+        'Two sworn declarations, signed when you file: one to respect Paraguayan law, and one that states your occupation and your address in Paraguay.',
         'The filing receipt (<i>contraseña</i>). Photograph it, because the original is needed to collect the card.',
     ]),
     ('For a child', [
@@ -47,7 +47,7 @@ page.setAuthor('Nomad Tax Help')
 page.setFillColor(green)
 page.rect(0, height - 122, width, 122, stroke=0, fill=1)
 page.setFillColor(HexColor('#ffffff'))
-for text, size, y in [('Nomad Tax Help', 10, 32), ('Paraguay residency document checklist', 21, 62), ('Ordinary temporary residence under Migration Law 6984/2022, for one applicant', 10.5, 84), (f'Checked against the official list on {CHECKED}', 9, 102)]:
+for text, size, y in [('Nomad Tax Help', 10, 32), ('Paraguay residency document checklist', 21, 62), ('Ordinary temporary residence under Migration Law 6984/2022, for one applicant', 10.5, 84), (f'Checked on {CHECKED} against a copy of the official list from 16 December 2026', 9, 102)]:
     page.setFont('Helvetica', size)
     page.drawString(42, height - y, text)
 

@@ -57,6 +57,31 @@ for (const [slug, words] of [
   for (const slug of ['paraguay-residency-requirements', 'paraguay-foreign-income-tax', 'maintaining-paraguay-residency', 'paraguay-digital-nomad-visa', 'paraguay-residency-days-and-timeline']) check(prose(slug).includes('/blog/posts/living-in-paraguay'), `${slug}: no link to the guide on living in Paraguay`);
 }
 
+// The ID card's own papers (about US$51) are in the do-it-yourself cost, and every sum that depends on it agrees.
+for (const file of everyPage) for (const [old] of text(read(file)).matchAll(/US\$800 to (US)?\$1,350|US\$2,995|US\$1,075|US\$1,425|US\$5,670|US\$10,490|US\$1,500 to US\$2,050/g)) check(false, `${file}: the old do-it-yourself cost, "${old}"`);
+{
+  const n = (value) => Number(value.replaceAll(',', ''));
+  const words = text(prose('paraguay-tax-residency-cost-2026'));
+  const [, one, oneSum] = words.match(/with US\$([\d,]+) of paperwork: US\$([\d,]+)/) ?? [, '0', '0'];
+  check(n(one) === (850 + 1400) / 2 && n(oneSum) === n(one) + 1920, `cost guide: US$${one} of paperwork and US$${oneSum} for the first year do not add up`);
+  check(words.includes('About PYG 316,000, or US$51'), 'cost guide: the other papers for the ID card are missing');
+  check(/about 558,700, or US\$90/.test(text(prose('paraguay-cedula-for-foreigners'))), 'cédula guide: its total for the ID card changed, so check the cost guide');
+}
+
+// The fact check of 24 December 2026.
+for (const slug of ['paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency']) {
+  const words = text(prose(slug));
+  check(/PYG 80 million/.test(words) && /10% VAT/.test(words), `${slug}: tax on work done in Paraguay needs the PYG 80 million line and the VAT`);
+  check(!/pays 8% to 10%|pay 8% to 10% there/.test(words), `${slug}: says 8% to 10% without the PYG 80 million line`);
+}
+check(/labour ministry's migration database that day/.test(text(prose('paraguay-vs-georgia-tax-residency'))), 'Georgia guide: the 1 January 2027 date belongs to the migration database');
+for (const [slug, note] of [['paraguay-residency-diy-vs-agency', /the OECD does not approve or certify residencies/], ['paraguay-residency-us-llc', /the OECD does not approve or certify residencies/], ['best-tax-residency-digital-nomads', /UAE also has a 90-day route[\s\S]*9% on taxable profit above AED 375,000/]]) {
+  const [block = ''] = pages[slug].match(/<p class="film-text-note"[\s\S]*?<\/p>\s*<details class="film-text"/) ?? []; // in view, above the fold-out
+  const [, spoken = ''] = pages[slug].match(/"transcript":"((?:[^"\\]|\\.)*)"/) ?? [];
+  for (const [where, words] of [['page', text(block)], ['.md copy', read(`posts/${slug}.md`)], ['page data', spoken]]) check(note.test(words) && /income earned outside Paraguay/.test(words), `${slug}: no note beside the film's words in the ${where}`);
+}
+check(/Panama also accepts a permanent home/.test(text(prose('paraguay-vs-panama-tax-residency'))), 'Panama guide: the film caption leaves out the permanent home');
+
 // The Paraguayan terms lead to the glossary where a main guide first uses them.
 const glossary = read('glossary/index.html');
 for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-tax-residency-cost-2026', 'paraguay-residency-ruc-tax-certificate', 'paraguay-tax-residency-guide', 'paraguay-residency-diy-vs-agency', 'paraguay-digital-nomad-visa']) {
