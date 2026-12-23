@@ -1,6 +1,14 @@
 ---
 const calLink = 'https://nomadtaxhelp.com/call';
 const currentYear = new Date().getFullYear();
+const servicePages = [
+  { href: '/services', label: 'Paraguay residency services' },
+  { href: '/reviews', label: 'Client reviews' },
+  { href: '/paraguay-residency-for-digital-nomads', label: 'For digital nomads' },
+  { href: '/paraguay-residency-for-founders', label: 'For founders' },
+  { href: '/country-guides', label: 'Country guides' },
+  { href: '/paraguay-faqs', label: 'Paraguay residency FAQs' },
+];
 ---
 
 <!-- Footer CTA strip -->
@@ -24,13 +32,23 @@ const currentYear = new Date().getFullYear();
 
 <!-- Footer -->
 <footer class="bg-teal-deep border-t border-cream-100/10 text-cream-soft/70 py-10 px-5">
-  <div class="max-w-[1200px] mx-auto grid gap-8 md:grid-cols-3">
+  <div class="max-w-[1200px] mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-4">
     <!-- Brand -->
     <div>
       <img src="/blog/brand/nth-oneline-cream.svg" alt="Nomad Tax Help" width="230" height="30" class="mb-5" />
       <p class="text-sm leading-relaxed text-cream-soft/70">
         We help digital nomads and remote entrepreneurs build legal, compliant, low-tax setups. Paraguay residency, US LLC formation, and tax exit strategy.
       </p>
+    </div>
+
+    <!-- Paraguay residency pages on the main site -->
+    <div>
+      <p class="font-heading font-semibold text-cream-100 text-sm mb-3 uppercase tracking-wider">Paraguay residency</p>
+      <nav class="flex flex-col gap-2" aria-label="Paraguay residency">
+        {servicePages.map(({ href, label }) => (
+          <a href={href} class="text-sm text-cream-soft/70 hover:text-amber-600 no-underline transition-colors duration-200">{label}</a>
+        ))}
+      </nav>
     </div>
 
     <!-- Nav -->
