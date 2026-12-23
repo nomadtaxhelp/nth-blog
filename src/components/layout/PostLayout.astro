@@ -26,8 +26,8 @@ const { post, headings, relatedPosts = [] } = Astro.props;
 const { data } = post;
 const relatedTopics = Object.entries(readingGuides).filter(([, guide]) => Object.keys(guide.articles)[0] === data.slug);
 const isBankingGuide = data.slug === "paraguay-residency-after-ueno";
-// These two show the short answer above the film.
-const answerAboveFilm = ["paraguay-residency-banking", "paraguay-residency-us-llc"].includes(data.slug);
+// These show the short answer above the film.
+const answerAboveFilm = ["paraguay-residency-banking", "paraguay-residency-us-llc", "best-tax-residency-digital-nomads"].includes(data.slug);
 // A film's length in seconds, from its ISO duration (PT4M39S), as the video sitemap reads it.
 const videoSeconds = (duration: string) => { const [, m = '0', sec = '0'] = duration.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/) ?? []; return Number(m) * 60 + Number(sec); };
 
