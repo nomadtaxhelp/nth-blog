@@ -1,5 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { guideVisualText } from './guide-visual-text';
+import { filmText, stepFilms } from '../data/films';
 import bankingTranscript from '../../public/videos/felix-paraguay-banking-20261210.txt?raw';
 
 export function articleMarkdown(post: CollectionEntry<'posts'>): string {
@@ -12,6 +13,8 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
   // markdown is clean for LLM ingestion. Keep the prose, drop the JSX.
   const cleanBody = (body || '')
     .replace('<BankingTranscript />', bankingTranscript.trim().split(/\r?\n\r?\n/).slice(2).join('\n\n'))
+    // A film beside a step becomes its summary and a link to the film
+    .replace(/<StepFilm film="(\w+)">([\s\S]*?)<\/StepFilm>/g, (_, film: keyof typeof stepFilms, summary) => `${summary.trim()} [Watch the film: ${stepFilms[film].title}](https://www.youtube.com/watch?v=${stepFilms[film].youtubeId})`)
     // The guide diagrams become plain text
     .replace(/<([A-Z]\w+) \/>/g, (tag, name) => guideVisualText[name] ?? tag)
     // Remove import lines
@@ -72,5 +75,7 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
   const sources = data.sources?.length
     ? '\n\n## Sources\n\n' + data.sources.map((source: { name: string; url: string }) => `- [${source.name}](${source.url})`).join('\n')
     : '';
-  return frontmatter + cleanBody + faqSection + sources;
+  const words = data.slug === 'paraguay-residency-after-ueno' ? undefined : filmText[data.video?.youtubeId ?? ''];
+  const film = words ? `\n\n## What Felix says in the film\n\n${words.map(({ time, words }) => `${time} ${words}`).join('\n\n')}` : '';
+  return frontmatter + cleanBody + faqSection + film + sources;
 }

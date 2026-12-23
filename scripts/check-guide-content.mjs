@@ -1,0 +1,72 @@
+// What the second pass over the guides added (24 Dec 2026, jobs 1, 82, 90, 93, 112, 114, 115, 121, 122 and 146 of the
+// search queue). Run after a build: node scripts/check-guide-content.mjs
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '../dist/client');
+const read = (file) => readFileSync(path.join(root, file), 'utf8');
+const problems = [];
+const check = (ok, message) => { if (!ok) problems.push(message); };
+const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const slugs = readdirSync(path.join(root, 'posts'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => name);
+const pages = Object.fromEntries(slugs.map((slug) => [slug, read(`posts/${slug}/index.html`)]));
+// The guide's own words: from the start of the text to the topic links and sources that the template adds.
+const prose = (slug) => pages[slug].slice(pages[slug].indexOf('class="prose"')).split('<section class="mt-12"')[0];
+
+// One yearly cost after year one, on every built page: $1,400 to $1,800.
+const everyPage = readdirSync(root, { recursive: true }).filter((file) => /\.(html|md|txt|json)$/.test(file));
+for (const file of everyPage) {
+  const words = text(read(file));
+  for (const [found] of words.matchAll(/\$[\d,]+ to \$?[\d,]+ (a|per|each) year\b/g)) check(/^\$1,400 to \$1,800/.test(found), `${file}: another yearly figure, "${found}"`);
+  check(!/1,775|go through it on a call/.test(words), `${file}: the old yearly cost`);
+}
+for (const slug of ['paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'best-tax-residency-digital-nomads']) check(/\$1,400 to \$1,800 with our service/.test(text(prose(slug))), `${slug}: the table does not give the yearly cost for Paraguay`);
+
+// Films: the words under four of them, and a film beside the step it explains.
+for (const slug of ['best-tax-residency-digital-nomads', 'paraguay-residency-banking', 'paraguay-residency-diy-vs-agency', 'paraguay-residency-us-llc']) {
+  const [block = ''] = pages[slug].match(/<details class="film-text"[\s\S]*?<\/details>/) ?? [];
+  check(/<summary[^>]*>Read the film<\/summary>/.test(block) && text(block).length > 1500, `${slug}: no "Read the film" with the words`);
+  check(!/—|\b(um|uh)\b|24\/7/i.test(text(block)), `${slug}: the film text holds a dash, a filler word or "24/7"`);
+  check(pages[slug].includes('"transcript":'), `${slug}: the film's words are not in the page data`);
+}
+for (const [slug, id] of [['paraguay-residency-requirements', 'x6Fyx7-F5gY'], ['paraguay-residency-days-and-timeline', 'x6Fyx7-F5gY'], ['paraguay-tax-residency-cost-2026', 'x6Fyx7-F5gY'], ['paraguay-vs-georgia-tax-residency', 'fFu8Ag2YGUA'], ['paraguay-vs-panama-tax-residency', 'fFu8Ag2YGUA']]) check(new RegExp(`<aside class="step-film"[\\s\\S]*?data-youtube="${id}"`).test(prose(slug)), `${slug}: the film is not beside its step`);
+
+// The words buyers type, and why people leave.
+const headings = (slug) => [...prose(slug).matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(([, words]) => text(words)).join(' | ');
+check(/golden visa/i.test(headings('paraguay-residency-by-investment')), 'investor guide: no "golden visa" heading');
+check(/moving to Paraguay/i.test(headings('paraguay-residency-requirements')) && /<meta name="description" content="Moving to Paraguay/.test(pages['paraguay-residency-requirements']), 'requirements guide: "moving to Paraguay" is not in a heading and the description');
+check(/leave Georgia for Paraguay/.test(headings('paraguay-vs-georgia-tax-residency')) && /Paraguay over Panama/.test(headings('paraguay-vs-panama-tax-residency')), 'the Georgia and Panama guides do not say why people move on');
+
+// The Paraguayan terms lead to the glossary where a main guide first uses them.
+const glossary = read('glossary/index.html');
+for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-tax-residency-cost-2026', 'paraguay-residency-ruc-tax-certificate', 'paraguay-tax-residency-guide', 'paraguay-residency-diy-vs-agency', 'paraguay-digital-nomad-visa']) {
+  const terms = [...prose(slug).matchAll(/href="\/blog\/glossary#([a-z]+)"/g)].map(([, term]) => term);
+  check(terms.length >= 3, `${slug}: only ${terms.length} terms lead to the glossary`);
+  for (const term of terms) check(glossary.includes(`id="${term}"`), `${slug}: the glossary has no ${term}`);
+}
+
+// Pages meant for search have three or more links in the text of other guides.
+const linked = (target) => slugs.filter((slug) => !target.endsWith(`/${slug}`) && new RegExp(`href="(https://nomadtaxhelp\\.com)?${target}["#]`).test(prose(slug))).length;
+for (const target of ['/blog/posts/paraguay-residency-in-numbers', '/blog/posts/paraguay-residency-for-canadians', '/blog/posts/paraguay-company-vs-foreign-company', '/blog/posts/where-is-your-company-taxed-while-you-travel', '/blog/posts/paraguay-vs-uruguay-tax-residency', '/blog/posts/paraguay-residency-after-ueno', '/masterclass/why-paraguay', '/paraguay-faqs', '/nomad-tools', '/blog/glossary', '/videos/paraguay-setup-explained']) check(linked(target) >= 3, `${target}: only ${linked(target)} guides link to it`);
+
+// No paragraph of a main guide holds four or more links to our own pages.
+for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-tax-residency-cost-2026', 'paraguay-residency-ruc-tax-certificate', 'paraguay-tax-residency-guide', 'paraguay-residency-diy-vs-agency', 'paraguay-residency-providers-compared', 'paraguay-residency-banking', 'is-paraguay-tax-residency-legit', 'digital-nomad-taxes', 'best-tax-residency-digital-nomads', 'paraguay-vs-panama-tax-residency', 'european-nomad-tax-playbook', 'dual-tax-residency-tie-breaker']) {
+  for (const [paragraph] of prose(slug).matchAll(/<p>[\s\S]*?<\/p>/g)) {
+    const own = [...paragraph.matchAll(/href="\//g)].length;
+    check(own < 4, `${slug}: ${own} links in one paragraph (${text(paragraph).trim().slice(0, 50)})`);
+  }
+}
+
+// Paraguay's offices often don't open from abroad: those sources carry a saved copy beside them.
+const saved = JSON.parse(readFileSync(path.resolve(root, '../../src/data/saved-copies.json'), 'utf8'));
+for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-residency-ruc-tax-certificate', 'maintaining-paraguay-residency']) check((pages[slug].match(/>saved copy<\/a>/g) ?? []).length >= 2, `${slug}: the sources in Paraguay have no saved copy beside them`);
+for (const [url, stamp] of Object.entries(saved)) check(/^20\d{12}$/.test(stamp) && /\.gov\.py\//.test(url), `saved copies: ${url} has no date`);
+
+// The figures by nationality can be downloaded, and the checklist says when it was checked.
+const csv = 'downloads/paraguay-residency-permits-by-nationality.csv';
+check(existsSync(path.join(root, csv)) && pages['paraguay-residency-in-numbers'].includes(`href="/blog/${csv}"`) && pages['paraguay-residency-in-numbers'].includes('"DataDownload"'), 'residency in numbers: no file to download');
+const checked = readFileSync(path.resolve(root, '../../scripts/build-doc-prep.py'), 'utf8').match(/CHECKED = '([^']+)'/)[1];
+check(text(prose('paraguay-residency-requirements')).includes(`last checked on ${checked}`), `requirements guide: the checklist date is not ${checked}`);
+
+if (problems.length) { console.error(`check-guide-content: ${problems.length} problems\n  ${problems.join('\n  ')}`); process.exit(1); }
+console.log(`check-guide-content: ok, ${slugs.length} guides, ${everyPage.length} files`);

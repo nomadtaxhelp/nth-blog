@@ -2,6 +2,9 @@
 import BaseLayout from './BaseLayout.astro';
 import '../../styles/banking-guide.css';
 import GuideVideo from '../post/GuideVideo.astro';
+import FilmText from '../post/FilmText.astro';
+import { filmText } from '../../data/films';
+import saved from '../../data/saved-copies.json';
 import AnswerCapsule from '../post/AnswerCapsule.astro';
 import TableOfContents from '../post/TableOfContents.astro';
 import AuthorByline from '../post/AuthorByline.astro';
@@ -27,6 +30,10 @@ const { data } = post;
 const relatedTopics = Object.entries(readingGuides).filter(([, guide]) => Object.keys(guide.articles)[0] === data.slug);
 const isBankingGuide = data.slug === "paraguay-residency-after-ueno";
 // The short answer comes before the film (the Ueno guide has its own opening).
+// Paraguay's offices often don't open from abroad, so a source there also gets the Internet Archive's latest copy.
+const savedCopies: Record<string, string> = saved;
+// The Ueno guide already prints its film's words further down the page.
+const filmWords = data.slug === 'paraguay-residency-after-ueno' ? undefined : filmText[data.video?.youtubeId ?? ''];
 const answerAboveFilm = Boolean(data.video) && !isBankingGuide;
 // The title is the words people search for; Google shows our name above it (WebSite data in BaseLayout). These two keep
 // their old title until 31 December 2026: empty the list then, here and in scripts/check-guide-template.mjs.
@@ -100,6 +107,7 @@ const jsonLd = {
       thumbnailUrl: [data.video.poster],
       uploadDate: data.video.uploadDate.toISOString(),
       duration: data.video.duration,
+      ...(filmWords ? { transcript: filmWords.map(({ words }) => words).join(' ') } : {}),
       ...(data.video.youtubeId
         ? { embedUrl: `https://www.youtube.com/embed/${data.video.youtubeId}`, sameAs: `https://www.youtube.com/watch?v=${data.video.youtubeId}` }
         : { contentUrl: data.video.contentUrl }),
@@ -146,6 +154,7 @@ const jsonLd = {
           name: data.dataset.name,
           description: data.dataset.description,
           temporalCoverage: data.dataset.temporalCoverage,
+          ...(data.dataset.file ? { distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL(data.dataset.file, 'https://nomadtaxhelp.com').href }] } : {}),
           creator: publisherOrg,
           isBasedOn: data.sources.map((source: { url: string }) => source.url),
           url: canonicalUrl,
@@ -220,6 +229,7 @@ const jsonLd = {
         {isBankingGuide && data.answerCapsule && <p class="mb-6 text-lg leading-relaxed" data-answer-capsule="true">{data.answerCapsule}</p>}
         {answerAboveFilm && data.answerCapsule && <AnswerCapsule text={data.answerCapsule} />}
         {data.video && <GuideVideo video={data.video} />}
+        {filmWords && <FilmText words={filmWords} />}
 
         </div>
 
@@ -249,7 +259,7 @@ const jsonLd = {
               <section aria-label="Sources">
                 <h2>Sources and service references</h2>
                 <p>Article updated on {(data.updatedDate || data.publishDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Official rules and NTH service information are identified separately below.</p>
-                <ul>{data.sources.map((source) => <li><a href={source.url}>{source.name}</a></li>)}</ul>
+                <ul>{data.sources.map((source) => <li><a href={source.url}>{source.name}</a>{savedCopies[source.url] && <> (<a href={`https://web.archive.org/web/${savedCopies[source.url]}/${source.url}`}>saved copy</a>)</>}</li>)}</ul>
               </section>
             )}
             <p class="guide-notice">This guide is general information, not tax or legal advice for your situation.</p>
