@@ -168,7 +168,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: 'What is OECD CRS and how does it affect me?',
-        a: "CRS is a framework for automatic financial-account information exchange between participating jurisdictions. The OECD’s May 2026 update says Paraguay is preparing to commence in 2027. Participation does not approve an individual residency setup. Give institutions accurate residence information.",
+        a: "CRS is a framework for automatic financial-account information exchange between participating jurisdictions. The OECD’s list of 8 December 2026 has Paraguay starting by 2028. Participation does not approve an individual residency setup. Give institutions accurate residence information.",
         seeAlso: { url: '/blog/glossary#crs', label: 'OECD CRS in the glossary' },
       },
       {
