@@ -1,0 +1,234 @@
+---
+// Take-home pay calculator for /posts/remote-worker-take-home-pay-by-country.
+// One function per country, using the same 2026 rules, assumptions and 4 December 2026 exchange rates as the
+// table in that guide. At US$100,000 it must return the table's own figures for all 34 countries: change the two together.
+// The limits (US$50,000 to US$250,000) keep every country inside the rules coded here: low-income credits are left out.
+---
+
+<section class="thp" aria-label="Take-home pay calculator">
+  <form class="thp-form">
+    <label for="thp-salary">Gross salary a year, in US dollars</label>
+    <input id="thp-salary" name="salary" type="number" inputmode="numeric" min="50000" max="250000" step="1000" value="100000" />
+  </form>
+  <p class="thp-message" role="status" aria-live="polite"></p>
+  <div class="thp-scroll" role="region" aria-label="Take-home pay by country" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Rank</th><th scope="col">Country</th><th scope="col">You keep (US$)</th><th scope="col">Income tax</th><th scope="col">Social security</th><th scope="col">You keep (local)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <noscript><p>The calculator needs JavaScript. The full table for a US$100,000 salary is below.</p></noscript>
+</section>
+
+<script>
+  type Result = { tax: number; ss: number };
+  type Country = [currency: string, perUsd: number, rules: (gross: number) => Result];
+
+  const { min, max, floor, round } = Math;
+  // Tax on x through bands of [upper limit, rate].
+  const band = (x: number, bands: number[][]) => {
+    let tax = 0, from = 0;
+    for (const [to, rate] of bands) {
+      if (x <= from) break;
+      tax += (min(x, to) - from) * rate;
+      from = to;
+    }
+    return tax;
+  };
+  const top = Infinity;
+  const ECB = 1.0801; // US dollars per euro, 4 December 2026
+
+  const countries: Record<string, Country> = {
+    'United Arab Emirates': ['AED', 3.6725, (g) => ({ tax: 0, ss: g / 12 > 16000 ? 120 : 60 })],
+    Singapore: ['SGD', 1.4002 / ECB, (g) => ({ ss: 0, tax: band(g - 1000, [[20000, 0], [30000, 0.02], [40000, 0.035], [80000, 0.07], [120000, 0.115], [160000, 0.15], [200000, 0.18], [240000, 0.19], [280000, 0.195], [320000, 0.2], [500000, 0.22], [1e6, 0.23], [top, 0.24]]) })],
+    Bulgaria: ['EUR', 1 / ECB, (g) => {
+      // The monthly insurable cap rose from EUR 2,111.64 to EUR 2,300 in August 2026.
+      const ss = 0.1378 * (7 * min(g / 12, 2111.64) + 5 * min(g / 12, 2300));
+      return { ss, tax: 0.1 * (g - ss) };
+    }],
+    'Switzerland (Zurich)': ['CHF', 0.9223 / ECB, (g) => {
+      const ss = 0.053 * g + 0.011 * min(g, 148200), net = g - ss, work = min(4000, max(2000, 0.03 * net));
+      const hundred = (x: number) => floor(x / 100) * 100;
+      const zurich = band(hundred(net - work - 2900), [[7000, 0], [12000, 0.02], [16800, 0.03], [24800, 0.04], [34500, 0.05], [45700, 0.06], [58800, 0.07], [76400, 0.08], [110400, 0.09], [144100, 0.1], [197400, 0.11], [266700, 0.12], [top, 0.13]]) * (0.95 + 1.19) + 24;
+      const federal = band(hundred(net - work - 1800), [[15200, 0], [33200, 0.0077], [43500, 0.0088], [58000, 0.0264], [76100, 0.0297], [82000, 0.0594], [108800, 0.066], [141500, 0.088], [184900, 0.11], [top, 0.132]]);
+      return { ss, tax: zurich + federal };
+    }],
+    'United States (Texas)': ['USD', 1, (g) => ({ ss: 0.062 * min(g, 184500) + 0.0145 * g + 0.009 * max(0, g - 200000), tax: band(g - 16100, [[12400, 0.1], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [top, 0.37]]) })],
+    'Costa Rica': ['CRC', 444.44, (g) => {
+      const m = g / 13; // 12 salaries plus the aguinaldo, which is free of tax and contributions
+      return { ss: 12 * 0.1083 * m, tax: 12 * band(m, [[918000, 0], [1347000, 0.1], [2364000, 0.15], [4727000, 0.2], [top, 0.25]]) };
+    }],
+    Georgia: ['GEL', 2.5903, (g) => ({ ss: 0.02 * g, tax: 0.2 * 0.98 * g })],
+    Thailand: ['THB', 36.783 / ECB, (g) => {
+      const ss = min(g / 12, 17500) * 0.05 * 12;
+      return { ss, tax: band(g - 100000 - 60000 - min(9000, ss), [[150000, 0], [300000, 0.05], [500000, 0.1], [750000, 0.15], [1e6, 0.2], [2e6, 0.25], [5e6, 0.3], [top, 0.35]]) };
+    }],
+    Malaysia: ['MYR', 4.5235 / ECB, (g) => {
+      const pay = min(g / 12, 6000), epf = 0.02 * g, socso = 0.005 * pay * 12 + 0.0075 * pay * 7;
+      return { ss: epf + socso, tax: band(g - 9000 - min(4000, epf) - min(350, socso), [[5000, 0], [20000, 0.01], [35000, 0.03], [50000, 0.06], [70000, 0.11], [100000, 0.19], [400000, 0.25], [600000, 0.26], [2e6, 0.28], [top, 0.3]]) };
+    }],
+    Estonia: ['EUR', 1 / ECB, (g) => ({ ss: 0.036 * g, tax: 0.22 * (0.964 * g - 8400) })],
+    Colombia: ['COP', 3517.43, (g) => {
+      const uvt = 52374, wage = 1750905, m = g / 13, base = min(m, 25 * wage); // 12 salaries plus the prima
+      const extra = [[20, 0.02], [19, 0.018], [18, 0.016], [17, 0.014], [16, 0.012], [4, 0.01]].find(([n]) => base >= n * wage)?.[1] ?? 0;
+      const ss = 12 * base * (0.08 + extra), net = g - ss;
+      const u = (net - min(min(0.25 * net, 790 * uvt), 0.4 * net, 1340 * uvt)) / uvt;
+      // The statute adds a fixed, rounded number of UVT at the start of each band.
+      const [from, rate, plus] = [[31000, 0.39, 10352], [18970, 0.37, 5901], [8670, 0.35, 2296], [4100, 0.33, 788], [1700, 0.28, 116], [1090, 0.19, 0]].find(([f]) => u > f) ?? [0, 0, 0];
+      return { ss, tax: ((u - from) * rate + plus) * uvt };
+    }],
+    Australia: ['AUD', 1.6444 / ECB, (g) => ({ ss: 0, tax: band(g, [[18200, 0], [45000, 0.15], [135000, 0.3], [190000, 0.37], [top, 0.45]]) + 0.02 * g })],
+    Brazil: ['BRL', 6.1604 / ECB, (g) => {
+      const m = g / (40 / 3), inss = band(min(m, 8475.55), [[1621, 0.075], [2902.84, 0.09], [4354.27, 0.12], [8475.55, 0.14]]);
+      const year = band(12 * m + m / 3 - max(12 * inss, 17640), [[29145.6, 0], [33919.8, 0.075], [45012.6, 0.15], [55976.16, 0.225], [top, 0.275]]);
+      const thirteenth = band(m - inss, [[2428.8, 0], [2826.65, 0.075], [3751.05, 0.15], [4664.68, 0.225], [top, 0.275]]);
+      return { ss: 13 * inss, tax: year + thirteenth };
+    }],
+    'Czech Republic': ['CZK', 24.398 / ECB, (g) => ({ ss: 0.071 * min(g, 2350416) + 0.045 * g, tax: band(floor(g / 100) * 100, [[1762812, 0.15], [top, 0.23]]) - 30840 })],
+    'United Kingdom (England)': ['GBP', 0.83413 / ECB, (g) => {
+      const allowance = max(0, 12570 - max(0, g - 100000) / 2);
+      return { ss: 0.08 * (min(g, 50270) - 12570) + 0.02 * max(0, g - 50270), tax: band(g - allowance, [[37700, 0.2], [125140, 0.4], [top, 0.45]]) };
+    }],
+    Mexico: ['MXN', 21.3902 / ECB, (g) => {
+      const day = g / 383; // 365 days, a 15-day aguinaldo and a holiday bonus worth 3 days
+      const imss = (uma: number) => { const base = min(day * (383 / 365), 25 * uma); return 0.004 * max(0, base - 3 * uma) + 0.02375 * base; };
+      const taxable = g - min(15 * day, 30 * 117.31) - min(3 * day, 15 * 117.31);
+      return { ss: 31 * imss(113.14) + 334 * imss(117.31), tax: band(taxable, [[10135.11, 0.0192], [86022.11, 0.064], [151176.19, 0.1088], [175735.66, 0.16], [210403.69, 0.1792], [424353.97, 0.2136], [668840.14, 0.2352], [1276925.98, 0.3], [1702567.97, 0.32], [5107703.92, 0.34], [top, 0.35]]) };
+    }],
+    'New Zealand': ['NZD', 2.0117 / ECB, (g) => ({ ss: 0.0175 * min(g, 156641), tax: band(g, [[15600, 0.105], [53500, 0.175], [78100, 0.3], [180000, 0.33], [top, 0.39]]) })],
+    'Canada (Ontario)': ['CAD', 1.5412 / ECB, (g) => {
+      const pensionable = min(g, 74600) - 3500, cpp2 = 0.04 * max(0, min(g, 85000) - 74600), ei = 0.0163 * min(g, 68900);
+      const credit = 0.0495 * pensionable, enhanced = 0.01 * pensionable + cpp2, t = g - enhanced;
+      const basic = 16452 - 1623 * min(1, max(0, (t - 181440) / (258482 - 181440)));
+      const federal = band(t, [[58523, 0.14], [117045, 0.205], [181440, 0.26], [258482, 0.29], [top, 0.33]]) - 0.14 * (basic + credit + ei + 1501);
+      const ontario = band(t, [[53891, 0.0505], [107785, 0.0915], [150000, 0.1116], [220000, 0.1216], [top, 0.1316]]) - 0.0505 * (12989 + credit + ei);
+      const surtax = 0.2 * max(0, ontario - 5818) + 0.36 * max(0, ontario - 7446);
+      const health = t <= 72000 ? min(600, 450 + 0.25 * max(0, t - 48000)) : t <= 200000 ? min(750, 600 + 0.25 * (t - 72000)) : min(900, 750 + 0.25 * (t - 200000));
+      return { ss: credit + enhanced + ei, tax: federal + ontario + surtax + health };
+    }],
+    'Norway (Oslo)': ['NOK', 10.7485 / ECB, (g) => ({ ss: 0.076 * g, tax: 0.22 * (g - min(95700, 0.46 * g) - 114540) + band(g, [[226100, 0], [318300, 0.017], [725050, 0.04], [980100, 0.137], [1467200, 0.168], [top, 0.178]]) })],
+    'Sweden (Stockholm)': ['SEK', 11.236 / ECB, (g) => {
+      const pbb = 59200, local = 0.3055, allowance = 17400, t = floor(g / 100) * 100 - allowance;
+      const fee = min(47100, round((0.07 * g) / 100) * 100); // pension fee, credited in full against the tax
+      const workCredit = local * (3.027 * pbb - allowance) + 1500;
+      return { ss: fee, tax: (local + 0.0007) * t + 0.2 * max(0, t - 643000) + min(1184, 0.01 * t) - fee - workCredit };
+    }],
+    'Japan (Tokyo)': ['JPY', 173.95 / ECB, (g) => {
+      const grades = [[665, 650], [695, 680], [730, 710], [770, 750], [810, 790], [855, 830], [905, 880], [955, 930], [1005, 980], [1055, 1030], [1115, 1090], [1175, 1150], [1235, 1210], [1295, 1270], [1355, 1330], [top, 1390]];
+      const health = grades.find(([to]) => g / 12 < to * 1000)![1] * 1000;
+      const ss = health * (2 * 0.0991 + 10 * 0.0985) / 2 + health * 9 * 0.0023 / 2 + 0.0915 * 650000 * 12 + 0.005 * g;
+      const income = g - (g > 8.5e6 ? 1.95e6 : 0.1 * g + 1.1e6);
+      const step = (levels: number[][]) => levels.find(([to]) => income <= to)![1];
+      const thousand = (x: number) => floor(x / 1000) * 1000, hundred = (x: number) => floor(x / 100) * 100;
+      const national = band(thousand(income - ss - step([[6.55e6, 670000], [2.35e7, 620000], [2.4e7, 480000], [2.45e7, 320000], [2.5e7, 160000], [top, 0]])), [[1.95e6, 0.05], [3.3e6, 0.1], [6.95e6, 0.2], [9e6, 0.23], [1.8e7, 0.33], [4e7, 0.4], [top, 0.45]]);
+      const resident = thousand(income - ss - step([[2.4e7, 430000], [2.45e7, 290000], [2.5e7, 150000], [top, 0]])) * 0.1 - (income <= 2.5e7 ? 2500 : 0);
+      return { ss, tax: hundred(national * 1.021) + hundred(resident) + 5000 };
+    }],
+    Hungary: ['HUF', 369.65 / ECB, (g) => ({ ss: 0.185 * g, tax: 0.15 * g })],
+    'Spain (Madrid)': ['EUR', 1 / ECB, (g) => {
+      const cap = 61214.4, over = max(0, g - cap);
+      const ss = 0.065 * min(g, cap) + band(over, [[0.1 * cap, 0.0019], [0.5 * cap, 0.0021], [top, 0.0024]]), t = g - ss - 2000;
+      const state = (x: number) => band(x, [[12450, 0.095], [20200, 0.12], [35200, 0.15], [60000, 0.185], [300000, 0.225], [top, 0.245]]);
+      const madrid = (x: number) => band(x, [[13362.22, 0.085], [19004.63, 0.107], [35425.68, 0.128], [57320.4, 0.174], [top, 0.205]]);
+      return { ss, tax: state(t) - state(5550) + madrid(t) - madrid(5956.65) };
+    }],
+    Ireland: ['EUR', 1 / ECB, (g) => ({ ss: ((9 * 0.042 + 3 * 0.0435) / 12) * g, tax: band(g, [[44000, 0.2], [top, 0.4]]) - 4000 + band(g, [[12012, 0.005], [28700, 0.02], [70044, 0.03], [top, 0.08]]) })],
+    Uruguay: ['UYU', 40.784, (g) => {
+      const bpc = 6864, cap = 288836, m = g / 13; // 12 salaries plus the aguinaldo, paid in two halves
+      const bands = [[7, 0], [10, 0.1], [15, 0.15], [30, 0.24], [50, 0.25], [75, 0.27], [115, 0.31], [top, 0.36]].map(([to, rate]) => [to * bpc, rate]);
+      const ss = 0.15 * (10 * min(m, cap) + 2 * min(1.5 * m, cap)) + 0.046 * g;
+      return { ss, tax: 12 * band(m, bands) + m * bands.find(([to]) => m <= to)![1] - 0.08 * ss };
+    }],
+    France: ['EUR', 1 / ECB, (g) => {
+      const pass = 48060, a = min(g, pass), b = max(0, g - pass), csgBase = 0.9825 * min(g, 4 * pass) + max(0, g - 4 * pass);
+      const pension = 0.069 * a + 0.004 * g + 0.0401 * a + 0.0972 * b + (g > pass ? 0.0014 * g : 0) + 0.00024 * min(g, 4 * pass);
+      const net = g - pension - 0.068 * csgBase;
+      return { ss: pension + 0.097 * csgBase, tax: band(net - min(14555, 0.1 * net), [[11600, 0], [29579, 0.11], [84577, 0.3], [181917, 0.41], [top, 0.45]]) };
+    }],
+    'Denmark (Copenhagen)': ['DKK', 7.4731 / ECB, (g) => {
+      const base = g - 1188, labour = 0.08 * base, t = base - labour, local = 0.2339;
+      return { ss: 1188 + labour, tax: 0.1201 * (t - 54100) + local * (t - 54100 - min(63300, 0.1275 * base) - min(3100, 0.045 * (base - 235200))) + 0.075 * max(0, t - 641200) + 0.075 * max(0, t - 777900) };
+    }],
+    Netherlands: ['EUR', 1 / ECB, (g) => {
+      const credits = max(0, 3115 - 0.06398 * (g - 29736)) + max(0, 5685 - 0.0651 * (g - 45592));
+      const total = band(g, [[38883, 0.3575], [78426, 0.3756], [top, 0.495]]) - credits;
+      const share = 0.2765 / 0.3575, ss = 0.2765 * 38883 - credits * share; // national insurance part of the first band
+      return { ss, tax: total - ss };
+    }],
+    'Austria (Vienna)': ['EUR', 1 / ECB, (g) => {
+      const m = g / 14, regular = 0.1832 * min(m, 6930) * 12, special = 0.1707 * min(2 * m, 13860);
+      const year = band(12 * m - regular - 132, [[13539, 0], [21992, 0.2], [36458, 0.3], [70365, 0.4], [104859, 0.48], [1e6, 0.5], [top, 0.55]]) - 496;
+      return { ss: regular + special, tax: year + band(2 * m - special, [[620, 0], [25000, 0.06], [50000, 0.27], [83333, 0.3575], [top, 0.5]]) };
+    }],
+    Poland: ['PLN', 4.449 / ECB, (g) => {
+      const social = 0.1126 * min(g, 282600) + 0.0245 * g, health = 0.09 * (g - social);
+      return { ss: social + health, tax: round(band(round(g - social - 3000), [[120000, 0.12], [top, 0.32]]) - 3600) };
+    }],
+    Greece: ['EUR', 1 / ECB, (g) => {
+      const ss = 0.1337 * min(g / 14, 7761.94) * 14, t = g - ss;
+      return { ss, tax: band(t, [[10000, 0.09], [20000, 0.2], [30000, 0.26], [40000, 0.34], [60000, 0.39], [top, 0.44]]) - max(0, 777 - 0.02 * (t - 12000)) };
+    }],
+    Germany: ['EUR', 1 / ECB, (g) => {
+      const old = min(g, 101400), sick = min(g, 69750), pension = 0.093 * old, health = 0.0875 * sick, care = 0.024 * sick;
+      const z = floor(g - 1230 - 36 - pension - 0.96 * health - care);
+      const t = floor(z <= 17799 ? ((914.51 * (z - 12348)) / 1e4 + 1400) * ((z - 12348) / 1e4) : z <= 69878 ? ((173.1 * (z - 17799)) / 1e4 + 2397) * ((z - 17799) / 1e4) + 1034.87 : z <= 277825 ? 0.42 * z - 11135.63 : 0.45 * z - 19470.38);
+      return { ss: pension + 0.013 * old + health + care, tax: t + min(0.055 * t, 0.119 * max(0, t - 20350)) };
+    }],
+    'Portugal (Lisbon)': ['EUR', 1 / ECB, (g) => {
+      const ss = 0.11 * g, t = g - max(ss, 4587.09);
+      return { ss, tax: band(t, [[8342, 0.122], [12587, 0.152], [17838, 0.207], [23089, 0.236], [29397, 0.306], [43090, 0.346], [46566, 0.431], [86634, 0.446], [top, 0.48]]) + 0.025 * max(0, t - 80000) };
+    }],
+    'Italy (Rome)': ['EUR', 1 / ECB, (g) => {
+      const base = min(g, 122295), ss = 0.0919 * base + 0.01 * max(0, base - 56224), t = g - ss;
+      const work = (1910 * max(0, 50000 - t)) / 22000;
+      return { ss, tax: band(t, [[28000, 0.23], [50000, 0.33], [top, 0.43]]) - work + band(t, [[15000, 0.0173], [top, 0.0333]]) + 0.009 * t };
+    }],
+  };
+
+  const takeHome = (usd: number) => Object.entries(countries).map(([name, [currency, perUsd, rules]]) => {
+    const gross = usd * perUsd, { tax, ss } = rules(gross), net = gross - tax - ss;
+    return { name, currency, usd: round(net / perUsd / 10) * 10, tax: (tax / gross) * 100, ss: (ss / gross) * 100, local: round(net), keep: net / gross };
+  }).sort((a, b) => b.keep - a.keep);
+
+  if (typeof document !== 'undefined') {
+    for (const tool of document.querySelectorAll<HTMLElement>('.thp')) {
+      const input = tool.querySelector('input')!, message = tool.querySelector('.thp-message')!, body = tool.querySelector('tbody')!;
+      const show = (n: number) => n.toLocaleString('en-GB');
+      const draw = () => {
+        const salary = Number(input.value);
+        const valid = salary >= 50000 && salary <= 250000;
+        input.setAttribute('aria-invalid', String(!valid));
+        if (!valid) { message.textContent = 'Type a salary between US$50,000 and US$250,000.'; body.replaceChildren(); return; }
+        const rows = takeHome(salary), best = rows[0], last = rows[rows.length - 1];
+        message.textContent = `On US$${show(salary)} you keep between US$${show(last.usd)} (${last.name}) and US$${show(best.usd)} (${best.name}).`;
+        body.replaceChildren(...rows.map((row, i) => {
+          const tr = document.createElement('tr');
+          for (const text of [String(i + 1), row.name, show(row.usd), `${row.tax.toFixed(1)}%`, `${row.ss.toFixed(1)}%`, `${row.currency} ${show(row.local)}`]) {
+            const cell = document.createElement('td');
+            cell.textContent = text;
+            tr.append(cell);
+          }
+          return tr;
+        }));
+      };
+      tool.querySelector('form')!.addEventListener('submit', (event) => { event.preventDefault(); draw(); });
+      input.addEventListener('input', draw);
+      draw();
+    }
+  }
+</script>
+
+<style>
+  .thp { margin: 1.5rem 0; padding: 1.25rem; background: #fff; border: 1px solid #d8e1dc; border-radius: 0.625rem; }
+  .thp-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .thp-form label { font-weight: 600; }
+  .thp-form input { width: 10rem; padding: 0.6rem 0.75rem; font: inherit; color: #123e32; background: #fff; border: 1px solid #315b4c; border-radius: 0.375rem; }
+  .thp-form input[aria-invalid='true'] { border-color: #993c1d; }
+  .thp-message { margin: 0.75rem 0; min-height: 1.75rem; }
+  .thp-scroll { max-height: 28rem; overflow: auto; }
+  .thp table { width: 100%; margin: 0; font-size: 0.9rem; }
+  .thp th { position: sticky; top: 0; background: #edf3ed; text-align: left; }
+  .thp :global(td) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>

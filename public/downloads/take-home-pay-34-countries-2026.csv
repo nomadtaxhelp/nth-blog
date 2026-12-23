@@ -1,0 +1,35 @@
+rank,country,take_home_usd,income_tax_pct_of_gross,employee_social_security_pct_of_gross,currency,take_home_local,official_source
+1,United Arab Emirates,99970,0.0,0.0,AED,367130,https://mof.gov.ae/en/news/ministry-of-finance-announces-issuance-of-uae-cabinet-decision-on-treatment-of-natural-persons-undertaking-a-business-or-business-activity/
+2,Singapore,92870,7.1,0.0,SGD,120391,https://www.iras.gov.sg/media/docs/default-source/uploadedfiles/pdf/examples-on-tot.pdf
+3,Bulgaria,86480,9.6,3.9,EUR,80066,https://www.mi.government.bg/en/general/danaci-i-socialni-osigurovki-svarzani-sas-slujitelite/
+4,Switzerland (Zurich),82460,11.1,6.4,CHF,70413,https://www.estv.admin.ch/dam/de/sd-web/gnde9CmEsalK/dbst-tairfe-58c-2026-dfi.pdf
+5,United States (Texas),79180,13.2,7.6,USD,79180,https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+6,Costa Rica,79030,11.0,10.0,CRC,35124121,https://www.hacienda.go.cr/docs/TramosRenta2026.pdf
+7,Georgia,78400,19.6,2.0,GEL,203080,https://www.investingeorgia.org/georgia-at-a-glance/taxation/
+8,Thailand,78080,21.6,0.3,THB,2659063,https://thailand.go.th/event-detail/007_053
+9,Malaysia,77350,20.5,2.2,MYR,323935,https://www.hasil.gov.my/en/individu/kadar-cukai/
+10,Estonia,77190,19.2,3.6,EUR,71464,https://emta.ee/uudised/maksumuudatused-2026
+11,Colombia,73730,18.0,8.3,COP,259334465,https://micrositios.dian.gov.co/renta-personas-naturales-ag-2021/calculo-del-impuesto-a-cargo-en-la-cedula-general/
+12,Australia,73430,26.6,0.0,AUD,111800,https://www.ato.gov.au/Rates/Individual-income-tax-rates/
+13,Brazil,73220,24.5,2.3,BRL,417598,https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026
+14,Czech Republic,73010,15.4,11.6,CZK,1649178,https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/zamestnanci-zamestnavatele/obecne-informace
+15,United Kingdom (England),71670,23.7,4.6,GBP,55349,https://www.gov.uk/income-tax-rates
+16,Mexico,71430,27.1,1.5,MXN,1414506,https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf
+17,New Zealand,70760,27.8,1.5,NZD,131795,https://ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals
+18,Canada (Ontario),70210,25.7,4.0,CAD,100183,https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html
+19,Norway (Oslo),69490,22.9,7.6,NOK,691525,https://www.skatteetaten.no/en/rates/bracket-tax/
+20,Sweden (Stockholm),67370,28.1,4.5,SEK,700878,https://www.skatteverket.se/privat/skatter/beloppochprocent/2026
+21,Japan (Tokyo),67310,22.8,9.9,JPY,10840072,https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm
+22,Hungary,66500,15.0,18.5,HUF,22758749,https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf
+23,Spain (Madrid),65900,29.7,4.4,EUR,61010,https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-estatal.html
+24,Ireland,65880,29.9,4.2,EUR,60990,https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx
+25,Uruguay,64800,17.9,17.3,UYU,2642638,https://www.bps.gub.uy/23860/2026---comunicado-r-5---valores-escalas-irpf-2026.html
+26,France,64760,14.8,20.4,EUR,59961,https://www.service-public.gouv.fr/particuliers/vosdroits/F1419?lang=fr
+27,Denmark (Copenhagen),64340,27.5,8.2,DKK,445180,https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven
+28,Netherlands,64210,26.4,9.4,EUR,59449,https://belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen
+29,Austria (Vienna),63010,18.8,18.1,EUR,58341,https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html
+30,Poland,59930,21.8,18.3,PLN,246856,https://podatki.gov.pl/pit/stawki-podatkowe
+31,Greece,58990,27.6,13.4,EUR,54615,https://www.aade.gr/sites/default/files/2025-11/%CE%91%CE%A0%CE%9F%CE%A3%CE%A0%CE%91%CE%A3%CE%9C%CE%91%20%CE%A6%CE%95%CE%9A%20%CE%91%20198_2025%20%CE%9D%205246_2025.pdf
+32,Germany,58910,22.1,19.0,EUR,54546,https://www.gesetze-im-internet.de/estg/__32a.html
+33,Portugal (Lisbon),58540,30.5,11.0,EUR,54203,https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs68.aspx
+34,Italy (Rome),56400,34.0,9.6,EUR,52215,https://temi.camera.it/leg19/temi/19_tl18_irpef.html
