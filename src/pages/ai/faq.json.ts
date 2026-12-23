@@ -3,7 +3,7 @@
 // plus a flat list optimised for AI ingestion.
 
 import type { APIRoute } from 'astro';
-import { faqSections, allFaqItems } from '../../data/faq';
+import { faqSections, allFaqItems, faqAnswerText } from '../../data/faq';
 
 export const GET: APIRoute = async () => {
   const body = {
@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
       name: item.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.a + (item.seeAlso ? ` See also: ${item.seeAlso.label} (${item.seeAlso.url}).` : ''),
+        text: faqAnswerText(item),
       },
     })),
     // Flat questions array — common alternative naming.
@@ -49,14 +49,8 @@ export const GET: APIRoute = async () => {
       questions: s.items.map((item) => ({
         question: item.q,
         answer: item.a,
-        see_also: item.seeAlso
-          ? {
-              url: item.seeAlso.url.startsWith('http')
-                ? item.seeAlso.url
-                : `https://nomadtaxhelp.com${item.seeAlso.url}`,
-              label: item.seeAlso.label,
-            }
-          : null,
+        see_also: { url: new URL(item.seeAlso.url, 'https://nomadtaxhelp.com').href, label: item.seeAlso.label },
+        source: item.source ? { url: new URL(item.source.url, 'https://nomadtaxhelp.com').href, label: item.source.label } : null,
       })),
     })),
     questions_flat: allFaqItems.map((item) => ({
