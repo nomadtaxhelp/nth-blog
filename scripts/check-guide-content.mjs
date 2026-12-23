@@ -122,7 +122,7 @@ for (const [slug, words] of [
   ['where-is-your-company-taxed-while-you-travel', /formed in South Africa[\s\S]*a sale of everything you own in the world/],
   ['where-is-your-company-taxed-while-you-travel', /None of the four has a tax treaty with Paraguay/],
   ['paraguay-residency-for-canadians', /What happens to my Canadian corporation if I move to Paraguay\?/],
-  ['leaving-the-netherlands-tax-residency', /What happens to your eenmanszaak when you emigrate\?[\s\S]*It does not mention a move outside the EU/],
+  ['leaving-the-netherlands-tax-residency', /What happens to your eenmanszaak when you emigrate\?[\s\S]*only to people who live in the EU or EEA/],
   ['european-nomad-tax-playbook', /Yes, until you stop being tax resident there\./],
 ]) check(words.test(text(pages[slug])), `${slug}: missing ${words}`);
 check(!/^It can\./.test(text(pages['european-nomad-tax-playbook'].match(/data-answer-capsule[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? 'It can.').trim()), 'european-nomad-tax-playbook: the short answer opens with "It can." or was not found');
