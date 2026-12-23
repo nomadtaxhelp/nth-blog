@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import { readdirSync, readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
+import drawings from './src/data/drawings.json' with { type: 'json' };
 import { navigationOnly } from './src/data/archive-policy.mjs';
 import rehypeTables from './src/lib/rehype-tables.mjs';
 import indexNow from './src/integrations/indexnow.mjs';
@@ -43,11 +44,14 @@ editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-res
 
 // Topic pages with a curated reading path last changed when their guide text did.
 // Date each tag's reading text last changed (Changelog); other tags keep the launch date.
-const tagGuideDates = { 'us-llc': '2026-12-08', 'digital-nomads': '2026-12-08', 'nomad-setup': '2026-12-08', visa: '2026-12-08', paraguay: '2026-12-23', uk: '2026-12-15', 'tax-residency': '2026-12-15', comparison: '2026-12-23', cost: '2026-12-23', europe: '2026-12-24', 'tax-exit': '2026-12-24' };
+const tagGuideDates = { 'us-llc': '2026-12-08', 'digital-nomads': '2026-12-24', 'nomad-setup': '2026-12-08', visa: '2026-12-08', paraguay: '2026-12-23', uk: '2026-12-15', 'tax-residency': '2026-12-24', comparison: '2026-12-23', cost: '2026-12-23', europe: '2026-12-24', 'tax-exit': '2026-12-24' };
 const readingGuideSource = readFileSync(new URL('./src/data/topic-reading.ts', import.meta.url), 'utf8');
 for (const [, tag] of readingGuideSource.matchAll(/^  '?([a-z0-9-]+)'?: \{/gm)) {
   editorialDates.set('https://nomadtaxhelp.com/blog/tag/' + tag, tagGuideDates[tag] || '2026-11-25');
 }
+
+// The picture of the drawing in each guide that has one (scripts/render-drawings.py).
+const drawingOf = new Map(Object.values(drawings).flatMap(({ file, guides }) => guides.map((slug) => ['https://nomadtaxhelp.com/blog/posts/' + slug, 'https://nomadtaxhelp.com' + file])));
 
 export default defineConfig({
   site: 'https://nomadtaxhelp.com',
@@ -58,7 +62,7 @@ export default defineConfig({
       const tag = new URL(page).pathname.match(/^\/blog\/tag\/([^/]+)\/?$/)?.[1];
       return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag);
     },
-    serialize: (item) => ({ ...item, ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
+    serialize: (item) => ({ ...item, ...(drawingOf.has(item.url) ? { img: [{ url: drawingOf.get(item.url) }] } : {}), ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
   }), profileCheck(), seoCheck(), indexNow()],
   markdown: { rehypePlugins: [rehypeTables] },
   vite: {

@@ -1,0 +1,53 @@
+{
+  "years": {
+    "file": "/blog/images/drawings/paraguay-residency-year-by-year.webp",
+    "title": "Your residency, year by year",
+    "words": "8d349797ec9468b1",
+    "guides": [
+      "maintaining-paraguay-residency",
+      "paraguay-permanent-residency"
+    ]
+  },
+  "income": {
+    "file": "/blog/images/drawings/paraguay-tax-income-inside-outside.webp",
+    "title": "Which side of the border is your income on?",
+    "words": "ce1b6b3f4bdcf492",
+    "guides": [
+      "paraguay-foreign-income-tax"
+    ]
+  },
+  "trip": {
+    "file": "/blog/images/drawings/paraguay-residency-first-trip.webp",
+    "title": "Your first trip, office by office",
+    "words": "c3462cf8c8f343c3",
+    "guides": [
+      "paraguay-residency-days-and-timeline",
+      "paraguay-residency-requirements"
+    ]
+  },
+  "papers": {
+    "file": "/blog/images/drawings/paraguay-residency-papers-in-order.webp",
+    "title": "How each paper unlocks the next one",
+    "words": "1287af2426bdae28",
+    "guides": [
+      "paraguay-residency-ruc-tax-certificate",
+      "paraguay-tax-residency-guide"
+    ]
+  },
+  "setup": {
+    "file": "/blog/images/drawings/us-llc-money-flow.webp",
+    "title": "Where the money goes, and who asks about it",
+    "words": "a04a515ceceffcbe",
+    "guides": [
+      "paraguay-residency-us-llc"
+    ]
+  },
+  "cost": {
+    "file": "/blog/images/drawings/paraguay-residency-cost-by-step.webp",
+    "title": "What you pay at each step, doing it yourself",
+    "words": "a971deff9145565d",
+    "guides": [
+      "paraguay-tax-residency-cost-2026"
+    ]
+  }
+}

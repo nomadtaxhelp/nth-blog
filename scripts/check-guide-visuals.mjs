@@ -1,8 +1,9 @@
 // The diagrams in the main Paraguay guides (24 Dec 2026). Run after a build: node scripts/check-guide-visuals.mjs
 // Fails when a guide has lost its diagram, when the .md copy shows a component tag or lacks the text version, or when
 // a fact in a diagram is no longer in the words of the guide around it (change both together).
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..');
 const guides = {
@@ -18,11 +19,21 @@ const guides = {
 };
 const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const failures = [];
+// Each drawing also exists as a picture, listed beside its guides in the sitemap (scripts/render-drawings.py makes both).
+const drawings = JSON.parse(readFileSync(path.join(root, 'src/data/drawings.json'), 'utf8'));
+const sitemap = readFileSync(path.join(root, 'dist/client/sitemap-0.xml'), 'utf8');
+const entities = (text) => text.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
+const wordsOf = (figure) => entities(figure.replace(/<a class="gv-save"[\s\S]*?<\/a>/, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 for (const [slug, [name, facts]] of Object.entries(guides)) {
   const html = readFileSync(path.join(root, `dist/client/posts/${slug}/index.html`), 'utf8');
   const figures = html.match(/<figure class="gv[\s\S]*?<\/figure>/g) ?? [];
   if (figures.length !== 1 || !figures[0].includes(`data-guide-visual="${name}"`)) { failures.push(`${slug}: expected one "${name}" diagram, found ${figures.length}`); continue; }
   if (/<script|<img|<canvas/.test(figures[0]) || !/<figcaption>\S/.test(figures[0].replace(/\s+</g, '<').replace(/>\s+/g, '>'))) failures.push(`${slug}: the diagram needs a caption and no script or picture`);
+  const picture = drawings[name];
+  const words = createHash('sha256').update(wordsOf(figures[0])).digest('hex').slice(0, 16);
+  if (picture?.words !== words) failures.push(`${slug}: the words of the "${name}" drawing changed, so run scripts/render-drawings.py again`);
+  if (!picture || !existsSync(path.join(root, 'dist/client', picture.file.slice('/blog/'.length))) || !figures[0].includes(`href="${picture.file}"`)) failures.push(`${slug}: no picture of the drawing, or no link to it`);
+  else if (!(sitemap.split('<url>').find((entry) => entry.includes(`<loc>https://nomadtaxhelp.com/blog/posts/${slug}</loc>`)) ?? '').includes(`<image:loc>https://nomadtaxhelp.com${picture.file}</image:loc>`)) failures.push(`${slug}: the sitemap does not list the drawing`);
   const around = plain(html.replace(figures[0], ''));
   for (const fact of facts) if (!around.toLowerCase().includes(fact.toLowerCase())) failures.push(`${slug}: the guide no longer says "${fact}", so check the diagram`);
   const markdown = readFileSync(path.join(root, `dist/client/posts/${slug}.md`), 'utf8');
