@@ -37,6 +37,19 @@ check(/golden visa/i.test(headings('paraguay-residency-by-investment')), 'invest
 check(/moving to Paraguay/i.test(headings('paraguay-residency-requirements')) && /<meta name="description" content="Moving to Paraguay/.test(pages['paraguay-residency-requirements']), 'requirements guide: "moving to Paraguay" is not in a heading and the description');
 check(/leave Georgia for Paraguay/.test(headings('paraguay-vs-georgia-tax-residency')) && /Paraguay over Panama/.test(headings('paraguay-vs-panama-tax-residency')), 'the Georgia and Panama guides do not say why people move on');
 
+// Nine answers to what buyers search for (run/buyer-searches-20261224.md, rows 1 to 6 and 8 to 10).
+for (const [slug, words] of [
+  ['paraguay-residency-banking', /Can you keep the bank account of your UK or European company\?[\s\S]*copy from 23 June 2026/],
+  ['paraguay-residency-banking', /bunq No\. It says it has to close your account if you move outside the EEA/],
+  ['paraguay-foreign-income-tax', /How are digital nomads taxed in Paraguay\?/],
+  ['paraguay-foreign-income-tax', /no controlled foreign company rules/],
+  ['paraguay-residency-requirements', /Do I need to speak Spanish to get Paraguay residency\?/],
+  ['paraguay-residency-requirements', /Is Paraguay safe to visit for the residency trip\?/],
+  ['is-paraguay-tax-residency-legit', /Spain's list of non-cooperative jurisdictions/],
+  ['paraguay-permanent-residency', /No new police certificate from home is on the list/],
+  ['where-is-your-company-taxed-while-you-travel', /accounts depend on where the directors and owners live/],
+]) check(words.test(text(pages[slug])), `${slug}: missing ${words}`);
+
 // The Paraguayan terms lead to the glossary where a main guide first uses them.
 const glossary = read('glossary/index.html');
 for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-tax-residency-cost-2026', 'paraguay-residency-ruc-tax-certificate', 'paraguay-tax-residency-guide', 'paraguay-residency-diy-vs-agency', 'paraguay-digital-nomad-visa']) {
