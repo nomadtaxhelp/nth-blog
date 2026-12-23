@@ -33,6 +33,7 @@ for (const { q, a, links } of shown) {
   check(!evasive.test(a), `avoids the question: ${q}`);
   check(links.some((href) => href.startsWith('/')), `no link to a page of ours: ${q}`);
   check(!/—|\$67|taxfreeparaguay|don['’]t file your taxes/i.test(a), `wording rule broken: ${q}`);
+  if (a.includes('80 million')) check(/10% VAT/.test(a), `PYG 80 million line without the VAT: ${q}`);
   if (/Paraguay[^.]*\b0%|\b0%[^.]*Paraguay/.test(a)) check(/outside (Paraguay|the tax)/.test(a), `0% without "outside Paraguay": ${q}`);
   for (const href of links) {
     const slug = href.match(/^\/blog\/posts\/([^#?]+)(?:#(.+))?$/);

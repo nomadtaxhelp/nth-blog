@@ -200,13 +200,13 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "How does Paraguay’s tax system work?",
-        a: "Paraguay taxes income that comes from Paraguay and charges 0% personal income tax on income earned outside Paraguay. For work, the place where you do it decides. A website you build in Mexico for a German client is outside the tax, and the same job done in Asunción is taxed at 8% to 10%, once that work brings in more than PYG 80 million a year (about US$12,800).",
+        a: "Paraguay taxes income that comes from Paraguay and charges 0% personal income tax on income earned outside Paraguay. For work, the place where you do it decides. A website you build in Mexico for a German client is outside the tax, and the same job done in Asunción is taxed at 8% to 10% once such work brings in more than PYG 80 million a year (about US$12,800). A freelancer also owes 10% VAT on work done there.",
         seeAlso: { url: "/blog/posts/paraguay-foreign-income-tax", label: "Tax in Paraguay: rates and worked examples" },
         source: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 48, 60 and 69" },
       },
       {
         q: "Is the work I do while I am in Paraguay taxed there?",
-        a: "Yes, at 8% to 10% of your net income, even when the client is abroad. No tax is due if your work in Paraguay brings in PYG 80 million or less in the year, about US$12,800. For example, a consultant on US$60,000 a year who works two months from Asunción earns about US$10,000 there, so she stays under the line.",
+        a: "Yes, even when the client is abroad. Income tax is 8% to 10% of your net income from that work, and none is due if it brings in PYG 80 million or less in the year, about US$12,800. A freelancer also owes 10% VAT from the first invoice. A consultant on US$60,000 a year who works two months from Asunción earns about US$10,000 there, so she owes no income tax and up to about US$910 of VAT.",
         seeAlso: { url: "/blog/posts/paraguay-foreign-income-tax", label: "How to split income between two countries" },
         source: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 48, 60 and 69" },
       },
