@@ -1,5 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/posts/choose-paraguay-residency-agency",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-providers-compared",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/choose-paraguay-residency-agency",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-providers-compared",
+      "permanent": true
+    },
+    {
+      "source": "/posts/choose-paraguay-residency-agency.md",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-providers-compared.md",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/choose-paraguay-residency-agency.md",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-providers-compared.md",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
