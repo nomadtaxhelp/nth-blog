@@ -395,7 +395,7 @@ body.decision-guide { --color-teal-900: #173e38; --color-teal-deep: #102b22; --c
   .prose table.stack { overflow: visible; border: 0; font-size: 0.95rem; }
   .prose .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .prose .stack tr { margin: 0 0 1rem; border: 1px solid #c9d8cf; border-radius: 7px; overflow: hidden; }
-  .prose .stack td { padding: 0.6rem 0.9rem !important; border-bottom: 0; line-height: 1.55; }
+  .prose .stack td { padding: 0.6rem 0.9rem !important; text-align: left !important; border-bottom: 0; line-height: 1.55; }
   .prose .stack td + td + td { border-top: 1px solid #e3ebe5; }
   .prose .stack td:first-child { background: #edf3ed; color: #123e32; font-weight: 700; }
   .prose .stack td:empty { display: none; }

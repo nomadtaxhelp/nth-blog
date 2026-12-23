@@ -1,0 +1,17 @@
+---
+// A film beside the step it explains, inside a guide: the two-line summary in the slot, then the click-to-load player.
+import GuideVideo from './GuideVideo.astro';
+import { stepFilms } from '../../data/films';
+const { film } = Astro.props as { film: keyof typeof stepFilms };
+const { page, ...video } = stepFilms[film];
+---
+<aside class="step-film" aria-label={`Film: ${video.title}`}>
+  <slot />
+  <p><a href={page.href}>{page.label}</a></p>
+  <GuideVideo video={{ ...video, description: video.title, uploadDate: new Date(0) }} />
+</aside>
+<style is:global>
+  .step-film { margin: 2rem 0; padding: 1.1rem 1.25rem 0; border: 1px solid #c9d8cf; border-radius: 9px; background: #f7faf7; }
+  .step-film > p { margin: 0 0 1rem; }
+  .step-film .guide-video { margin: 0; }
+</style>

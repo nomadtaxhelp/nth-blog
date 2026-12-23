@@ -41,6 +41,6 @@ Your clients pay your US LLC. The LLC pays its own costs and sends the profit to
 - Six nights in Asunción, food and taxis: US$620
 - Translations, police records and certified copies: US$340
 - Government fee for the residence, at Migraciones: US$470
-- ID card and the certificate it needs, once the permit is granted: US$40
-- First year, with one trip: US$2,995`,
+- ID card and the papers it needs, once the permit is granted: US$90
+- First year, with one trip: US$3,045`,
 };

@@ -1,0 +1,16 @@
+---
+// What Felix says in the film above, folded shut.
+const { words: text, note } = Astro.props as { words: { time: string; words: string }[]; note: string };
+---
+<p class="film-text-note">About this film: {note}</p>
+<details class="film-text">
+  <summary>Read the film</summary>
+    {text.map(({ time, words }) => <p><span>{time}</span> {words}</p>)}
+</details>
+<style>
+  .film-text { margin: 0 0 2rem; padding: .35rem 1.1rem; border: 1px solid #c9d8cf; border-radius: 7px; font-size: .95rem; line-height: 1.65; background: #fff; color: #244438; }
+  .film-text summary { cursor: pointer; padding: .6rem 0; font-weight: 600; color: #123e32; }
+  .film-text p { margin: 0 0 .9rem; }
+  .film-text span { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .3em; }
+  .film-text-note { margin: 0 0 .9rem; color: #53645c; font-size: .88rem; line-height: 1.6; }
+</style>

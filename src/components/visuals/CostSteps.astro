@@ -1,15 +1,15 @@
 ---
 import GuideFigure from './GuideFigure.astro';
-// The guide's own worked example, US$2,995: US$1,075 of paperwork, which is the middle of its do-it-yourself range,
+// The guide's own worked example, US$3,045: US$1,125 of paperwork, which is the middle of its do-it-yourself range,
 // and a US$1,920 trip from Europe (flights 1,300, six nights at 70, 200 for food and taxis). The paperwork is split by the
-// middle of each line of the guide's step table, rounded: 225 + 340 + 470 + 40.
+// middle of each line of the guide's step table, rounded: 225 + 340 + 470 + 90.
 const steps = [
   { when: 'At home', what: 'Certificates with apostilles', cost: 225 },
   { when: 'Travel', what: 'Return flights from Europe', cost: 1300 },
   { when: 'In Asunción', what: 'Six nights, food and taxis', cost: 620 },
   { when: 'Before you file', what: 'Translations, police records and certified copies', cost: 340 },
   { when: 'At Migraciones', what: 'Government fee for the residence', cost: 470 },
-  { when: 'Once the permit is granted', what: 'ID card and the certificate it needs', cost: 40 },
+  { when: 'Once the permit is granted', what: 'ID card and the papers it needs', cost: 90 },
 ];
 const total = steps.reduce((sum, step) => sum + step.cost, 0);
 const usd = (n: number) => `US$${n.toLocaleString('en-US')}`;

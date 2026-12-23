@@ -56,7 +56,8 @@ for (const [slug, film] of Object.entries(films)) {
   check(clips.length === film.chapters.length && clips.every((clip, i) => clip['@type'] === 'Clip' && clip.name === film.chapters[i].title
     && clip.startOffset === film.chapters[i].start && clip.endOffset === (film.chapters[i + 1]?.start ?? film.seconds)
     && clip.url === `https://www.youtube.com/watch?v=${film.id}&t=${film.chapters[i].start}s`), `${slug}: Clip markup does not match the chapters: ${JSON.stringify(clips).slice(0, 200)}`);
-  check(film.note ? html.includes('recording-note') : !html.includes('recording-note'), `${slug}: deposit note ${film.note ? 'missing' : 'shown on the wrong film'}`);
+  const shown = html.replace(/<style[\s\S]*?<\/style>/g, '');
+  check(film.note ? shown.includes('recording-note') : !shown.includes('recording-note'), `${slug}: deposit note ${film.note ? 'missing' : 'shown on the wrong film'}`);
   check(!/masterclass/i.test(html.match(/<figure class="guide-video[\s\S]*?<\/figure>/)?.[0] ?? 'missing figure masterclass'), `${slug}: film block missing or mentions the masterclass`);
 }
 
