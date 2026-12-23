@@ -1,6 +1,7 @@
-// 24 Dec 2026: the shared parts of every blog page that search engines and AI tools read. Run after `npm run build`:
-// node scripts/check-seo-shell.mjs [folder of a build] (exits 1 on any failure). The six profiles of the organisation
-// record have their own check inside the build (src/integrations/profile-check.mjs).
+// 24 Dec 2026: the shared parts of every blog page that search engines and AI tools read. Every build runs it and stops
+// on a fault, before anything is sent to Bing (src/integrations/seo-check.mjs); by hand:
+// node scripts/check-seo-shell.mjs [folder of a build] (exits 1 on any failure). The company record has its own check
+// (src/integrations/profile-check.mjs).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +16,16 @@ const listed = new Set([...read('sitemap-0.xml').matchAll(/<loc>([^<]+)<\/loc>/g
 const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('.html'));
 const footerLinks = ['/services', '/reviews', '/paraguay-residency-for-digital-nomads', '/paraguay-residency-for-founders', '/country-guides', '/paraguay-faqs'];
 const buyerPages = ['/blog/posts/paraguay-tax-residency-guide', '/blog/posts/paraguay-residency-requirements', '/blog/posts/paraguay-tax-residency-cost-2026', '/reviews'];
+const legalLinks = ['/privacy', '/terms', '/contact'];
 const indexedTags = [];
+const titles = new Map();
+const built = new Map(files.map((file) => [`/blog/${file.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')}`.replace(/\/$/, ''), file]));
+const moved = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects.map(({ source }) => source);
+const idsOf = new Map();
+const hasId = (page, id) => {
+  if (!idsOf.has(page)) idsOf.set(page, new Set([...read(built.get(page)).matchAll(/\sid="([^"]+)"/g)].map(([, found]) => found)));
+  return idsOf.get(page).has(id);
+};
 
 for (const file of files) {
   const html = read(file);
@@ -27,15 +37,41 @@ for (const file of files) {
   check(listed.has(`https://nomadtaxhelp.com${page}`) !== noindex, `${page}: noindex and the sitemap disagree`);
   if (page.startsWith('/blog/tag/') && !noindex) indexedTags.push(page.slice('/blog/tag/'.length));
 
-  // The homepage (src/pages/index.astro) has its own footer and its own photo tag.
+  // What a page in search results needs: one title of its own, one heading, a description, its own address, data that
+  // reads, and links within the blog that lead to a page (and a heading) that exists.
+  if (!noindex) {
+    const [title, ...more] = [...html.slice(0, html.indexOf('</head>')).matchAll(/<title>([^<]*)<\/title>/g)].map(([, text]) => text.trim());
+    check(title && !more.length, `${page}: ${more.length ? 'two titles' : 'no title'}`);
+    check(!titles.has(title), `${page}: same title as ${titles.get(title)}`);
+    titles.set(title, page);
+    check((html.match(/<h1[\s>]/g) ?? []).length === 1, `${page}: needs exactly one h1`);
+    check(/<meta name="description" content="[^"]{40,}"/.test(html), `${page}: no description`);
+    check(html.includes(`<link rel="canonical" href="https://nomadtaxhelp.com${page}"`), `${page}: canonical is not its own address`);
+    if (page !== '/blog' && !page.startsWith('/blog/tag/')) check(html.includes('"BreadcrumbList"'), `${page}: no breadcrumb data`);
+  }
+  for (const [, json] of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(json); } catch { problems.push(`${page}: structured data does not parse`); }
+  }
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+    const url = new URL(href.replaceAll('&amp;', '&'), `https://nomadtaxhelp.com${page}`);
+    if (url.host !== 'nomadtaxhelp.com' || !/^\/blog(\/|$)/.test(url.pathname)) continue;
+    const target = url.pathname;
+    if (built.has(target)) check(!url.hash || hasId(target, decodeURIComponent(url.hash.slice(1))), `${page}: link to a heading that does not exist: ${target}${url.hash}`);
+    else check(existsSync(path.join(dist, decodeURIComponent(target.slice('/blog/'.length)))) && !target.endsWith('/'), `${page}: ${moved.includes(target) ? 'link to a redirect' : 'dead link'}: ${target}`);
+  }
+
+  // The homepage (src/pages/index.astro) has its own footer.
   const home = page === '/blog';
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
   if (footer && !home) for (const href of footerLinks) check(footer.includes(`href="${href}"`), `${page}: footer has no link to ${href}`);
+  if (footer) for (const href of legalLinks) check(footer.includes(`href="${href}"`), `${page}: footer has no link to ${href}`);
   const sidebar = html.match(/<aside class="post-service-sidebar[\s\S]*?<\/aside>/)?.[0];
   if (sidebar) for (const href of buyerPages) check(sidebar.includes(`href="${href}"`) === (href !== page), `${page}: sidebar link to ${href} is wrong`);
   check(!html.includes('More posts coming soon'), `${page}: still says more posts are coming soon`);
-  if (!home) check(!/<img[^>]+felix\.png/.test(html), `${page}: shows the 243 kB author PNG`);
+  check(!/<img[^>]+felix\.png/.test(html), `${page}: shows the 243 kB author PNG`);
 }
+// /country-guides, in the funnels project, links to this heading for Spain and Germany.
+check(hasId('/blog/posts/european-nomad-tax-playbook', 'two-departures-that-go-wrong'), 'the playbook heading that /country-guides links to is gone');
 check(files.length > 50, `only ${files.length} built pages`);
 check(indexedTags.sort().join() === 'comparison,digital-nomads,nomad-setup,paraguay,tax-exit,tax-residency', `indexable tag pages: ${indexedTags}`);
 
