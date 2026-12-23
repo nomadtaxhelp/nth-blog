@@ -25,7 +25,44 @@ const masterclassFirst = new Set([
   'remote-worker-take-home-pay-by-country', 'uk-split-year-treatment-when-leaving', 'uk-statutory-residence-test',
 ]);
 
+// Proof inside the setup offer (23 Dec 2026): the approval line and one client story that fits the guide.
+// Each link says only what that client says at /reviews. None of the five talks about a bank, crypto, family or tax
+// result, so those guides link to all the reviews.
+export const approval = '100% approval rate so far.';
+const reviews = 'https://nomadtaxhelp.com/reviews';
+const stories = {
+  joel: { href: `${reviews}/joel`, label: 'Watch why Joel swapped his Dubai setup for Paraguay' },
+  steve: { href: `${reviews}/steve`, label: 'Watch how Steve prepared his papers while living in Portugal' },
+  luka: { href: `${reviews}/luka`, label: 'Watch Luka describe his appointments in Asunción' },
+  miri: { href: `${reviews}/miri`, label: 'Watch Miri on planning for herself and her company with Felix' },
+  all: { href: reviews, label: 'Watch our clients describe it on camera' },
+};
+const storyFor: Record<string, keyof typeof stories> = {
+  'best-tax-residency-digital-nomads': 'joel',
+  'maintaining-paraguay-residency': 'joel',
+  'paraguay-vs-dubai-tax-residency': 'joel',
+  'european-nomad-tax-playbook': 'steve',
+  'paraguay-residency-requirements': 'steve',
+  'paraguay-residency-uk-documents': 'steve',
+  'portugal-nhr-replacement-2026': 'steve',
+  'paraguay-digital-nomad-visa': 'luka',
+  'paraguay-residency-client-timelines': 'luka',
+  'paraguay-residency-days-and-timeline': 'luka',
+  'paraguay-residency-diy-vs-agency': 'luka',
+  'paraguay-residency-providers-compared': 'luka',
+  'paraguay-tax-residency-guide': 'luka',
+  'foreign-owned-us-llc-first-year-filings': 'miri',
+  'paraguay-residency-us-llc': 'miri',
+  'uk-to-paraguay-tax-residency': 'miri',
+};
+
+const slugOf = (pathname: string) => pathname.replace(/\/$/, '').split('/').pop() ?? '';
+
+export function clientStory(pathname: string) {
+  return stories[storyFor[slugOf(pathname)] ?? 'all'];
+}
+
 export function choices(pathname: string) {
-  const slug = pathname.replace(/\/$/, '').split('/').pop() ?? '';
+  const slug = slugOf(pathname);
   return masterclassFirst.has(slug) ? [masterclass, setup] : [setup, masterclass];
 }

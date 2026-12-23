@@ -1,9 +1,10 @@
 ---
 // The two offers side by side ("full") or stacked in a narrow space ("small"). Wording and order: src/lib/choices.ts.
-import { choices } from '../../lib/choices';
+import { approval, choices, clientStory, setup } from '../../lib/choices';
 interface Props { placement: 'end' | 'inline' | 'sidebar' | 'popup'; size?: 'full' | 'small'; heading?: string }
 const { placement, size = 'full', heading = 'Two ways to get your Paraguay residency' } = Astro.props;
 const offers = choices(Astro.url.pathname);
+const story = clientStory(Astro.url.pathname);
 ---
 
 <div class:list={['two-choices', `two-choices-${size}`]} data-offer-placement={placement}>
@@ -13,7 +14,8 @@ const offers = choices(Astro.url.pathname);
       <div class:list={['two-choices-card', i === 0 && 'two-choices-lead']}>
         <p class="two-choices-title">{offer.title}</p>
         <p class="two-choices-text">{size === 'full' ? offer.text : offer.short}</p>
-        <a href={offer.href}>{offer.button}</a>
+        {offer === setup && <p class="two-choices-text two-choices-proof"><strong>{approval}</strong> <a href={story.href}>{story.label}</a>.</p>}
+        <a class="two-choices-button" href={offer.href}>{offer.button}</a>
       </div>
     ))}
   </div>
@@ -29,16 +31,17 @@ const offers = choices(Astro.url.pathname);
   .two-choices .two-choices-text { margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: #33463d; }
   .two-choices .two-choices-lead .two-choices-title { color: #fff; }
   .two-choices .two-choices-lead .two-choices-text { color: #e4eee7; }
-  .two-choices .two-choices-card a { margin-top: auto; padding: 13px 20px; border: 1px solid #123e32; border-radius: 8px; background: #fff; color: #123e32; font-size: 15px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; }
-  .two-choices .two-choices-lead a { background: #f5c542; border-color: #f5c542; }
-  .two-choices .two-choices-card a:hover { text-decoration: underline; }
+  .two-choices .two-choices-proof a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .two-choices .two-choices-card .two-choices-button { margin-top: auto; padding: 13px 20px; border: 1px solid #123e32; border-radius: 8px; background: #fff; color: #123e32; font-size: 15px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; }
+  .two-choices .two-choices-lead .two-choices-button { background: #f5c542; border-color: #f5c542; }
+  .two-choices .two-choices-card .two-choices-button:hover { text-decoration: underline; }
   .two-choices-small { margin: 0 0 20px; }
   .two-choices-small .two-choices-heading { font-size: 17px; margin-bottom: 12px; text-align: left; }
   .two-choices-small .two-choices-grid { gap: 10px; }
   .two-choices-small .two-choices-card { padding: 16px; }
   .two-choices-small .two-choices-title { font-size: 16px; margin-bottom: 6px; }
   .two-choices-small .two-choices-text { font-size: 14px; margin-bottom: 14px; }
-  .two-choices-small .two-choices-card a { padding: 10px 14px; font-size: 14px; }
+  .two-choices-small .two-choices-card .two-choices-button { padding: 10px 14px; font-size: 14px; }
   @media (min-width: 700px) {
     .two-choices-full .two-choices-grid { grid-template-columns: 3fr 2fr; }
     .two-choices-full .two-choices-grid:has(> :first-child a[href$="/4"]) { grid-template-columns: 2fr 3fr; }
