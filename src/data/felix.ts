@@ -48,10 +48,15 @@ export const organization = {
     'Tax exit strategy',
     'Digital nomad compliance',
   ],
+  // The same six as the main site (src/lib/pageSchema.ts there). src/integrations/profile-check.mjs fails the build
+  // when a page's organisation record differs.
   sameAs: [
     'https://www.instagram.com/nomadtaxhelp_/',
-    'https://www.facebook.com/profile.php?id=61584571485302',
     'https://www.linkedin.com/company/nomad-tax-help/',
+    'https://www.facebook.com/profile.php?id=61584571485302',
+    'https://www.trustpilot.com/review/nomadtaxhelp.com',
+    'https://x.com/nomadtaxhelp',
+    'https://www.youtube.com/@nomad-tax-help',
   ],
 };
 

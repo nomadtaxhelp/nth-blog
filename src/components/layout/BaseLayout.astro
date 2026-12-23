@@ -166,7 +166,8 @@ const pageJsonLd = {
     </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {/* Google shows large image previews, Discover included, only where a page allows them. */}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large'} />
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />

@@ -1,5 +1,13 @@
 ---
 const calLink = 'https://nomadtaxhelp.com/call';
+// The pages someone thinking about the move needs next, without the one they are reading.
+const here = Astro.url.pathname.replace(/\/$/, '');
+const buyerPages = [
+  { href: '/blog/posts/paraguay-tax-residency-guide', label: 'Paraguay tax residency' },
+  { href: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency requirements' },
+  { href: '/blog/posts/paraguay-tax-residency-cost-2026', label: 'What the setup costs in 2026' },
+  { href: '/reviews', label: 'Client reviews' },
+].filter(({ href }) => href !== here);
 ---
 
 <div class="space-y-5">
@@ -20,9 +28,13 @@ const calLink = 'https://nomadtaxhelp.com/call';
     </a>
   </div>
 
-  <!-- Popular placeholder (surface-muted on teal) -->
-  <div class="surface-muted p-5">
-    <p class="font-heading font-semibold text-cream-100 text-xs uppercase tracking-[0.15em] mb-3">Popular posts</p>
-    <p class="text-sm text-cream-soft/70 italic font-body">More posts coming soon.</p>
-  </div>
+  <!-- Buyer pages (surface-muted) -->
+  <nav class="surface-muted p-5" aria-label="Paraguay residency guides">
+    <p class="font-heading font-semibold text-cream-100 text-xs uppercase tracking-[0.15em] mb-3">Planning your move?</p>
+    <ul class="list-none m-0 p-0 space-y-2.5">
+      {buyerPages.map(({ href, label }) => (
+        <li><a href={href} class="text-sm font-body leading-snug underline underline-offset-4 hover:no-underline">{label}</a></li>
+      ))}
+    </ul>
+  </nav>
 </div>
