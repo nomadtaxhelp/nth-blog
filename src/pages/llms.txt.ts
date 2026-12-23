@@ -28,6 +28,8 @@ export const GET: APIRoute = async () => {
 - [Nomad Tax Help](https://nomadtaxhelp.com)
 - [Services](https://nomadtaxhelp.com/services)
 - [Client reviews](https://nomadtaxhelp.com/reviews)
+- [Paraguay Residency Masterclass](https://nomadtaxhelp.com/4)
+- [Book a consultation](https://nomadtaxhelp.com/call)
 - [Paraguay residency for digital nomads](https://nomadtaxhelp.com/paraguay-residency-for-digital-nomads)
 - [Paraguay residency for founders](https://nomadtaxhelp.com/paraguay-residency-for-founders)
 - [Country guides](https://nomadtaxhelp.com/country-guides)
