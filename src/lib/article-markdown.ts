@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { guideVisualText } from './guide-visual-text';
 import bankingTranscript from '../../public/videos/felix-paraguay-banking-20261210.txt?raw';
 
 export function articleMarkdown(post: CollectionEntry<'posts'>): string {
@@ -12,6 +13,8 @@ export function articleMarkdown(post: CollectionEntry<'posts'>): string {
   const cleanBody = (body || '')
     .replace('<BankingTranscript />', bankingTranscript.trim().split(/\r?\n\r?\n/).slice(2).join('\n\n'))
     .replace(/<p className="sm:hidden text-sm">Swipe the table to compare both countries\.<\/p>/g, '')
+    // The guide diagrams become plain text
+    .replace(/<([A-Z]\w+) \/>/g, (tag, name) => guideVisualText[name] ?? tag)
     // Remove import lines
     .replace(/^import\s+.+from\s+['"].+['"];?\s*$/gm, '')
     // Remove the two-offer box; its links are in the footer of the markdown copy

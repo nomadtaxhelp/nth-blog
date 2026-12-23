@@ -1,0 +1,35 @@
+---
+import GuideFigure from './GuideFigure.astro';
+// The guide's own worked example, US$2,995: US$1,075 of paperwork, which is the middle of its do-it-yourself range,
+// and a US$1,920 trip from Europe (flights 1,300, six nights at 70, 200 for food and taxis). The paperwork is split by the
+// middle of each line of the guide's step table, rounded: 225 + 340 + 470 + 40.
+const steps = [
+  { when: 'At home', what: 'Certificates with apostilles', cost: 225 },
+  { when: 'Travel', what: 'Return flights from Europe', cost: 1300 },
+  { when: 'In Asunción', what: 'Six nights, food and taxis', cost: 620 },
+  { when: 'Before you file', what: 'Translations, police records and certified copies', cost: 340 },
+  { when: 'At Migraciones', what: 'Government fee for the residence', cost: 470 },
+  { when: 'Once the permit is granted', what: 'ID card and the certificate it needs', cost: 40 },
+];
+const total = steps.reduce((sum, step) => sum + step.cost, 0);
+const usd = (n: number) => `US$${n.toLocaleString('en-US')}`;
+let before = 0;
+const rows = steps.map((step) => { const row = { ...step, start: before }; before += step.cost; return row; });
+---
+<GuideFigure name="cost" title={`What you pay at each step, doing it yourself`}>
+  <ol class="gv-cost-list">
+    {rows.map((row) => (
+      <li>
+        <p><span class="gv-when">{row.when}</span>{row.what}</p>
+        <p class="gv-sum">{usd(row.cost)}</p>
+        <span class="gv-bar" aria-hidden="true"><i style={`left:${(row.start / total) * 100}%;width:${(row.cost / total) * 100}%`} /></span>
+      </li>
+    ))}
+    <li class="gv-total">
+      <p><strong>First year, with one trip</strong></p>
+      <p class="gv-sum">{usd(total)}</p>
+      <span class="gv-bar" aria-hidden="true"><i style="left:0;width:100%" /></span>
+    </li>
+  </ol>
+  <Fragment slot="caption">An example for one adult, not a client case, using the middle of our do-it-yourself range. The trip costs more than the paperwork, so a wrong document that forces a second flight is the expensive mistake. You pay the government fee again, about US$470, when you change to permanent residence.</Fragment>
+</GuideFigure>

@@ -1,0 +1,35 @@
+---
+import GuideFigure from './GuideFigure.astro';
+---
+<GuideFigure name="income" title="Which side of the border is your income on?">
+  <div class="gv-map">
+    <section class="gv-abroad">
+      <p class="gv-zone"><strong>Outside Paraguay</strong><b>0%</b></p>
+      <ul>
+        <li>Work you do in another country for clients abroad</li>
+        <li>Pay from your own foreign company, for work done abroad</li>
+        <li>Dividends, interest and gains on assets held abroad in your own name</li>
+      </ul>
+    </section>
+    <section class="gv-inside">
+      <p class="gv-zone"><strong>Inside Paraguay</strong><b>8% to 10%</b></p>
+      <ul>
+        <li>The same work done from a flat in Asunción, once it brings in more than PYG 80 million a year (about US$12,800)</li>
+        <li>Gains on assets in Paraguay, and dividends from a Paraguayan company: 8%</li>
+      </ul>
+    </section>
+    <div class="gv-split">
+      <p class="gv-label">One project, two countries</p>
+      <p>Code written in Colombia<span>0%</span></p>
+      <p>Testing done in Asunción<span>Taxed</span></p>
+    </div>
+    <div class="gv-pull">
+      <p class="gv-label">Earned outside, but taxed as if it were inside</p>
+      <ul>
+        <li>Work abroad for a client who is a Paraguayan taxpayer, if you are one too</li>
+        <li>Money earned abroad through a Paraguayan company: 10% company tax, unless it paid at least that much income tax abroad</li>
+      </ul>
+    </div>
+  </div>
+  <Fragment slot="caption">The client's address, the currency and the bank don't move your income across the line. This shows Paraguayan income tax only: VAT is separate, and the country you are leaving, or working in, can still tax you.</Fragment>
+</GuideFigure>

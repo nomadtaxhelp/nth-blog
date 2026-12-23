@@ -1,0 +1,16 @@
+/* 4. Where the money goes, and who asks about it */
+.prose .gv .gv-cols,.prose .gv-setup-list>li{display:grid;grid-template-columns:minmax(112px,5fr) 8fr;gap:0 30px}
+.prose .gv .gv-cols{margin-bottom:8px;font-size:14px;font-weight:700;color:#53645c}
+.prose .gv-setup-list>li{position:relative;align-items:center;padding-bottom:30px}
+.prose .gv-setup-list>li:last-child{padding-bottom:0}
+.prose .gv-setup-list .gv-node{position:relative;padding:13px 14px;background:#fff;border:1.5px solid #6f8d7f;border-radius:6px;line-height:1.4;font-size:14px}
+.prose .gv-setup-list .gv-node strong{display:block;font-size:16.5px}
+.prose .gv-setup-list .gv-goal .gv-node{background:#123e32;border-color:#123e32;color:#e4eee7}
+.prose .gv-setup-list .gv-goal .gv-node strong{color:#fff}
+/* the money arrow: from the box in the middle of its row down to the next one */
+.prose .gv-setup-list>li:not(:last-child) .gv-node::before{content:'↓';position:absolute;left:50%;top:calc(100% + 1px);transform:translateX(-50%);font-size:22px;line-height:28px;font-weight:700;color:#123e32}
+.prose .gv-setup-list>li{align-items:stretch}
+.prose .gv-setup-list .gv-asks{position:relative;display:grid;gap:8px;align-content:center}
+.prose .gv-setup-list .gv-asks li{position:relative;padding:10px 12px;background:#fff;border:1px dashed #8fa99c;border-radius:6px;font-size:14.5px}
+.prose .gv-setup-list .gv-asks li::before{content:'';position:absolute;right:100%;top:50%;width:30px;border-top:2px dashed #8fa99c}
+@container(max-width:520px){.prose .gv .gv-cols,.prose .gv-setup-list>li{column-gap:16px;grid-template-columns:112px 1fr}.prose .gv-setup-list .gv-node{padding:11px 9px;font-size:13.5px}.prose .gv-setup-list .gv-node strong{font-size:15px}.prose .gv-setup-list .gv-asks li{padding:9px 10px;font-size:14px}.prose .gv-setup-list .gv-asks li::before{width:16px}}

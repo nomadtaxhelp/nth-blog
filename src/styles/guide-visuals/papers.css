@@ -1,0 +1,15 @@
+/* 1. How each paper unlocks the next one */
+.prose .gv-papers-list>li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;padding:0 38px 14px 0}
+.prose .gv-papers-list>li:last-child{padding-bottom:0}
+.prose .gv-papers-list>li:not(:last-child)::before{content:'';position:absolute;left:15px;top:50%;height:100%;border-left:2px solid #8fa99c}
+.prose .gv-papers-list .gv-num{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#123e32;color:#fff;font-weight:700;font-size:15px}
+.prose .gv-papers-list .gv-side .gv-num{background:#f4f7f2;color:#123e32;border:2px solid #8fa99c}
+.prose .gv-papers-list .gv-box{padding:12px 14px;background:#fff;border:1px solid #cbd8d0;border-radius:6px}
+.prose .gv-papers-list .gv-side .gv-box{border-style:dashed;border-color:#8fa99c}
+.prose .gv-papers-list .gv-goal .gv-box{background:#123e32;border-color:#123e32;color:#e4eee7}
+.prose .gv-papers-list .gv-goal strong{color:#fff}
+/* the line on the right: cédula, RUC and travel record go into the certificate application */
+.prose .gv-papers-list .gv-feeds::after{content:'';position:absolute;right:12px;width:26px;top:calc(50% - 7px);bottom:0;border:solid #b98a12;border-width:2px 2px 0 0}
+.prose .gv-papers-list .gv-feeds+.gv-feeds .gv-box::after{content:'';position:absolute;right:12px;top:0;height:calc(50% - 7px);border-right:2px solid #b98a12}
+.prose .gv-papers-list .gv-goal::after{content:'';position:absolute;right:12px;width:26px;top:0;height:50%;border:solid #b98a12;border-width:0 2px 2px 0}
+.prose .gv-papers-list .gv-goal .gv-box::after{content:'';position:absolute;right:38px;top:calc(50% - 7px);border:6px solid transparent;border-right:9px solid #b98a12;border-left:0}
