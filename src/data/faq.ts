@@ -183,7 +183,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "Can I live in Bali, Bangkok or Tbilisi without setting anything up?",
         a: "For a few months, yes, if your visa allows it, but not for most of a year. Indonesia treats you as tax resident after more than 183 days in any 12 months, Thailand after more than 180 days in a calendar year, and Georgia from 183 days in any 12 months. Work you do in Thailand or Georgia counts as local income there before that point. Your old country can also still count you as resident, because moving around does not end that.",
-        seeAlso: { url: "/blog/posts/can-digital-nomads-be-tax-resident-nowhere", label: "What happens if you keep moving" },
+        seeAlso: { url: "/blog/posts/paraguay-vs-georgia-tax-residency", label: "Paraguay and Georgia compared" },
         source: { url: "https://www.rd.go.th/english/6045.html", label: "Thai Revenue Department" },
       },
       {
