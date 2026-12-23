@@ -26,7 +26,7 @@ for (const file of pages) {
   if (count(html, 'ximurz2gm0') !== 1 || count(head, 'https://www.clarity.ms/tag/') !== 1) problems.push(`${name}: Clarity not once in the head`);
   if (!/c\[a\]\("consentv2",\{ad_Storage:"granted",analytics_Storage:"granted"\}\);\s*t=l\.createElement/.test(head)) problems.push(`${name}: Clarity consent not granted before its script`);
   if (count(html, GTM_SRC) !== 1 || count(head, GTM_SRC) !== 1) problems.push(`${name}: the container not once in the head`);
-  if (!/<head>\s*(?:<!--[^>]*-->\s*)?<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-NHKKVFGJ"><\/script>\s*<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*gtag\('js', new Date\(\)\);\s*<\/script>/.test(html)) problems.push(`${name}: Google's install code is not straight after <head>`);
+  if (!/<head>\s*(?:<!--[^>]*-->\s*)?<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-NHKKVFGJ"><\/script>\s*<script>\s*window\.dataLayer = window\.dataLayer \|\| \[\];\s*function gtag\(\)\{dataLayer\.push\(arguments\);\}\s*try\{if\(localStorage\.getItem\('nth_ga4_internal'\)==='1'\)gtag\('set',\{traffic_type:'internal'\}\);\}catch\(e\)\{\} \/\* our team's visits \*\/\s*gtag\('js', new Date\(\)\);\s*<\/script>/.test(html)) problems.push(`${name}: Google's install code is not straight after <head>`);
 }
 const csp = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8')).headers
   .flatMap((rule) => rule.headers).find((header) => header.key === 'Content-Security-Policy')?.value || '';
