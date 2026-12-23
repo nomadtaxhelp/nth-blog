@@ -40,7 +40,7 @@ const [lead, other] = choices(Astro.url.pathname);
 </header>
 
 <!-- The two offers at the bottom of the screen on a phone -->
-<div class="offer-bar md:hidden fixed bottom-4 left-4 right-4 z-40" data-offer-placement="bar">
+<div class="offer-bar md:hidden fixed bottom-0 left-0 right-0 z-40" data-offer-placement="bar">
   <a href={lead.href} class="offer-bar-lead">{lead.label}</a>
   <a href={other.href}>{other.label}</a>
 </div>
@@ -86,8 +86,8 @@ const [lead, other] = choices(Astro.url.pathname);
     #mobile-menu-btn { display: inline-flex; }
     .site-brand img { width: 172px; }
   }
-  .offer-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .offer-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid #d8e1dc; }
   @media (min-width: 768px) { .offer-bar { display: none; } }
-  .offer-bar a { padding: 13px 6px; border: 1px solid #123e32; border-radius: 8px; background: #fff; color: #123e32; font-size: 14px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.35); }
+  .offer-bar a { padding: 13px 6px; border: 1px solid #123e32; border-radius: 8px; background: #fff; color: #123e32; font-size: 14px; line-height: 1.2; font-weight: 700; text-align: center; text-decoration: none; }
   .offer-bar .offer-bar-lead { background: #f5c542; border-color: #f5c542; }
 </style>

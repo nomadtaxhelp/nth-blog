@@ -125,7 +125,7 @@ for (const [slug, words] of [
   ['leaving-the-netherlands-tax-residency', /What happens to your eenmanszaak when you emigrate\?[\s\S]*only to people who live in the EU or EEA/],
   ['european-nomad-tax-playbook', /Yes, until you stop being tax resident there\./],
 ]) check(words.test(text(pages[slug])), `${slug}: missing ${words}`);
-check(!/^It can\./.test(text(pages['european-nomad-tax-playbook'].match(/data-answer-capsule[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? 'It can.').trim()), 'european-nomad-tax-playbook: the short answer opens with "It can." or was not found');
+check(/data-answer-capsule[\s\S]*?<\/p>\s*<p[^>]*>\s*Yes, until you stop being tax resident there\./.test(pages['european-nomad-tax-playbook'] ?? ''), 'european-nomad-tax-playbook: the short answer does not open with "Yes, until you stop being tax resident there."');
 check(prose('can-digital-nomads-be-tax-resident-nowhere').includes('/blog/posts/paraguay-residency-banking'), 'the "resident nowhere" guide does not link to the banking guide');
 check(/What should a fair quote include\?/.test(text(read('resources/compare-paraguay-residency-quotes/index.html'))), 'the quote worksheet does not say what a fair quote includes');
 for (const file of everyPage) for (const gone of ['what-is-aow/building-up-an-aow-pension', 'rijksoverheid.nl/onderwerpen/']) check(!read(file).includes(gone), `${file}: links to an address that is gone or has moved, ${gone}`);
@@ -147,7 +147,7 @@ for (const [paragraph] of prose('paraguay-foreign-income-tax').split('id="how-ar
   for (const [slug, question, answer, words] of [
     ['paraguay-residency-requirements', 'How hard is it to get residency in Paraguay?', under, /^It is not hard to qualify, but the paperwork has to be right\.[\s\S]*no income test, bank deposit or investment[\s\S]*police certificate expires[\s\S]*apostille[\s\S]*file in person[\s\S]*two years later/],
     ['living-in-paraguay', 'How much money do you need to live in Paraguay?', under, /^One person renting a one-bedroom flat in Asunción needs about US\$920 to US\$1,060 a month/],
-    ['living-in-paraguay', 'Can a foreigner buy a house in Paraguay?', under, /^Yes, because Law 117\/1991[\s\S]*Argentina, Bolivia and Brazil[\s\S]*rural property within 50 km of the border[\s\S]*permanent residence in Paraguay[\s\S]*don't have to buy a home to get residence/],
+    ['living-in-paraguay', 'Can a foreigner buy a house in Paraguay?', under, /^Yes\. Paraguay's investment law, Law 117\/1991[\s\S]*Argentina, Bolivia and Brazil[\s\S]*rural property within 50 km of the border[\s\S]*permanent residence in Paraguay[\s\S]*don't have to buy a home to get residence/],
     ['is-paraguay-tax-residency-legit', 'Is Paraguay a tax haven or on a blacklist?', under, /^No, Paraguay is not on any of the official lists we read on 24 December 2026\.[\s\S]*9 October 2026[\s\S]*27 June 2026[\s\S]*5 September 2025[\s\S]*9 May 2025/],
     ['paraguay-foreign-income-tax', 'Is Paraguay 0 tax?', capsule, /^Paraguay is not a zero-tax country, but it charges 0% personal income tax on income earned outside Paraguay\./],
     ['paraguay-residency-vs-citizenship', 'Does Paraguay allow dual citizenship?', faq, /^Yes, when a treaty between Paraguay and your other country provides for it\.[\s\S]*article 149/],
