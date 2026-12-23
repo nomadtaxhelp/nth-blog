@@ -132,5 +132,29 @@ for (const file of everyPage) for (const gone of ['what-is-aow/building-up-an-ao
 // The rates paragraphs of the tax guide hold three links at most, ours and other sites' together.
 for (const [paragraph] of prose('paraguay-foreign-income-tax').split('id="how-are-digital-nomads-taxed-in-paraguay"')[0].matchAll(/<p>[\s\S]*?<\/p>/g)) check((paragraph.match(/<a /g) ?? []).length < 4, `paraguay-foreign-income-tax: four or more links in one paragraph (${text(paragraph).trim().slice(0, 50)})`);
 
+// Batch 4 (24 Dec 2026): the questions Google shows under our main searches, each answered in its first sentence.
+{
+  // The words straight after a heading, or the answer to a question in the guide's FAQ.
+  const under = (slug, question) => {
+    const section = prose(slug).split('<h2').find((part) => text(`<h2${part.split('</h2>')[0]}`).trim() === question);
+    return text(section?.split('</h2>')[1] ?? '').trim();
+  };
+  const faq = (slug, question) => {
+    const item = [...pages[slug].matchAll(/<details[^>]*>([\s\S]*?)<\/details>/g)].map(([, words]) => words.split('</summary>')).find(([asked]) => text(asked).trim() === question);
+    return text(item?.[1] ?? '').trim();
+  };
+  const capsule = (slug) => text(pages[slug].match(/data-answer-capsule[\s\S]*?<\/p>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '').trim();
+  for (const [slug, question, answer, words] of [
+    ['paraguay-residency-requirements', 'How hard is it to get residency in Paraguay?', under, /^It is not hard to qualify, but the paperwork has to be right\.[\s\S]*no income test, bank deposit or investment[\s\S]*police certificate expires[\s\S]*apostille[\s\S]*file in person[\s\S]*two years later/],
+    ['living-in-paraguay', 'How much money do you need to live in Paraguay?', under, /^One person renting a one-bedroom flat in Asunción needs about US\$920 to US\$1,060 a month/],
+    ['living-in-paraguay', 'Can a foreigner buy a house in Paraguay?', under, /^Yes, because Law 117\/1991[\s\S]*Argentina, Bolivia and Brazil[\s\S]*rural property within 50 km of the border[\s\S]*permanent residence in Paraguay[\s\S]*don't have to buy a home to get residence/],
+    ['is-paraguay-tax-residency-legit', 'Is Paraguay a tax haven or on a blacklist?', under, /^No, Paraguay is not on any of the official lists we read on 24 December 2026\.[\s\S]*9 October 2026[\s\S]*27 June 2026[\s\S]*5 September 2025[\s\S]*9 May 2025/],
+    ['paraguay-foreign-income-tax', 'Is Paraguay 0 tax?', capsule, /^Paraguay is not a zero-tax country, but it charges 0% personal income tax on income earned outside Paraguay\./],
+    ['paraguay-residency-vs-citizenship', 'Does Paraguay allow dual citizenship?', faq, /^Yes, when a treaty between Paraguay and your other country provides for it\.[\s\S]*article 149/],
+    ['paraguay-residency-vs-citizenship', 'How powerful is a Paraguay passport?', faq, /^It opens 143 destinations[\s\S]*24 December 2026\. Residence doesn't give you this passport/],
+  ]) check(words.test(answer(slug, question)), `${slug}: no direct answer to "${question}"`);
+  check(prose('paraguay-foreign-income-tax').includes('/blog/posts/is-paraguay-tax-residency-legit#is-paraguay-a-tax-haven-or-on-a-blacklist') && prose('is-paraguay-tax-residency-legit').includes('id="is-paraguay-a-tax-haven-or-on-a-blacklist"'), 'the tax guide does not lead to the tax haven answer');
+}
+
 if (problems.length) { console.error(`check-guide-content: ${problems.length} problems\n  ${problems.join('\n  ')}`); process.exit(1); }
 console.log(`check-guide-content: ok, ${slugs.length} guides, ${everyPage.length} files`);
