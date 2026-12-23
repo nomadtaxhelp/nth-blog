@@ -10,7 +10,7 @@ const groups: { title: string; fields: Field[] }[] = [
     fields: [
       { name: 'recentResident', label: 'Were you UK resident in any of the 3 tax years before this one?', help: 'A split year counts as a full year of UK residence here.', source: 'rfig20510' },
       { name: 'midnights', label: 'Nights you were in the UK at midnight', help: 'Leave out a night spent only changing planes, if you did nothing else here.', source: 'rfig20710', number: true },
-      { name: 'exceptional', label: 'How many of those nights were outside your control?', help: 'For example, a sudden serious illness stopped you leaving. No more than 60 can be left out.', source: 'rfig22220', number: true, value: 0 },
+      { name: 'exceptional', label: 'How many of those nights were outside your control?', help: 'For example, a sudden serious illness stopped you leaving, and you meant to go as soon as you could. No more than 60 can be left out.', source: 'rfig22220', number: true, value: 0 },
       { name: 'otherDays', label: 'Other days you were in the UK but left before midnight', help: 'Include the day you fly out.', source: 'rfig20720', number: true },
       { name: 'ukWorkDays', label: 'Days with more than 3 hours of work in the UK', help: 'Business travel inside the UK and job training count as work. Unpaid voluntary work does not.', source: 'rfig20740', number: true },
     ],
@@ -27,10 +27,11 @@ const groups: { title: string; fields: Field[] }[] = [
   {
     title: '3. Your ties to the UK',
     fields: [
-      { name: 'family', label: 'Was your husband, wife, civil partner, live-in partner or child under 18 UK resident?', help: 'Answer No for a partner you are separated from, and for a child you saw in the UK on fewer than 61 days. There are special rules for a child at school here.', source: 'rfig20530' },
-      { name: 'accommodation', label: 'Was there a place in the UK you could stay for 91 days in a row, and did you spend a night there?', help: 'Gaps of fewer than 16 days still count as available. For the home of a parent, grandparent, brother, sister or adult child, answer Yes only if you spent 16 or more nights there.', source: 'rfig20550' },
-      { name: 'lastYearDays', label: 'Nights you spent in the UK in the tax year before this one', help: 'An estimate is fine unless it is close to 90.', source: 'rfig20570', number: true },
+      { name: 'family', label: 'Was your husband, wife, civil partner, live-in partner or child under 18 UK resident?', help: 'Work out their residence without counting their family tie to you. Answer No for a partner you are separated from, and for a child you saw in the UK on fewer than 61 days. There are special rules for a child at school here.', source: 'rfig20530' },
+      { name: 'accommodation', label: 'Was there a place in the UK you could stay for 91 days in a row, and did you spend a night there?', help: 'Gaps of fewer than 16 days still count as available. For the home of a parent, grandparent, brother, sister, adult child or adult grandchild, including in-laws, answer Yes only if you spent 16 or more nights there.', source: 'rfig20550' },
+      { name: 'lastYearDays', label: 'Nights you spent in the UK in the tax year before this one', help: 'An estimate is fine unless it is close to 90. Leave out nights outside your control, up to 60 in a year.', source: 'rfig20570', number: true },
       { name: 'yearBeforeDays', label: 'Nights you spent in the UK in the tax year before that', number: true },
+      { name: 'earlierDayVisits', label: 'In either of those two years, were you also in the UK on more than 30 days without staying the night?', help: 'Those extra days can count towards the 90-day tie if you had 3 or more UK ties that year and had been UK resident shortly before it.', source: 'rfig20720', only: 'yearBeforeDays' },
       { name: 'country', label: 'Did you spend more midnights in the UK than in any other single country?', help: 'Answer Yes if the UK shares first place.', source: 'rfig20580', only: 'recentResident' },
     ],
   },
@@ -39,7 +40,7 @@ const groups: { title: string; fields: Field[] }[] = [
 
 <section class="srt" aria-label="UK residence calculator" data-srt>
   <p class="srt-title">UK residence calculator</p>
-  <p>Answer for one tax year. No email needed, and your answers stay in your browser. This is general information, not tax advice.</p>
+  <p>Answer for one tax year. No email needed, and your answers stay in your browser. This is general information, not tax advice. Do not use it for the year someone dies, or if you have a job on board a vehicle, ship or aircraft that crosses the UK border: other rules apply.</p>
   <noscript><p><strong>The calculator needs JavaScript.</strong> The tables on this page give the same rules.</p></noscript>
   <form novalidate autocomplete="off">
     {groups.map((group) => (
@@ -66,11 +67,11 @@ const groups: { title: string; fields: Field[] }[] = [
     <button type="submit" disabled>Show my result</button>
   </form>
   <div class="srt-result" role="status" aria-live="polite" hidden></div>
-  <p class="srt-help">It does not cover the year someone dies, or jobs on board a vehicle, ship or aircraft that crosses the UK border. For the two earlier years it counts midnights only. It gives the result for the whole tax year, before any split-year treatment or tax treaty. To check a result against HMRC’s own tool, use its <a href="https://www.tax.service.gov.uk/guidance/check-your-uk-residence-status">residence status checker</a>.</p>
+  <p class="srt-help">It gives the result for the whole tax year, before any split-year treatment or tax treaty. To check a result against HMRC’s own tool, use its <a href="https://www.tax.service.gov.uk/guidance/check-your-uk-residence-status">residence status checker</a>.</p>
 </section>
 
 <script>
-  import { residence } from '../../lib/uk-residence-test.mjs';
+  import { conflicts, residence } from '../../lib/uk-residence-test.mjs';
 
   const guide = 'https://www.gov.uk/government/publications/rdr3-statutory-residence-test-srt/guidance-note-for-statutory-residence-test-srt-rdr3';
   // What each rule says, from HMRC's RDR3, with the section it is in.
@@ -94,9 +95,11 @@ const groups: { title: string; fields: Field[] }[] = [
     const say = (tag: string, text: string) => out.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
     const link = (parent: HTMLElement, href: string, text: string) => parent.append(' ', Object.assign(document.createElement('a'), { href, textContent: text }));
 
-    // Two questions only matter after a certain answer to another one.
+    // Three questions only matter after a certain answer to another one. Day visits in the earlier years matter
+    // only when neither year passed 90 nights.
     const showNeeded = () => box.querySelectorAll<HTMLElement>('[data-only]').forEach((row) => {
-      row.hidden = ['', 'no'].includes(field(row.dataset.only!).value);
+      const values = row.dataset.only === 'yearBeforeDays' ? ['lastYearDays', 'yearBeforeDays'].map((name) => field(name).value) : null;
+      row.hidden = values ? values.includes('') || values.some((value) => Number(value) > 90) : ['', 'no'].includes(field(row.dataset.only!).value);
     });
 
     const read = () => {
@@ -114,12 +117,7 @@ const groups: { title: string; fields: Field[] }[] = [
           if (!/^\d{1,3}$/.test(input.value) || Number(input.value) > 366) problems.push({ name: input.name, text: `Enter a whole number from 0 to 366: ${label}` });
         }
       });
-      const n = answers as Record<string, number>;
-      if (!problems.length) {
-        if (n.midnights + n.otherDays > 366) problems.push({ name: 'otherDays', text: 'Your nights and other days add up to more than a year. A day belongs in one box only.' });
-        if (n.exceptional > n.midnights) problems.push({ name: 'exceptional', text: 'The nights outside your control cannot be more than your nights in the UK.' });
-        if (n.ukWorkDays > n.midnights + n.otherDays) problems.push({ name: 'ukWorkDays', text: 'You have more UK working days than days in the UK. Check the number of days you left before midnight.' });
-      }
+      if (!problems.length) problems.push(...conflicts(answers));
       return { answers, problems };
     };
 
@@ -149,7 +147,7 @@ const groups: { title: string; fields: Field[] }[] = [
       say('p', headline).className = 'srt-answer';
 
       if (status === 'depends') {
-        say('p', 'The result changes with these questions, which you marked “Not sure”:');
+        say('p', 'Your answers to these questions leave it open:');
         const list = say('ul', '');
         unsure.forEach((name: string) => list.append(Object.assign(document.createElement('li'), { textContent: form.querySelector(`label[for="srt-${name}"]`)!.textContent })));
       } else {
@@ -179,6 +177,7 @@ const groups: { title: string; fields: Field[] }[] = [
           why.append('More than one of HMRC’s tests can lead to it, depending on those answers.');
           link(why, guide, 'HMRC RDR3');
         }
+        if (Number(answers.exceptional) && residence({ ...answers, exceptional: 0 }).status !== status) say('p', 'This result depends on HMRC agreeing that the nights you left out were exceptional.');
       }
       const next = say('p', status === 'not-resident' ? 'One more trip or one more tie can change this, so keep counting to 5 April.' : 'If this is the year you leave, part of it may still be treated as non-resident.');
       if (status === 'not-resident') link(next, '/blog/posts/leaving-the-uk-tax-checklist', 'See the leaving the UK checklist');
@@ -190,6 +189,7 @@ const groups: { title: string; fields: Field[] }[] = [
       shown = true;
       render(true);
     });
+    form.addEventListener('input', showNeeded);
     form.addEventListener('change', () => {
       showNeeded();
       if (shown) render(false);

@@ -10,12 +10,12 @@
 //   transit days: RFIG20730 (1 to 3b); what is a home: RFIG22140 (1 to 7); a child at school: RFIG20540, RFIG22330 (3);
 //   which days are exceptional: RFIG22240 (2a, 2b, 4). Split years and temporary non-residence are other rules.
 import assert from 'node:assert/strict';
-import { assess, residence } from '../src/lib/uk-residence-test.mjs';
+import { assess, conflicts, residence } from '../src/lib/uk-residence-test.mjs';
 
 const none = {
   recentResident: 'yes', midnights: 0, otherDays: 0, exceptional: 0, ukWorkDays: 0,
   fullTimeAbroad: 'no', ukHome: 'no', overseasHome: 'yes', fullTimeUk: 'no',
-  family: 'no', accommodation: 'no', lastYearDays: 0, yearBeforeDays: 0, country: 'no',
+  family: 'no', accommodation: 'no', lastYearDays: 0, yearBeforeDays: 0, country: 'no', earlierDayVisits: 'no',
 };
 const run = (changes) => assess({ ...none, ...changes });
 let checks = 0;
@@ -109,6 +109,28 @@ check('deeming, 30 other days', run({ ...threeTies, midnights: 45, otherDays: 30
 check('deeming, 31 other days', run({ ...threeTies, midnights: 45, otherDays: 31 }).resident, true);
 check('no deeming without recent residence', run({ ...newcomer, family: 'yes', accommodation: 'yes', ukWorkDays: 40, midnights: 90, otherDays: 60 }).days, 90);
 check('exceptional days, 60 of 61 left out', run({ midnights: 100, exceptional: 61 }).days, 40);
+
+// Meeting an automatic overseas test defeats every automatic UK test (Schedule 45, paragraph 5(b)), and deemed days do
+// not count towards its 91-day limit (paragraph 14(2)(b)). 80 nights and 133 other days are 183 counted days.
+check('full-time abroad beats 183 days reached only by deeming', pick(run({ ...abroad, midnights: 80, otherDays: 133 }), 'days', 'resident', 'rule'), { days: 183, resident: false, rule: 'overseas3' });
+check('the same days without full-time work abroad', pick(run({ ...abroad, fullTimeAbroad: 'no', midnights: 80, otherDays: 133 }), 'days', 'resident', 'rule'), { days: 183, resident: true, rule: 'uk1' });
+
+// The 90-day tie in an earlier year can be reached by deemed days (paragraphs 23 and 37), which the form cannot count.
+const near = { ...none, midnights: 100, family: 'yes', lastYearDays: 80 };
+check('no day visits in earlier years', residence(near).status, 'not-resident');
+check('many day visits in earlier years leave it open', pick(residence({ ...near, earlierDayVisits: 'yes' }), 'status', 'unsure'), { status: 'depends', unsure: ['earlierDayVisits'] });
+check('day visits do not matter once nights pass 90', residence({ ...near, lastYearDays: 91, earlierDayVisits: 'yes' }).status, 'resident');
+// Paragraph 23(5): a 90-day tie reached that way is not one of the 3 ties that switch on the deeming rule.
+check('no deeming from a deemed 90-day tie', run({ midnights: 40, otherDays: 60, family: 'yes', accommodation: 'yes', earlierDayVisits: 'yes' }).days, 40);
+
+// ---- Answers that cannot all be true get no result ----
+const conflict = (changes) => conflicts({ ...none, ...changes }).map(({ name }) => name);
+check('no conflict', conflict({ midnights: 100, otherDays: 20, ukWorkDays: 40, ukHome: 'yes', accommodation: 'yes', fullTimeUk: 'yes' }), []);
+check('more than a year', conflict({ midnights: 300, otherDays: 67 }), ['otherDays']);
+check('30 days in a UK home needs 30 days in the UK', [conflict({ midnights: 20, otherDays: 9, ukHome: 'yes' }), conflict({ midnights: 20, otherDays: 10, ukHome: 'yes' })], [['ukHome'], []]);
+check('full-time UK work needs a UK workday', [conflict({ midnights: 100, fullTimeUk: 'yes' }), conflict({ midnights: 100, ukWorkDays: 1, fullTimeUk: 'yes' })], [['fullTimeUk'], []]);
+check('a night in UK accommodation needs a UK night', conflict({ otherDays: 100, accommodation: 'yes' }), ['accommodation']);
+check('183 nights in an earlier year means recent residence', [conflict({ ...newcomer, lastYearDays: 183 }), conflict({ recentResident: 'unsure', yearBeforeDays: 183 }), conflict({ ...newcomer, lastYearDays: 182 })], [['recentResident'], ['recentResident'], []]);
 
 // ---- 'Not sure' answers ----
 check('an unsure answer that cannot matter', residence({ ...none, midnights: 10, family: 'unsure' }), { status: 'not-resident', rule: 'overseas1', detail: null, unsure: [] });
