@@ -229,7 +229,8 @@
   .thp-form input[aria-invalid='true'] { border-color: #993c1d; }
   .thp-message { margin: 0.75rem 0; min-height: 1.75rem; }
   .thp-scroll { max-height: 28rem; overflow: auto; }
-  .thp table { width: 100%; margin: 0; font-size: 0.9rem; }
+  /* The site makes every table its own scroller; here .thp-scroll scrolls, so the header sticks and the arrow keys work. */
+  .thp .thp-scroll table { display: table; overflow: visible; width: 100%; margin: 0; font-size: 0.9rem; }
   .thp th { position: sticky; top: 0; background: #edf3ed; text-align: left; vertical-align: bottom; }
   .thp :global(:is(th, td)) { padding: 0.5rem 0.4rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
   .thp :global(td:not(:nth-child(2))) { white-space: nowrap; }
