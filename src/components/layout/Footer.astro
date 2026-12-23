@@ -71,6 +71,11 @@ const servicePages = [
   </div>
 
   <div class="max-w-[1200px] mx-auto mt-8 pt-6 border-t border-cream-100/10 text-center text-xs text-cream-soft/60">
+    <nav class="flex justify-center gap-6 mb-4 text-sm" aria-label="Legal and contact">
+      {[['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/contact', 'Contact']].map(([href, label]) => (
+        <a href={href} class="text-cream-soft/70 hover:text-amber-600 no-underline transition-colors duration-200">{label}</a>
+      ))}
+    </nav>
     <p class="mb-1">Nomad Tax Help is a facilitator, not a law firm or tax adviser. We coordinate with licensed partners who are.</p>
     <p class="text-cream-soft/40">&copy; {currentYear} Nomad Help LLC, trading as Nomad Tax Help. All rights reserved.</p>
   </div>
