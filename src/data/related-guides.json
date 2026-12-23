@@ -10,6 +10,8 @@
   "leaving-the-netherlands-tax-residency": ["european-nomad-tax-playbook", "paraguay-tax-residency-guide", "bank-tax-residency-self-certification-paraguay"],
   "leaving-the-uk-tax-checklist": ["uk-split-year-treatment-when-leaving", "uk-to-paraguay-tax-residency", "paraguay-residency-uk-documents"],
   "maintaining-paraguay-residency": ["paraguay-permanent-residency", "paraguay-residency-vs-citizenship", "paraguay-residency-ruc-tax-certificate"],
+  "moving-from-germany-to-paraguay": ["european-nomad-tax-playbook", "police-certificate-apostille-paraguay-residency", "where-is-your-company-taxed-while-you-travel"],
+  "moving-from-spain-to-paraguay": ["dual-tax-residency-tie-breaker", "police-certificate-apostille-paraguay-residency", "european-nomad-tax-playbook"],
   "paraguay-cedula-for-foreigners": ["paraguay-residency-requirements", "paraguay-residency-days-and-timeline", "paraguay-residency-ruc-tax-certificate"],
   "paraguay-crypto-tax-residency": ["paraguay-foreign-income-tax", "bank-tax-residency-self-certification-paraguay", "paraguay-residency-banking"],
   "paraguay-digital-nomad-visa": ["paraguay-residency-requirements", "paraguay-tax-residency-guide", "paraguay-residency-by-investment"],
@@ -37,5 +39,6 @@
   "remote-worker-take-home-pay-by-country": ["best-tax-residency-digital-nomads", "digital-nomad-taxes", "european-nomad-tax-playbook"],
   "uk-split-year-treatment-when-leaving": ["leaving-the-uk-tax-checklist", "uk-to-paraguay-tax-residency", "can-digital-nomads-be-tax-resident-nowhere"],
   "uk-statutory-residence-test": ["leaving-the-uk-tax-checklist", "uk-split-year-treatment-when-leaving", "dual-tax-residency-tie-breaker"],
-  "uk-to-paraguay-tax-residency": ["uk-split-year-treatment-when-leaving", "paraguay-residency-uk-documents", "remote-worker-take-home-pay-by-country"]
+  "uk-to-paraguay-tax-residency": ["uk-split-year-treatment-when-leaving", "paraguay-residency-uk-documents", "remote-worker-take-home-pay-by-country"],
+  "where-is-your-company-taxed-while-you-travel": ["uk-to-paraguay-tax-residency", "paraguay-company-vs-foreign-company", "paraguay-residency-us-llc"]
 }

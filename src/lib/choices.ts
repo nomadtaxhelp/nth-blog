@@ -22,7 +22,7 @@ const masterclassFirst = new Set([
   'digital-nomad-taxes', 'dual-tax-residency-tie-breaker', 'european-nomad-tax-playbook', 'foreign-owned-us-llc-first-year-filings',
   'leaving-the-netherlands-tax-residency', 'leaving-the-uk-tax-checklist', 'paraguay-crypto-tax-residency', 'paraguay-foreign-income-tax',
   'paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'portugal-nhr-replacement-2026',
-  'remote-worker-take-home-pay-by-country', 'uk-split-year-treatment-when-leaving', 'uk-statutory-residence-test',
+  'remote-worker-take-home-pay-by-country', 'uk-split-year-treatment-when-leaving', 'uk-statutory-residence-test', 'where-is-your-company-taxed-while-you-travel',
 ]);
 
 // Proof inside the setup offer (23 Dec 2026): the approval line and one client story that fits the guide.
@@ -54,6 +54,7 @@ const storyFor: Record<string, keyof typeof stories> = {
   'foreign-owned-us-llc-first-year-filings': 'miri',
   'paraguay-residency-us-llc': 'miri',
   'uk-to-paraguay-tax-residency': 'miri',
+  'where-is-your-company-taxed-while-you-travel': 'miri',
 };
 
 const slugOf = (pathname: string) => pathname.replace(/\/$/, '').split('/').pop() ?? '';
