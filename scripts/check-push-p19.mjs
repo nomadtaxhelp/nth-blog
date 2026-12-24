@@ -10,7 +10,7 @@ const check = (ok, message) => { if (!ok) problems.push(message); };
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").replace(/&quot;|“|”/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const latin = 'easiest-residency-in-latin-america', uk = 'low-tax-countries-for-uk-citizens';
 // Guides in other open pull requests of the same day. They must exist before this one goes live.
-const pending = ['easiest-countries-to-get-residency', 'paraguay-vs-cyprus-tax-residency', 'territorial-tax-countries', 'paraguay-residency-for-british-citizens', 'paraguay-vs-dubai-for-british-expats'];
+const pending = ['paraguay-residency-for-british-citizens', 'paraguay-vs-dubai-for-british-expats'];
 const waiting = new Set();
 const html = {}, words = {};
 for (const slug of [latin, uk]) {
@@ -38,6 +38,10 @@ has(latin, `PYG 2,926,925, about US$${n(2926925 / rate.PYG)}`);
 has(latin, `ARS 100,000 or about US$${n(100000 / rate.ARS)}`);
 has(latin, `clears it by US$${n(1600 - Math.round(colombia[0] / rate.COP))}`);
 has(latin, `misses it by about US$${n(Math.round(colombia[1] / rate.COP) - 1600)}`);
+has(latin, `S/58.80, about US$${n(58.8 / 3.4877)}`);
+// Rules that must stay in line with the other guides, after the fact check of 24 December 2026.
+for (const part of [/the law wants 180 days in the country/, /first card lasts one year/i, /within 55 days of its end/, /a pension for life of US\$1,000 a month/, /certified by a notary/, /The law sets no limit on the temporary card/, /More than 183 days in a row abroad/, /The residence card is not a tax certificate/, /five countries that still give permanent residence straight away/]) check(part.test(words[latin]), `${latin}: missing ${part}`);
+check(!/exception that is left|About 90 days a year|by your employer|only after 80 days/.test(words[latin]), `${latin}: an old, wrong rule is back`);
 check(/pay for personal work doesn't count towards the rentista permit/.test(words[latin]), `${latin}: does not say that Argentina refuses pay for work`);
 check(/A residence card from Paraguay doesn't open this door/.test(words[latin]), `${latin}: does not say that a Paraguayan card gives no Mercosur right`);
 
@@ -56,11 +60,15 @@ has(uk, `£${n(ukTax(100000) - island(100000))} less on the island`);
 has(uk, `About £${n(cyprus(50000))}`);
 has(uk, `about £${n(cyprus(100000))} in income tax`);
 has(uk, `About £${n(panama(50000))}`);
-has(uk, `About £${n(paraguay(50000))}, plus VAT`);
+has(uk, `About £${n(paraguay(50000))}, plus 10% VAT, up to about £${n(50000 / 11)}`);
 const andorra = (p) => { const due = (euros(p) - 24000) * 0.1; return back(due - Math.min(due / 2, 800)); }; // half the tax off, €800 at most
-has(uk, `About £${n(andorra(50000))}, before social contributions`);
+has(uk, `About £${n(andorra(50000))}, plus social security of about £${n(back(808.44 * 12))}`);
 has(uk, `about £${n(back(1000000) / 1000)},000 to place there`);
 has(uk, `or £${n((740 / rate.AED) * rate.GBP)}`);
+has(uk, `about £${n(((1e6 / rate.AED) * rate.GBP) / 1000)},000. Above that`);
+has(uk, `about £${n(17000 * 0.16 + 8000 * 0.19 + 15000 * 0.25 + 10000 * 0.28)} at the 2025 to 2026 rates`); // Gibraltar
+has(uk, `GEL 50,000 of turnover a year, about £${n(Math.round(((50000 / rate.GEL) * rate.GBP) / 10) * 10)}`);
+for (const part of [/"Standard" status/, /individual entrepreneur who needs a residence permit/, /at least four of the seven tax years/, /Living from dividends or interest Cyprus/, /Four years is the most you can have/, /tax office decides on the certificate case by case/]) check(part.test(words[uk]), `${uk}: missing ${part}`);
 check((50000 / rate.GBP) * rate.GEL < 500000 && (100000 / rate.GBP) * rate.AED < 1e6, `${uk}: Georgia's or the UAE's turnover line no longer fits the examples`);
 check(/counts a resident's fees from clients abroad as Georgian/.test(words[uk]), `${uk}: Georgia's row no longer says that foreign clients count as Georgian income`);
 check(/Paraguay No No No/.test(words[uk]), `${uk}: the pension table no longer says that Paraguay has no treaty, no increase and no S1`);
