@@ -15,16 +15,23 @@ const pages = {
     ['the nomad permit never makes you resident', /holders are "?in no case"? treated as habitual residents|holders are never tax resident/],
     ['180 days to extend, not 80', /Plan for 180\./],
     ['the 2027 scale', /₡6,278,000/],
+    ['paid work needs permission', /may only do the paid work, employed or self-employed, that the immigration office authorises/],
     ['the exemption leaves the family out', /family member's income isn't covered/],
   ],
   'paraguay-vs-thailand-tax-residency': [
     ['work done in Thailand is Thai income', /work done in Thailand is Thai income/i],
+    ['the embassies\' DTV price', /€350 in Helsinki/],
     ['the DTV papers since 31 August 2026', /31 August 2026/],
     ['the draft exemption is not law', /That is a draft\./],
     ['no treaty between Paraguay and Thailand', /no treaty between Paraguay and Thailand/],
   ],
   'paraguay-vs-malaysia-tax-residency': [
     ['the 60-day line', /From day 61:? ? ?taxable/],
+    ['weekends and leave count towards the 60 days', /Count every day, not only the days you work/],
+    ['a sample year under 60 days', /1 March to 25 April, 56 days/],
+    ['digital marketing is in the US$36,000 group', /counts digital marketing and content creation as digital work/],
+    ['a spouse can\'t work on the pass', /your spouse can't work in Malaysia on the pass/],
+    ['the stricter test for dividends', /Dividends have a stricter test/],
     ['no Malaysian treaty with Paraguay', /Paraguay has no treaty with Malaysia/],
     ['the exemption runs to 2036', /31 December 2036/],
     ['the half of the condition others leave out', /accepts income that wasn't actually taxed/],
@@ -36,6 +43,7 @@ const tax = (income, scale) => scale.reduce((sum, [from, to, rate]) => sum + Mat
 const costaRica = [[6278e3, 8375e3, .1], [8375e3, 10471e3, .15], [10471e3, 20987e3, .2], [20987e3, Infinity, .25]];
 const thailand = [[15e4, 3e5, .05], [3e5, 5e5, .1], [5e5, 75e4, .15], [75e4, 1e6, .2], [1e6, 2e6, .25], [2e6, 5e6, .3], [5e6, Infinity, .35]];
 const malaysia = [[5e3, 2e4, .01], [2e4, 35e3, .03], [35e3, 5e4, .06], [5e4, 7e4, .11], [7e4, 1e5, .19], [1e5, 4e5, .25], [4e5, 6e5, .26], [6e5, 2e6, .28], [2e6, Infinity, .3]];
+const malaysia2027 = [[5e3, 2e4, .01], [2e4, 35e3, .03], [35e3, 5e4, .06], [5e4, 7e4, .11], [7e4, 1e5, .18], [1e5, 15e4, .24], [15e4, 4e5, .25], [4e5, 6e5, .26], [6e5, 1e6, .28], [1e6, Infinity, .3]];
 const baht = 34.01, ringgit = 4.186;
 const sums = {
   'paraguay-vs-costa-rica-tax-residency': [['US$9,100', tax(60000 * 447, costaRica) / 447]],
@@ -45,6 +53,8 @@ const sums = {
     ['US$1,950', tax(24000 * baht - 60000, thailand) / baht],
   ],
   'paraguay-vs-malaysia-tax-residency': [
+    ['US$3,100', tax(60000 * 182 / 365 * ringgit - 9000, malaysia2027) / ringgit],
+    ['US$10,540', tax(60000 * ringgit - 9000, malaysia2027) / ringgit],
     ['US$4,440', 60000 * 90 / 365 * .3],
     ['US$8,930', 60000 * 181 / 365 * .3],
     ['US$3,220', tax(60000 * 182 / 365 * ringgit - 9000, malaysia) / ringgit],
