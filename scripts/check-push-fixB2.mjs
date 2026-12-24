@@ -23,8 +23,8 @@ for (const [slug, [says, gone]] of Object.entries(guides)) {
   const page = text(html);
   for (const words of says) if (!words.test(page)) problems.push(`${slug}: missing ${words}`);
   for (const words of gone) if (words.test(page)) problems.push(`${slug}: the cut passage is back, ${words}`);
-  // The owner's house rule: every guide offers the $7 masterclass.
-  if (!/href="(?:https:\/\/nomadtaxhelp\.com)?\/4["?#]/.test(html)) problems.push(`${slug}: no link to the masterclass`);
+  // The owner's house rule: every guide's own text offers the $7 masterclass (the site's layout links to it on each page, so read the source file).
+  if (!/masterclass\]\(\/4\)/.test(readFileSync(path.resolve(import.meta.dirname, '../src/content/posts', `${slug}.mdx`), 'utf8'))) problems.push(`${slug}: the text doesn't offer the masterclass`);
   // Every link to a heading in a guide must find that heading.
   for (const [, target, id] of html.matchAll(/href="(?:https:\/\/nomadtaxhelp\.com)?(?:\/blog\/posts\/([a-z0-9-]+))?#([^"]+)"/g)) {
     const wanted = decodeURIComponent(id).replace(/&#39;/g, "'");
