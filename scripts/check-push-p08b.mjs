@@ -61,5 +61,14 @@ for (const post of posts) {
     check(/visa[- ]waiver fee|visa waiver/i.test(text), `${post.slug} states what a first application costs and never names the visa-waiver fee`);
 }
 
+// The do-it-yourself range leaves the fee out, so the words after every range name the fee (fact check of 24 Dec 2026).
+for (const post of posts) {
+  if (post.slug === 'moving-from-spain-to-paraguay') continue;
+  const text = [post.answerCapsule ?? '', ...(post.faqItems ?? []).map((item) => item.answer), post.body];
+  for (const line of text) for (const { index } of line.matchAll(/\$850 to (?:US)?\$1,400/g))
+    check(/waiver|before that fee/i.test(line.slice(index, index + 450)) || /without the visa-waiver fee[ *|]+About US$/.test(line.slice(0, index)), `${post.slug} gives the do-it-yourself range and the words after it never name the visa-waiver fee: ${line.slice(Math.max(0, index - 60), index + 60)}`);
+}
+check(read('.gitignore').split('\n').includes('node_modules'), '.gitignore no longer covers a node_modules link, only a folder');
+
 if (failures.length) { console.error(`check-push-p08b: ${failures.length} problems\n  ${failures.join('\n  ')}`); process.exit(1); }
 console.log(`check-push-p08b: ok, ${links} links between guides, ${recent.length} guides published since 23 December with three or more each`);

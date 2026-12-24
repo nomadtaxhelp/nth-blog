@@ -276,7 +276,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "When can I get permanent residence?",
-        a: "In the three months before your temporary card expires, so up to two years after it is granted. This time you must show how you support yourself, for example with a work certificate if you are a remote worker. No minimum income is published. If you are late you can still apply up to one month after the card expires, with a fine of PYG 702,462, about US$113, and after that you can only ask to extend temporary residence. The permanent card is renewed every ten years.",
+        a: "In the three months before your temporary card expires, so up to two years after it is granted. This time you must show how you support yourself, for example with a work certificate if you are a remote worker. No minimum income is published. If you are late you can still apply up to one month after the card expires, with a fine of PYG 702,462, about US$113, and after that, and up to six months after the card expires, you can only ask to extend temporary residence. The permanent card is renewed every ten years.",
         seeAlso: { url: "/blog/posts/paraguay-permanent-residency", label: "Paraguay permanent residency: dates, papers and fees" },
         source: { url: "https://migraciones.gov.py/residencia-permanente-para-el-cambio-de-categoria-de-residente-temporal/", label: "Migraciones, change to permanent residence" },
       },
