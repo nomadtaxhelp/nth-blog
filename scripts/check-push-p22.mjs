@@ -37,6 +37,11 @@ const gold = 18_500_000 / rate, silver = 16_000_000 / rate;
 const planB = 2450 + 495, planBRuc = planB + 425;
 has('agencies', `Gold PYG 18,500,000, about US$${n(to10(gold))}`, `Silver PYG 16,000,000, about US$${n(to10(silver))}`, `brings it to $${n(planB)}`, `comes to $${n(planBRuc)}, only $${3450 - planBRuc} less than One-Trip`, `about US$${n(Math.round((gold + 750) / 100) * 100)}`, `PYG 1,500,000 cheaper, about US$${n(1_500_000 / rate)}`);
 
+// Settled by the independent check of 24 December 2026.
+has('agencies', 'its price is fixed in guaraníes and has not gone up', `Pathways' Silver does, at about US$${n(to10(silver))}`, 'If nothing has been submitted when you cancel, it gives a partial refund', 'If the refusal can be fixed, you can choose a free second application instead');
+has('scams', 'a partial refund if nothing has been submitted when you cancel', 'for one adult whose papers need translating', 'You need a US$5,000 bank deposit', 'The foreign ministry checked at least five');
+check(!/unfriendly/i.test(words.scams), 'scams guide: judges a named competitor');
+
 // Cost guide: every guaraní figure has its dollars close by, and they are right.
 const costProse = words.cost.slice(words.cost.indexOf('How much does Paraguay residency cost'));
 const figures = ['2,926,925', '2,991,317', '3,007,415', '3,023,514', '2,787,550', '2,341,540', '1,287,847', '585,385', '468,308', '702,462', '234,154', '117,077', '112,000', '67,000', '25,000', '321,000', '96,589', '8,500'];
