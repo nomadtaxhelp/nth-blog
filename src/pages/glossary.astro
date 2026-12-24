@@ -16,7 +16,7 @@ const terms = [
     name: 'TRC (Tax Residency Certificate)',
     section: 'Paraguay',
     definition:
-      "A fiscal residence certificate issued through DNIT under the relevant procedure. General Resolution 65/2020 provides one-year validity from issuance. The certified period and the recipient’s requirements matter; it is distinct from an immigration permit.",
+      "A certificate from DNIT, the tax office, that states your tax residence in Paraguay for a given period. It is valid for one year from the day it is issued, under General Resolution 65/2020. It is not your residence permit, which comes from Migraciones.",
     seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'How to get a Paraguay tax residency certificate' },
   },
   {
@@ -24,7 +24,7 @@ const terms = [
     name: 'RUC (Registro Único de Contribuyentes)',
     section: 'Paraguay',
     definition:
-      "Registro Único de Contribuyentes, Paraguay’s taxpayer register. Registration identifies the taxpayer and applicable obligations. It is not itself a fiscal residence certificate or a blanket tax exemption.",
+      "Paraguay’s taxpayer register, and the tax number you get from it. Each tax registered on it brings its own returns, and with VAT you file every month, even when there is nothing to declare. Having a RUC does not prove that you are tax resident, and it does not exempt you from anything.",
     seeAlso: { url: '/blog/posts/paraguay-residency-ruc-tax-certificate', label: 'How the Paraguayan RUC works' },
   },
   {
@@ -40,7 +40,7 @@ const terms = [
     name: 'Territorial taxation',
     section: 'Paraguay',
     definition:
-      "An approach that taxes income according to its source. Paraguay’s personal-income rules require classification under domestic law; a foreign client or foreign bank does not by itself make income foreign-source. Company rules require separate review.",
+      "A system that taxes income by where it comes from and not by where you live. In Paraguay, work counts by the place where you do it, so a foreign client or a foreign bank account does not make your income foreign. Paraguayan companies follow a stricter rule and can be taxed on work done abroad.",
     seeAlso: { url: '/blog/posts/paraguay-foreign-income-tax', label: 'Tax in Paraguay, with rates and examples' },
   },
   {
@@ -48,7 +48,7 @@ const terms = [
     name: 'Paraguay temporary vs permanent residency',
     section: 'Paraguay',
     definition:
-      "The ordinary route begins with temporary residence, valid for up to two years, followed by a separate permanent application. Immigration absence rules and document expiry dates are distinct from fiscal residence and tax obligations.",
+      "The two stages of the ordinary route. Temporary residence comes first, lasts up to two years and asks for no proof of income. You then apply for permanent residence, which has no end date and does ask how you support yourself. You can lose temporary residence after more than one year away without a good reason, and permanent residence after more than three.",
     seeAlso: { url: '/blog/posts/paraguay-permanent-residency', label: 'Paraguay permanent residency guide' },
   },
   {
@@ -193,15 +193,16 @@ const terms = [
     name: 'Wegzugsteuer (German exit tax)',
     section: 'Tax exit tests',
     definition:
-      "German exit tax. It can apply to qualifying ownership interests when statutory conditions are met. An adviser must review the holdings, residence history and proposed move rather than assuming every departure triggers the same charge.",
-    seeAlso: { url: '/blog/posts/european-nomad-tax-playbook', label: 'What Germany can tax when you leave' },
+      "Germany’s exit tax on company shares. It applies if you held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares when you left. Fund and ETF units count too if you held at least 1% of a fund, or if your units in one fund cost you €500,000 or more.",
+    seeAlso: { url: "https://www.gesetze-im-internet.de/astg/__6.html", label: "German Foreign Tax Act, section 6" },
+    guide: { url: "/blog/posts/moving-from-germany-to-paraguay", label: "Moving from Germany to Paraguay" },
   },
   {
     id: 'renta-mundial',
     name: 'Renta mundial',
     section: 'Tax exit tests',
     definition:
-      "Worldwide income. Under Spain’s ordinary personal income tax rules, residents generally declare income from Spain and abroad. For example, a Spanish tax resident with a rental property abroad may need to report the rent in Spain. Check the applicable treaty for taxing rights and double-tax relief.",
+      "Worldwide income. A tax resident of Spain declares income from Spain and from abroad, so someone who lives in Valencia and lets a flat in Lisbon reports that rent in Spain too. If Spain has a treaty with the other country, it says how you avoid paying twice.",
     seeAlso: { url: "https://sede.agenciatributaria.gob.es/Sede/ciudadanos-familias-personas-discapacidad/residentes-rentas-procedentes-extranjero/obtencion-rentas-extranjeras-reglas-generales.html", label: "Agencia Tributaria on foreign income" },
   },
   {
@@ -209,7 +210,9 @@ const terms = [
     name: 'Beckham Law (Régimen Especial de Trabajadores Desplazados)',
     section: 'Tax exit tests',
     definition:
-      "Spain’s special tax regime for qualifying people moving to Spain. Eligibility, covered income and applicable rates require a current individual review; it is not a blanket low rate for every new resident.",
+      "A special tax regime for some people who move to Spain, mainly employees. They pay 24% on up to €600,000 of income and 47% above that. Most other foreign income is left out, but pay is taxed wherever they earn it. It lasts for the tax year in which they become resident in Spain and the five years after.",
+    seeAlso: { url: "https://taxsummaries.pwc.com/spain/individual/other-issues", label: "PwC on the special regime" },
+    guide: { url: "/blog/posts/easiest-countries-to-get-residency", label: "Spain’s remote-work permit beside eight others" },
   },
   {
     id: 'day-count-test',
@@ -224,7 +227,7 @@ const terms = [
     name: 'Centro de intereses vitales (centre of vital interests)',
     section: 'Tax exit tests',
     definition:
-      "In treaties using the OECD model, someone with a permanent home in both countries may need to establish where their personal and economic ties are closer. An adviser can weigh where their family lives alongside their employment, business and other connections. The wording of the applicable treaty controls.",
+      "The country your life is closer to. If you have a permanent home in two countries that share a tax treaty, this is usually the next test. It weighs where your family lives, where you work, and where your business and property are. Spain uses a similar idea in its own law, without any treaty.",
     seeAlso: { url: "/blog/glossary#tie-breaker-rule", label: "How a treaty tie-breaker works" },
   },
   {
@@ -240,7 +243,7 @@ const terms = [
     name: 'OECD tie-breaker rule',
     section: 'Tax exit tests',
     definition:
-      "A residence-conflict rule in an applicable bilateral tax treaty. OECD-model provisions often consider permanent home, personal and economic ties, habitual abode and nationality. The actual treaty and eligibility control; not every country pair has one.",
+      "The part of a tax treaty that picks one country when both call you resident. Most treaties ask in this order: where you have a permanent home, where your personal and economic life is closer, where you usually stay, and your nationality. Read the treaty between your two countries. Many pairs, including most with Paraguay, don’t have one.",
     seeAlso: { url: '/blog/posts/dual-tax-residency-tie-breaker', label: 'How a treaty tie-breaker decides between two countries' },
   },
   {
@@ -248,7 +251,7 @@ const terms = [
     name: 'DTT / DTA (Double Tax Treaty)',
     section: 'Tax exit tests',
     definition:
-      "A bilateral tax treaty that allocates taxing rights and may provide relief, withholding limits and information-exchange rules. Check whether a relevant treaty exists, covers the person and income, and applies to the period in question.",
+      "An agreement between two countries about which of them may tax what, so that you are not taxed twice on the same income. Paraguay has six in force: Chile, Taiwan, the United Arab Emirates, Uruguay, Qatar and Spain. It has none with the UK, Germany, the Netherlands or France.",
     seeAlso: { url: '/blog/posts/paraguay-tax-residency-guide', label: 'Which tax treaties Paraguay has in force' },
   },
   {
@@ -265,22 +268,23 @@ const terms = [
     name: 'OECD CRS (Common Reporting Standard)',
     section: 'International compliance',
     definition:
-      "The Common Reporting Standard for automatic financial-account information exchange. The OECD’s list of 8 December 2026 has Paraguay starting exchanges by 2028. It does not certify an individual tax setup.",
-    seeAlso: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'How to fill in a bank’s tax residency form' },
+      "The system countries use to send each other bank account details automatically. Your bank asks where you are tax resident and reports the account to that country, if the two exchange data. Paraguay has not started yet: the OECD’s list of 8 December 2026 has it starting by 2028.",
+    seeAlso: { url: '/blog/posts/paraguay-crs-bank-reporting', label: 'Is Paraguay a CRS country?' },
+    guide: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'How to fill in a bank’s tax residency form' },
   },
   {
     id: 'fatca',
     name: 'FATCA',
     section: 'International compliance',
     definition:
-      "US-specific reporting framework that requires non-US financial institutions to report on US persons' accounts. Doesn't apply to non-US persons. Nomad Tax Help does not serve US persons.",
+      "US rules that make foreign banks report accounts held by US persons. If you are not one, you still have to confirm that on the bank's form.",
   },
   {
     id: 'eu-blacklist',
     name: 'EU non-cooperative jurisdictions list',
     section: 'International compliance',
     definition:
-      "The EU list of non-cooperative jurisdictions for tax purposes. It is periodically revised. Check the Council’s current publication; list status does not determine whether a specific person’s tax arrangement is valid.",
+      "The EU’s list of countries that do not cooperate on tax, often called the EU blacklist. It is reviewed twice a year. Paraguay is not on the version agreed on 9 October 2026, and it is not in the second group of countries that have promised reforms either.",
     seeAlso: { url: '/blog/posts/is-paraguay-tax-residency-legit', label: 'Is Paraguay tax residency legit?' },
   },
   {
@@ -288,15 +292,16 @@ const terms = [
     name: 'FATF (Financial Action Task Force)',
     section: 'International compliance',
     definition:
-      "The Financial Action Task Force sets anti-money-laundering and counter-terrorist-financing standards and publishes jurisdiction monitoring information. Its assessments are distinct from tax-residence rules and bank approval decisions.",
+      "The international body that sets the standards against money laundering and terrorist financing, and publishes lists of countries it is watching. Those lists are about how well a country controls its banks. They say nothing about where you are tax resident.",
   },
   {
     id: 'apostille',
     name: 'Apostille',
     section: 'International compliance',
     definition:
-      'Certified verification of a public document for international use, under the 1961 Hague Convention. Paraguay accepts apostilled documents from any signatory country. Nomad Tax Help-required apostilles: birth certificate, criminal record certificate, marriage or divorce certificate (if applicable).',
-    seeAlso: { url: '/blog/posts/paraguay-residency-requirements', label: 'Documents and apostilles for Paraguay residency' },
+      'A certificate that proves the signature and seal on a public document are genuine, so other countries in the Hague Convention accept it. It does not check what the document says. For Paraguay you need one on your birth certificate, your police certificate and, if it applies to you, your marriage or divorce record.',
+    seeAlso: { url: 'https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille', label: 'Hague Conference on the apostille' },
+    guide: { url: '/blog/posts/police-certificate-apostille-paraguay-residency', label: 'Which police certificate you need and how to get it apostilled' },
   },
 
   // Other regimes
@@ -305,7 +310,7 @@ const terms = [
     name: 'NHR (Non-Habitual Resident, Portugal)',
     section: 'Other regimes',
     definition:
-      "Portugal’s former Non-Habitual Resident tax regime. Repealed from 1 January 2024 with transitional protections and continuing benefits for eligible existing holders. Treatment depends on the income category and applicable conditions.",
+      "Portugal’s old tax regime for new residents. It was repealed from 1 January 2024. Some people who moved during 2024 could still get it under transitional rules, and those who have it keep it until their ten years run out.",
     seeAlso: { url: '/blog/posts/portugal-nhr-replacement-2026', label: 'Portugal NHR and IFICI explained' },
   },
   {
@@ -313,23 +318,23 @@ const terms = [
     name: 'IFICI (Portugal)',
     section: 'Other regimes',
     definition:
-      "Portugal’s incentive for scientific research and innovation. It can provide a 20% rate on qualifying Portuguese employment and self-employment income over ten years, with specific eligibility and foreign-income rules.",
+      "The regime that replaced NHR. It taxes Portuguese work income at 20% for ten years, but only for certain roles in science, innovation and similar fields, so most remote workers do not qualify.",
     seeAlso: { url: '/blog/posts/portugal-nhr-replacement-2026', label: 'Portugal NHR and IFICI explained' },
   },
   {
     id: 'cyprus-60-day',
-    name: 'Cyprus 60-day non-dom',
+    name: 'Cyprus 60-day rule',
     section: 'Other regimes',
     definition:
-      "Cyprus has a conditional 60-day tax-residence route. Residence and non-dom status are separate concepts. Check the current Tax Department criteria and treatment of each income stream instead of treating 60 days as the only condition.",
-    seeAlso: { url: '/blog/posts/best-tax-residency-digital-nomads', label: 'How Cyprus compares with 11 other tax residencies' },
+      "A way to become tax resident in Cyprus without spending half the year there. You need at least 60 days in Cyprus in the calendar year, no more than 183 in any other single country, a business, job or directorship in Cyprus, and a home there that you own or rent. Non-dom is a separate status that decides how your dividends and interest are taxed.",
+    seeAlso: { url: '/blog/posts/paraguay-vs-cyprus-tax-residency', label: 'Paraguay or Cyprus, with every condition' },
   },
   {
     id: 'uae',
     name: 'UAE / Dubai tax',
     section: 'Other regimes',
     definition:
-      "The UAE has separate rules for personal tax residence, residence certificates and corporate taxation. Immigration permission and a company licence are not interchangeable with a personal fiscal residence determination.",
+      "The UAE has no income tax on salary. Tax residence takes 183 days in 12 months, or 90 if you hold a residence permit and have a permanent home, a job or a business there. If you work in your own name, corporate tax starts once your business turnover passes AED 1 million in a calendar year. A company comes under it from the start. The rate for both is normally 0% on the first AED 375,000 of profit and 9% above it. A residence permit by itself does not make you tax resident.",
     seeAlso: { url: '/blog/posts/paraguay-vs-dubai-tax-residency', label: 'Paraguay vs Dubai tax residency' },
   },
 ];
@@ -377,7 +382,7 @@ const jsonLd = {
     <p class="font-heading text-amber-600 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] mb-4">Glossary</p>
     <h1 class="font-heading font-bold text-cream-100 mb-5 text-4xl sm:text-5xl tracking-[-0.01em]">Plain-English tax-residency terms</h1>
     <p class="text-base sm:text-lg text-cream-soft/85 mb-12 max-w-[640px] font-body leading-relaxed">
-      If a bank asks for a RUC or an accountant mentions habitual abode, the distinction matters. Look up the term below, then follow the guide or official source to see how it applies to your situation.
+      If a bank asks for a RUC, or an accountant mentions habitual abode, look the word up here. Each entry says what it means and links to the guide or the official page behind it.
     </p>
 
     <!-- Big cream card holds all the term definitions for readable scanning -->
