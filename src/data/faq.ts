@@ -156,7 +156,7 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "What is the cheapest 0% tax residency I can get?",
-        a: "For most people who keep travelling it is Paraguay. Doing the residency yourself costs about US$850 to US$1,400 before flights and hotels, and an agency that only handles the residency mostly charges US$1,850 to US$4,000 (December 2026 prices). Georgia’s official fees are lower, but tax residence there takes 183 days. Our full setup is $5,950 because it adds a US company, bank applications and a year of accounting. Paraguay’s 0% applies to income earned outside Paraguay.",
+        a: "For most people who keep travelling it is Paraguay. Doing the residency yourself costs about US$850 to US$1,400 before flights and hotels, and an agency that only handles the residency mostly charges US$1,500 to US$4,000 (December 2026 prices). Georgia’s official fees are lower, but tax residence there takes 183 days. Our full setup is $5,950 because it adds a US company, bank applications and a year of accounting. Paraguay’s 0% applies to income earned outside Paraguay.",
         seeAlso: { url: "/blog/posts/best-tax-residency-digital-nomads", label: "Official costs of 12 tax residencies" },
       },
       {
@@ -182,7 +182,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Can I live in Bali, Bangkok or Tbilisi without setting anything up?",
-        a: "For a few months, yes, if your visa allows it, but not for most of a year. Indonesia treats you as tax resident after more than 183 days in any 12 months, Thailand after more than 180 days in a calendar year, and Georgia from 183 days in any 12 months. Work you do in Thailand or Georgia counts as local income there before that point. Your old country can also still count you as resident, because moving around does not end that.",
+        a: "For a few months, yes, if your visa allows it, but not for most of a year. Indonesia treats you as tax resident after more than 183 days in any 12 months, Thailand once you reach 180 days in a calendar year, and Georgia from 183 days in any 12 months. Work you do in Thailand or Georgia counts as local income there before that point. Your old country can also still count you as resident, because moving around does not end that.",
         seeAlso: { url: "/blog/posts/paraguay-vs-georgia-tax-residency", label: "Paraguay and Georgia compared" },
         source: { url: "https://www.rd.go.th/english/6045.html", label: "Thai Revenue Department" },
       },
@@ -235,7 +235,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "What does Paraguay residency cost?",
-        a: "About US$850 to US$1,400 on your own, mostly US$1,850 to US$4,000 with a residency-only agency, and $5,950 with our full setup, all before flights and hotels. The government fee inside those figures is PYG 2,926,925 in cash, about US$470. With us, translations and apostilles are extra (December 2026 prices).",
+        a: "About US$850 to US$1,400 on your own, mostly US$1,500 to US$4,000 with a residency-only agency, and $5,950 with our full setup, all before flights and hotels. The government fee inside those figures is PYG 2,926,925 in cash, about US$470. With us, translations and apostilles are extra (December 2026 prices).",
         seeAlso: { url: "/blog/posts/paraguay-tax-residency-cost-2026", label: "What Paraguay residency costs, line by line" },
         source: { url: "https://migraciones.gov.py/aranceles-migratorios/", label: "Migraciones fees, in force since 1 July 2026" },
       },

@@ -11,6 +11,7 @@
 // chapters became eight), the chapters are also marked up as Clips, and the blog footer links the YouTube channel.
 // 24 Dec 2026: one chapter on the DIY-or-agency guide no longer follows YouTube, 1:44 of the done-for-you film. It said
 // "OECD-aligned", which our own guide on spotting scams lists as a warning sign. The film's words stay as spoken.
+// 24 Dec 2026: the same for one chapter on the US LLC guide, 0:33 of the whole-setup film, for the same reason.
 // Run after `npm run build`: node scripts/check-youtube-films.mjs (exits 1 on any failure).
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -24,7 +25,7 @@ const check = (ok, message) => { if (!ok) problems.push(message); };
 
 const chapterBlocks = {
   banking: ['00:00 Residency and banking are two separate layers', '00:35 Company banking and personal banking', '01:53 A US business account for your US LLC', '02:23 Investment accounts in the company name', '02:50 Your clients pay the company, then you pay yourself', '03:42 Personal accounts for spending abroad', '04:48 Premium personal banking options', '05:39 Why not just use Wise or Revolut?'],
-  wholeSetup: ['00:00 More than a residency card: why we do the rest', '00:33 Residency: OECD-aligned, with your documents in your name', '00:51 The company: a US LLC from day one', '01:43 Why a US LLC, not a Hong Kong or UK company', '02:16 Banking: personal and company accounts', '03:07 Compliance: your Paraguayan and US LLC filings', '04:06 Can I do it myself?', '04:26 More than a residency card'],
+  wholeSetup: ['00:00 More than a residency card: why we do the rest', '00:33 Residency, with your documents in your name', '00:51 The company: a US LLC from day one', '01:43 Why a US LLC, not a Hong Kong or UK company', '02:16 Banking: personal and company accounts', '03:07 Compliance: your Paraguayan and US LLC filings', '04:06 Can I do it myself?', '04:26 More than a residency card'],
   comparison: ['00:00 Where should I pay tax?', '00:26 The 183-day rule, the biggest misconception', '01:13 Why Paraguay does not ask you to live there', '02:09 The UAE: 183 days, 0% tax and the costs', '03:13 Paraguay: 0% on foreign income, with a US LLC', '03:37 Georgia: 183 days and 1% on turnover', '04:11 Who each country suits', '04:33 What five years really cost'],
   doneForYou: ['00:00 Our Paraguay setup, done for you', '00:22 Pre-booked appointments at the government offices', '00:49 Airport, hotel and every office: the concierge service', '01:06 Services backed by lawyers', '01:44 Doing it the compliant way', '01:56 Our team across three time zones', '02:15 A translator by your side', '02:32 Your c\u00e9dula, RUC and tax residency certificate', '02:44 We handle the follow-up after you leave'],
 };
