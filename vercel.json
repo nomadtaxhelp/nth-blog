@@ -20,6 +20,26 @@
       "source": "/blog/posts/choose-paraguay-residency-agency.md",
       "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-providers-compared.md",
       "permanent": true
+    },
+    {
+      "source": "/posts/paraguay-residency-client-timelines",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-days-and-timeline",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/paraguay-residency-client-timelines",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-days-and-timeline",
+      "permanent": true
+    },
+    {
+      "source": "/posts/paraguay-residency-client-timelines.md",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-days-and-timeline.md",
+      "permanent": true
+    },
+    {
+      "source": "/blog/posts/paraguay-residency-client-timelines.md",
+      "destination": "https://nomadtaxhelp.com/blog/posts/paraguay-residency-days-and-timeline.md",
+      "permanent": true
     }
   ],
   "headers": [
