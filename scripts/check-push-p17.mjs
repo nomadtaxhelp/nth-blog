@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '../dist/client');
 // guide: [words the page must say, questions the structured data must hold]
 const guides = {
-  'paraguay-residency-pros-and-cons': [['US$15,090 to US$15,890', 'six tax treaties in force', 'about fourteen months from the day you file', '30 days to leave', 'PYG 234,154', 'one short visit a year'], ['What are the disadvantages of Paraguay residency?', 'What are the benefits of Paraguay residency?']],
+  'paraguay-residency-pros-and-cons': [['US$15,090 to US$15,890', 'six tax treaties in force', 'The tax certificate is the last paper in the queue', '30 days to leave', 'PYG 234,154', 'one short visit a year'], ['What are the disadvantages of Paraguay residency?', 'What are the benefits of Paraguay residency?']],
   'paraguay-crs-bank-reporting': [['by 2028', '127 signatories', 'Cayman Islands', 'No date set', 'never went above US$10,000', 'other income and sales'], ['Is Paraguay a CRS country?']],
   'paraguay-passport-visa-free-countries': [['143', 'PYG 240,000', 'three months a year', 'five years'], ['Does Paraguay residency give you a passport?']],
 };
