@@ -58,7 +58,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'paraguay-residency-diy-vs-agency': 'Compare what you would arrange yourself with the work included in a managed service.',
       'paraguay-residency-without-investment': 'Check what you do not have to pay: the old bank deposit, an investment or a property.',
       'living-in-paraguay': 'Price a month in Asunción, the cash to move into a flat and a private health plan, if you may want to live there too.',
-      'paraguay-residency-providers-compared': 'See what twenty providers publish on price, trips, RUC, tax certificates and banking, checked on their own sites.',
+      'paraguay-residency-providers-compared': 'See what 22 providers publish on price, trips, RUC, tax certificates and banking, checked on their own sites.',
     },
   },
   crypto: {
@@ -242,7 +242,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
       'is-paraguay-tax-residency-legit': 'Review the legal basis and the limits of a residency claim.',
       'paraguay-residency-pros-and-cons': 'See the downsides a seller may leave out, and who should skip Paraguay.',
       'paraguay-residency-ruc-tax-certificate': 'Check what a residence permit, cédula, RUC and tax certificate each document.',
-      'paraguay-residency-providers-compared': 'Compare what twenty providers publish on price, trips and tax documents.',
+      'paraguay-residency-providers-compared': 'Compare what 22 providers publish on price, trips and tax documents.',
     },
   },
   nhr: {

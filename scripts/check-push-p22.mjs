@@ -1,4 +1,4 @@
-// The agency comparison (20 firms), the retitled cost and lawyer-or-agency guides, the scams guide and the company links
+// The agency comparison (22 firms), the retitled cost and lawyer-or-agency guides, the scams guide and the company links
 // in the footer (24 Dec 2026). Run after a build: node scripts/check-push-p22.mjs
 // Works the sums out again, and fails when a fact goes missing, a guaraní figure loses its dollars, or a claim we must not make appears.
 import { existsSync, readFileSync } from 'node:fs';
@@ -22,14 +22,14 @@ const has = (name, ...parts) => { for (const part of parts) check(words[name].in
 const rate = 6243;
 
 // Titles and headings match the searches; the addresses stay the same.
-const titles = { agencies: '20 Services and Prices', cost: 'Paraguay Residency Cost 2026', lawyer: 'Do You Need a Lawyer or an Agency for Paraguay Residency?', scams: 'Paraguay Residency Scams and Red Flags' };
+const titles = { agencies: '22 Services and Prices', cost: 'Paraguay Residency Cost 2026', lawyer: 'Do You Need a Lawyer or an Agency for Paraguay Residency?', scams: 'Paraguay Residency Scams and Red Flags' };
 for (const [name, title] of Object.entries(titles)) check((html[name].match(/<title>([^<]*)/)?.[1] ?? '').includes(title), `${slugs[name]}: the title lacks "${title}"`);
 check(/<h2[^>]*>\s*Which is the best Paraguay residency agency\?/.test(html.agencies), 'comparison: no heading for "best Paraguay residency agency"');
 
-// Comparison: 20 firms in alphabetical order, no first place for ourselves, reviews, price log, the two-firm section.
+// Comparison: 22 firms in alphabetical order, no first place for ourselves, reviews, price log, the two-firm section.
 const sections = [...html.agencies.matchAll(/<h3[^>]*>\s*([^<]+?)\s*</g)].map(([, name]) => name);
 const firms = sections.slice(sections.indexOf('Angel Pontiggia'), sections.indexOf('WeParaguay') + 1);
-check(firms.length === 20, `comparison: ${firms.length} firm sections, not 20`);
+check(firms.length === 22, `comparison: ${firms.length} firm sections, not 22`);
 check([...firms].sort((a, b) => a.localeCompare(b, 'en')).join() === firms.join(), 'comparison: the firms are not in alphabetical order');
 has('agencies', "There isn't one best agency", 'If you only want the permit and the ID card, a cheaper firm below will do that job', '4.0 from 7 reviews', '4.4 from 51 reviews', '4.6 from 20 reviews', 'On 23 December Gold was PYG 20,000,000', 'We found no Trustpilot page', 'dated copies');
 check(!/we are the best|the best agency is Nomad/i.test(words.agencies), 'comparison: ranks us first');
