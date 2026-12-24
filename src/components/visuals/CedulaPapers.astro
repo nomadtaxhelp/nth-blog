@@ -1,0 +1,40 @@
+---
+import GuideFigure from './GuideFigure.astro';
+// Stops on one line can be done in either order. "gets" is the paper you leave with.
+const stages = [
+  [{ place: 'Migraciones', what: 'Only once your residence is granted.', gets: 'Residence card and residence certificate' }],
+  [
+    { place: 'Local police station', what: 'Proves your address.', gets: 'Certificate of life and residence' },
+    { place: 'INTERPOL', what: 'The one from your first trip has usually run out.', gets: 'New INTERPOL record' },
+  ],
+  [{ place: 'Personnel office, then police headquarters', what: 'You bring the two papers from the step above.', gets: 'Two stamps on each of them' }],
+  [{ place: 'Register of Foreigners', what: 'It asks to see the same two papers.', gets: 'Register of Foreigners card' }],
+  [
+    { place: 'Notary', what: 'Copies the residence card, the Register card and your ID from home.', gets: 'Certified copies' },
+    { place: 'Police IT department', what: 'Next to the last office.', gets: 'Police record for foreigners' },
+  ],
+];
+---
+<GuideFigure name="cedula" title="What you collect for the ID card, and what each paper needs first">
+  <ol class="gv-cedula-list">
+    {stages.map((stops) => (
+      <li class:list={{ 'gv-two': stops.length === 2 }}>
+        {stops.map((stop) => (
+          <div class="gv-stop">
+            <p class="gv-head"><strong>{stop.place}</strong></p>
+            <p>{stop.what}</p>
+            <p class="gv-gets"><i aria-hidden="true" />{stop.gets}</p>
+          </div>
+        ))}
+      </li>
+    ))}
+    <li class="gv-goal">
+      <div class="gv-stop">
+        <p class="gv-head"><strong>Identification Department</strong></p>
+        <p>You hand in all of it with your birth and police certificates from home, give your photo and fingerprints, and pay PYG 8,500.</p>
+        <p class="gv-gets"><i aria-hidden="true" />A receipt. The published wait for the card is 90 working days</p>
+      </div>
+    </li>
+  </ol>
+  <Fragment slot="caption">Two boxes side by side can be done in either order. The local papers run out after a few months, so don't start collecting them until the residence card is ready.</Fragment>
+</GuideFigure>
