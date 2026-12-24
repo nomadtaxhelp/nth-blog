@@ -3,7 +3,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
-import { felix, organization } from '../../data/felix';
+import { organization } from '../../data/felix';
 import { POSTHOG_SNIPPET } from '../../lib/posthogSnippet';
 import '../../styles/global.css';
 import '../../styles/green-brand.css';
@@ -89,15 +89,6 @@ posthog.register({
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   ...organization,
-  founder: {
-    '@type': 'Person',
-    '@id': 'https://nomadtaxhelp.com/blog/about#felix',
-    name: felix.name,
-    url: felix.url,
-    image: felix.image,
-    jobTitle: felix.jobTitle,
-    sameAs: felix.sameAs,
-  },
 };
 const collectionPage = /\/blog(?:\/(?:posts|category\/[^/]+|tag\/[^/]+|resources))?$/.test(Astro.url.pathname.replace(/\/$/, ''));
 const pageJsonLd = {
