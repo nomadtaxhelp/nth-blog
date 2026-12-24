@@ -1,7 +1,7 @@
 // The country hub, the 183-day guide and the Canada exit guide of 24 Dec 2026 (round 2, lane guides).
 // Run after a build: node scripts/check-round2-guides.mjs
 // Fails when one of the pages is missing or loses its facts, sources, FAQ or links in, or when a corrected line comes back.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../dist/client/posts');
@@ -21,14 +21,14 @@ const pages = {
     asks: ['Which is better for tax, Paraguay or Dubai?', 'Is Paraguay or Panama better for residency?'],
   },
   '183-day-rule-tax-residency': {
-    says: ['nine of the 31 here count any 12 months', 'Which days count as a day?', '365 plus 51 is 416', 'one stay of 187 days within 12 months', 'covers employees only', 'It is a pure day count'],
+    says: ['nine of the 31 here count any 12 months', 'Which days count as a day?', '365 plus 51 is 416', 'one stay of 187 days within 12 months', 'covers employees only', 'It is a pure day count', 'more than 160 days in the calendar year, or more than 120 if you also passed 120 the year before', 'and Sweden from 2027', 'Only if you sleep there', 'medical treatment or a transit stop in Georgia', 'only counts once it lasts more than a year'],
     links: ['revenue.ie', 'canada.ca', 'gesetze-im-internet.de/ao_1977/__9', 'impots.gouv.fr', 'irs.gov', 'rd.go.th', 'skat.dk', 'skatteetaten.no', 'ird.govt.nz', 'oecd.org', 'home-affairs.ec.europa.eu'],
     out: ['can-digital-nomads-be-tax-resident-nowhere', 'tax-residency-without-living-there', 'dual-tax-residency-tie-breaker', 'paraguay-vs-other-countries'],
     from: ['can-digital-nomads-be-tax-resident-nowhere', 'tax-residency-without-living-there', 'dual-tax-residency-tie-breaker', 'digital-nomad-taxes', 'paraguay-vs-other-countries'],
     asks: ['What is the 183-day rule?', 'Do arrival and departure days count towards the 183 days?'],
   },
   'leaving-canada-tax-residency': {
-    says: ["What is Canada's departure tax?", 'C$16,500', 'C$13,777.50', 'T1161', 'T1243', 'T1244', 'T2061A', '30 April of the year after you leave', '60 months or less', '183 days or more in a calendar year', 'latest of three days', 'The same money can be taxed twice', 'only covers property that Canada can still tax'],
+    says: ["What is Canada's departure tax?", 'C$16,500', 'C$13,777.50', 'T1161', 'T1243', 'T1244', 'T2061A', '30 April of the year after you leave', '60 months or less', '183 days or more in a calendar year', 'latest of three days', 'The same money can be taxed twice', 'only covers property that Canada can still tax', 'C$1,275,000 of gains in 2026', 'C$1,308,150 in 2027'],
     links: ['canada.ca/en/revenue-agency/services/tax/international-non-residents', 'canada.ca/en/department-finance', 'github.com/justicecanada/laws-lois-xml'],
     out: ['paraguay-residency-for-canadians', '183-day-rule-tax-residency', 'where-is-your-company-taxed-while-you-travel'],
     from: ['paraguay-residency-for-canadians', '183-day-rule-tax-residency', 'where-is-your-company-taxed-while-you-travel', 'paraguay-tax-residency-guide'],
@@ -86,6 +86,9 @@ fail(text(read('paraguay-vs-costa-rica-tax-residency')).includes(`US$${(3600 + (
 const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {
+  '183-day-rule-tax-residency': ['has not become law'],
+  'leaving-canada-tax-residency': ['C$1,250,000'],
+  'paraguay-vs-other-countries': ['the €50,000 deposit became'],
   'best-tax-residency-digital-nomads': ['after at least 80 days', 'taxed where it was earned', 'taxed where she earned it'],
   'territorial-tax-countries': ['if it was taxed where it was earned'],
   // Moved to leaving-canada-tax-residency, so the two guides don't compete for the same search.
@@ -111,6 +114,12 @@ for (const [slug, page] of Object.entries(pages)) {
 for (const [slug, lines] of Object.entries(gone)) for (const line of lines) fail(!text(read(slug)).includes(line), `${slug}: the old line "${line}" is back`);
 
 for (const [slug, amounts] of Object.entries(sums)) for (const amount of amounts) fail(text(read(slug)).includes(amount), `${slug}: the example no longer shows ${amount}`);
+
+// Wherever a guide gives the price of Andorra's investor route, it gives the cheaper Housing Fund route too (Law 2/2026, Article 96).
+const written = path.resolve(import.meta.dirname, '../src/content/posts');
+for (const file of readdirSync(written).filter((name) => name.endsWith('.mdx')))
+  for (const [i, line] of readFileSync(path.join(written, file), 'utf8').split('\n').entries())
+    if (/€1(,000,000| million)/.test(line) && (/andorra/i.test(line) || file.includes('andorra'))) fail(/€400,000/.test(line), `${file}:${i + 1}: Andorra's €1 million without the €400,000 Housing Fund route`);
 
 if (failures.length) { console.error(`check-round2-guides: ${failures.length} problems\n  ${failures.join('\n  ')}`); process.exit(1); }
 console.log(`check-round2-guides: ok, ${Object.keys(pages).length} guides`);

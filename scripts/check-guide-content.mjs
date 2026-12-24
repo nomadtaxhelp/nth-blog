@@ -13,11 +13,13 @@ const pages = Object.fromEntries(slugs.map((slug) => [slug, read(`posts/${slug}/
 // The guide's own words: from the start of the text to the topic links and sources that the template adds.
 const prose = (slug) => pages[slug].slice(pages[slug].indexOf('class="prose"')).split('<section class="mt-12"')[0];
 
-// One yearly cost after year one, on every built page: $1,400 to $1,800.
+// One yearly cost of ours after year one, on every built page: $1,400 to $1,800. The one other range is WeParaguay's own
+// estimate for its clients, and only in a sentence that names it (24 Dec 2026).
+const weParaguays = /WeParaguay says a simple case typically costs $/;
 const everyPage = readdirSync(root, { recursive: true }).filter((file) => /\.(html|md|txt|json)$/.test(file));
 for (const file of everyPage) {
   const words = text(read(file));
-  for (const [found] of words.matchAll(/\$[\d,]+ to \$?[\d,]+ (a|per|each) year\b/g)) check(/^\$1,400 to \$1,800/.test(found), `${file}: another yearly figure, "${found}"`);
+  for (const { 0: found, index } of words.matchAll(/\$[\d,]+ to \$?[\d,]+ (a|per|each) year\b/g)) check(/^\$1,400 to \$1,800/.test(found) || (found === '$650 to $950 a year' && weParaguays.test(words.slice(0, index))), `${file}: another yearly figure, "${found}"`);
   check(!/1,775|go through it on a call/.test(words), `${file}: the old yearly cost`);
 }
 for (const slug of ['paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'best-tax-residency-digital-nomads']) check(/\$1,400 to \$1,800 with our service/.test(text(prose(slug))), `${slug}: the table does not give the yearly cost for Paraguay`);
