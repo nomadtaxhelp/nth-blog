@@ -26,5 +26,8 @@ for (const [slug, facts] of Object.entries(pages)) {
   if (questions.length < 5) failures.push(`${slug}: only ${questions.length} questions`);
   for (const q of questions) if (!schema.includes(JSON.stringify(q).slice(1, -1))) failures.push(`${slug}: "${q}" is not in the structured data`);
 }
+// The 12-country guide must not tell a freelancer that all foreign fees are exempt in Georgia (Tax Code, Article 104).
+const best = readFileSync(path.join(root, 'src/content/posts/best-tax-residency-digital-nomads.mdx'), 'utf8');
+if (best.includes('a resident’s foreign income is exempt. Work you do in Georgia is Georgian income.') || !best.includes('a resident’s services for clients abroad usually are too')) failures.push('best-tax-residency-digital-nomads: lost the Georgian rule on services for clients abroad');
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
 console.log(`PASS: ${Object.keys(pages).length} multi-country guides with their checked facts, both offers and their questions in the structured data`);
