@@ -7,14 +7,14 @@ const root = path.resolve(import.meta.dirname, '../dist/client/posts');
 // guide: [words the page must say, official pages it must link to, questions the structured data must hold]
 const guides = {
   'paraguay-residency-living-in-bali-or-thailand': [
-    ['Paraguay will charge 0% on the income you earn from work outside Paraguay', 'part of a day counts as a whole day', 'you were there for 190 days', 'stay permit (VITAS or ITAS) valid for more than 183 days', 'Rp258,946,000, about $14,075', '179 or fewer', 'About $4,860', '28 February 2027', 'Who should not do this?'],
+    ['Paraguay will charge 0% on the income you earn from work outside Paraguay', 'part of a day counts as a whole day', 'you were there for 190 days', 'stay permit (VITAS or ITAS) valid for more than 183 days', 'Rp258,946,000, about $14,075', '179 or fewer', 'Can you work from Bali on a tourist visa instead?', 'The visas decide whether this works', 'Two things could add to it', 'About $4,860', '28 February 2027', 'Who should not do this?'],
     ['pajak.go.id', 'imigrasi.go.id', 'rd.go.th', 'dnit.gov.py', 'taxsummaries.pwc.com/indonesia', 'taxsummaries.pwc.com/thailand'],
-    ['Can I live in Bali and be a tax resident of Paraguay?', 'Is the Thai limit 180 or 183 days?'],
+    ['Can I live in Bali and be a tax resident of Paraguay?', 'Is the Thai limit 180 or 183 days?', 'Can I work remotely from Bali on a tourist visa?'],
   ],
   'paraguay-tax-residency-remote-employee': [
-    ['Paraguay charges 0% on the salary for work you do outside Paraguay', 'form P85', 'verwertet', 'about €13,760', '£45,357', '£56,789', 'first 52 weeks', 'loonheffingen', 'What should you send to HR?', 'Who should not do this?'],
-    ['gov.uk/guidance/paying-employees-working-abroad', 'gesetze-im-internet.de/estg/__49.html', 'belastingdienst.nl', 'bacn.gov.py'],
-    ['Can I keep my job and become a tax resident of Paraguay?', 'Can an employer of record in Paraguay employ me?'],
+    ['Paraguay charges 0% on the salary for work you do outside Paraguay', 'form P85', 'verwertet', 'A German employer may have to carry on', 'about €13,760', 'All of the pay', 'the full €60,000', 'Directors of Dutch companies', 'Are you allowed to work in the countries you visit?', 'Order the police certificate and its apostille now and not earlier', '£45,357', '£56,789', 'first 52 weeks', 'loonheffingen', 'What should you send to HR?', 'Who should not do this?'],
+    ['gov.uk/guidance/paying-employees-working-abroad', 'gesetze-im-internet.de/estg/__49.html', 'belastingdienst.nl', 'handboek-loonheffingen', 'bacn.gov.py'],
+    ['Can I keep my job and become a tax resident of Paraguay?', 'Can an employer of record in Paraguay employ me?', 'Can I visit my Dutch office if I live in Paraguay?'],
   ],
 };
 const never = [/—/, /\$67\b/, /24\/7/, /\b120 days\b/, /taxfreeparaguay/i, /US\$7\b/, /guaranteed approval/i, /we (arrange|get|handle) (your )?visas?/i];
