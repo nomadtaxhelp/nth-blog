@@ -1,0 +1,16 @@
+/* 8. Permits by nationality */
+.prose .gv-nationalities .gv-key{display:flex;gap:18px;margin-bottom:12px;font-size:14.5px;font-weight:700}
+.prose .gv-nationalities .gv-key i{display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:2px}
+.prose .gv-nationalities i{box-sizing:border-box}
+.prose .gv-nationalities .gv-before{background:#fff;border:1.5px solid #6f8d7f}
+.prose .gv-nationalities .gv-after{background:#36856b}
+.prose .gv-nationalities-list>li{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:9px 0;border-top:1px solid #d8e1dc}
+.prose .gv-nationalities-list .gv-name{line-height:1.35}
+.prose .gv-nationalities-list .gv-name span{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.prose .gv-nationalities-list .gv-pair{display:grid;gap:2px}
+.prose .gv-nationalities-list .gv-pair p{display:flex;align-items:center;font-size:14px;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prose .gv-nationalities-list .gv-pair b{color:#123e32}
+/* the longest bar leaves room for its number */
+.prose .gv-nationalities-list .gv-pair i{flex:none;width:calc((100% - 54px)*var(--w)/100%);height:14px;margin-right:8px;border-radius:0 4px 4px 0}
+.prose .gv-nationalities-list .gv-year{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container(max-width:520px){.prose .gv-nationalities-list>li{grid-template-columns:96px 1fr;gap:10px}}

@@ -1,0 +1,32 @@
+---
+import GuideFigure from './GuideFigure.astro';
+// The figures of the guide's nationality table. scripts/check-push-p07.mjs compares them with the file to download.
+const rows = [
+  { name: 'Germany', before: 1071, after: 1652 },
+  { name: 'Bolivia', before: 794, after: 1357 },
+  { name: 'Spain', before: 466, after: 1023 },
+  { name: 'Venezuela', before: 382, after: 847 },
+  { name: 'Netherlands', before: 267, after: 772 },
+  { name: 'United States', before: 416, after: 736 },
+  { name: 'Russia', before: 416, after: 509 },
+  { name: 'France', before: null, after: 472 },
+];
+const top = 1652;
+const n = (value: number) => value.toLocaleString('en-US');
+const share = (value: number) => `--w:${((value / top) * 100).toFixed(2)}%`;
+---
+<GuideFigure name="nationalities" title="Permits by nationality, 2024 and 2025: the eight behind Brazil and Argentina">
+  <p class="gv-key" aria-hidden="true"><span><i class="gv-before" />2024</span><span><i class="gv-after" />2025</span></p>
+  <ul class="gv-nationalities-list">
+    {rows.map((row) => (
+      <li>
+        <p class="gv-name"><strong>{row.name}</strong>{row.before && <span>+{Math.round((row.after / row.before - 1) * 100)}%</span>}</p>
+        <div class="gv-pair">
+          <p>{row.before && <i class="gv-before" style={share(row.before)} aria-hidden="true" />}<span class="gv-year">2024: </span>{row.before ? n(row.before) : 'not in the top ten'}</p>
+          <p><i class="gv-after" style={share(row.after)} aria-hidden="true" /><span class="gv-year">2025: </span><b>{n(row.after)}</b></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <Fragment slot="caption">In 2024 Venezuela and the Netherlands were both behind the United States and Russia, and in 2025 both passed them. These are the eight of 2025. Uruguay, ninth in 2024 with 358, is not shown. Brazil, with 23,526 permits in 2025, and Argentina, with 4,366, are left out, because beside their bars you could not compare the others. Source: Migraciones, collected by Nomad Tax Help. We calculated the percentages.</Fragment>
+</GuideFigure>

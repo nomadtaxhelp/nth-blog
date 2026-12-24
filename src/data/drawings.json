@@ -8,12 +8,28 @@
       "paraguay-permanent-residency"
     ]
   },
+  "cedula": {
+    "file": "/blog/images/drawings/paraguay-cedula-papers-in-order.webp",
+    "title": "What you collect for the ID card, and what each paper needs first",
+    "words": "f264a4c721a7354b",
+    "guides": [
+      "paraguay-cedula-for-foreigners"
+    ]
+  },
   "income": {
     "file": "/blog/images/drawings/paraguay-tax-income-inside-outside.webp",
     "title": "Which side of the border is your income on?",
     "words": "ce1b6b3f4bdcf492",
     "guides": [
       "paraguay-foreign-income-tax"
+    ]
+  },
+  "accounts": {
+    "file": "/blog/images/drawings/paraguay-bank-accounts-by-stage.webp",
+    "title": "Which accounts open up as your papers arrive",
+    "words": "009897a90da86d43",
+    "guides": [
+      "paraguay-residency-banking"
     ]
   },
   "trip": {
@@ -23,6 +39,22 @@
     "guides": [
       "paraguay-residency-days-and-timeline",
       "paraguay-residency-requirements"
+    ]
+  },
+  "permits": {
+    "file": "/blog/images/drawings/paraguay-residence-permits-by-year.webp",
+    "title": "Paraguay residence permits granted, 2024 to June 2026",
+    "words": "df65b8b65bf943e8",
+    "guides": [
+      "paraguay-residency-in-numbers"
+    ]
+  },
+  "nationalities": {
+    "file": "/blog/images/drawings/paraguay-residence-permits-by-nationality.webp",
+    "title": "Permits by nationality, 2024 and 2025: the eight behind Brazil and Argentina",
+    "words": "2cdaff4dbd0257c3",
+    "guides": [
+      "paraguay-residency-in-numbers"
     ]
   },
   "papers": {
@@ -48,6 +80,14 @@
     "words": "a971deff9145565d",
     "guides": [
       "paraguay-tax-residency-cost-2026"
+    ]
+  },
+  "clock": {
+    "file": "/blog/images/drawings/police-certificate-apostille-timeline.webp",
+    "title": "When to order the police certificate: an example from Ireland",
+    "words": "62f4cd76e5e70c91",
+    "guides": [
+      "police-certificate-apostille-paraguay-residency"
     ]
   }
 }
