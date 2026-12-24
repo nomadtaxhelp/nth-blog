@@ -1,0 +1,31 @@
+---
+import GuideFigure from './GuideFigure.astro';
+// "from" is the stage, of four, at which the account opens up.
+const stages = [
+  { paper: 'Receipt', when: 'the day you file' },
+  { paper: 'Residence card', when: '2 to 4 months' },
+  { paper: 'Cédula', when: '6 to 10 months' },
+  { paper: 'RUC and returns', when: 'some months later' },
+];
+const accounts = [
+  { name: 'Accounts abroad that take your passport', needs: 'Give your real address. The provider still checks you.', from: 0 },
+  { name: 'Banco Basa, by its list for foreigners', needs: "Passport stamped by Paraguay's foreign ministry or a consulate, residence card certified by a notary, and proof of income. Its list of proofs is written for local work.", from: 1 },
+  { name: 'Itaú’s digital account', needs: 'Cédula and a selfie. Guaraníes only, up to three minimum salaries a month.', from: 2 },
+  { name: 'A full local account, on your own returns', needs: 'From the self-employed, Basa takes three VAT returns and the latest income tax payment as proof of income.', from: 3 },
+];
+---
+<GuideFigure name="accounts" title="Which accounts open up as your papers arrive">
+  <ol class="gv-stages">
+    {stages.map((stage) => <li><strong>{stage.paper}</strong> <span>{stage.when}</span></li>)}
+  </ol>
+  <ul class="gv-accounts-list">
+    {accounts.map((account) => (
+      <li>
+        <p><strong>{account.name}</strong> {account.needs}</p>
+        <p class="gv-from">From: {stages[account.from].paper}</p>
+        <span class:list={['gv-bar', { 'gv-abroad': account.from === 0 }]} aria-hidden="true"><i style={`margin-left:${account.from * 25}%`} /></span>
+      </li>
+    ))}
+  </ul>
+  <Fragment slot="caption">If you have foreign income and none of Basa's local proofs, the account abroad may have to carry you until the cédula, 6 to 10 months after you file. The months are what we plan on, and the drawing is not to scale.</Fragment>
+</GuideFigure>
