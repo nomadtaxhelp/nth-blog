@@ -11,7 +11,8 @@ const page = (slug) => {
   return existsSync(file) ? readFileSync(file, 'utf8') : '';
 };
 const plain = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;|’/g, "'").replace(/&quot;|[“”]/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-const visa = ['official pages disagree', 'at the time you apply'];
+const visa = ['you need none to apply for residence', 'Resolution DNM 704/2023', '₲234,154 (about $38)'];
+const staleVisa = ['official pages disagree', 'wait for a visa', 'visa question', 'our team confirms'];
 
 const guides = {
   'uk-to-paraguay-tax-residency': {
@@ -34,7 +35,7 @@ for (const [slug, { words, questions, never = [] }] of Object.entries(guides)) {
   if (!html) { failures.push(`${slug}: not built`); continue; }
   const text = plain(html);
   for (const word of words) if (!text.includes(word)) failures.push(`${slug}: lost "${word}"`);
-  for (const word of never) if (text.includes(word)) failures.push(`${slug}: says "${word}" again`);
+  for (const word of [...never, ...staleVisa]) if (text.includes(word)) failures.push(`${slug}: says "${word}" again`);
   const asked = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(([, json]) => { const data = JSON.parse(json); return Array.isArray(data) ? data : data['@graph'] ?? [data]; })
     .filter((item) => item['@type'] === 'FAQPage').flatMap((item) => item.mainEntity.map((q) => q.name));
@@ -62,7 +63,7 @@ const ukTax = bands(60000, uk);
 const class4 = bands(60000, [[12570, 50270, 0.06], [50270, Infinity, 0.02]]);
 const sums = {
   'uk-to-paraguay-tax-residency': [`£${money(ukTax)}`, `£${money(bands(60000, [[12570, 50270, 0.08], [50270, Infinity, 0.02]]))}`, `£${money(class4)}`, `£${money(ukTax + class4)}`, `£${money((200000 - 3000) * 0.24)}`, `£${money((200000 - 3000) * 0.18)}`],
-  'paraguay-residency-for-canadians': [`C$${money(bands(80000, ca) - bands(50000, ca))}`],
+  'paraguay-residency-for-canadians': [`C$${money(bands(80000, ca) - bands(50000, ca))}`, `₲${money(2926925 + 234154)}`, `₲${money(2926925 + 2 * 234154)}`],
   'moving-from-australia-to-paraguay': [`A$${money(bands(150000, au) + 150000 * 0.02)}`, `A$${money(bands(110000, au) - bands(90000, au) + 20000 * 0.02)}`, `A$${money(13464 + (4736 / 12) * 9)}`, `A$${money((100000 - 69528) * 0.15)}`, `A$${money(57 + 70 + 2 * 105)}`],
 };
 for (const [slug, amounts] of Object.entries(sums)) {
