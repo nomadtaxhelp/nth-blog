@@ -1,0 +1,12 @@
+/* 10. Accounts by stage. Each bar lies on a track with the four stages marked. */
+.prose .gv .gv-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid #123e32}
+.prose .gv .gv-stages li{padding:0 6px 8px 8px;border-left:1px solid #cbd8d0;line-height:1.3;font-size:14px}
+.prose .gv .gv-stages strong{display:block;font-size:15px}
+.prose .gv .gv-accounts-list>li{padding:16px 0 0}
+.prose .gv .gv-accounts-list>li>p{padding:0 0 7px;line-height:1.4}
+.prose .gv .gv-accounts-list>li>p strong{display:block;font-size:16px}
+.prose .gv .gv-accounts-list .gv-from{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.prose .gv .gv-accounts-list .gv-bar{display:flex;height:18px;background:repeating-linear-gradient(90deg,#cbd8d0 0 1px,transparent 1px 25%),linear-gradient(#cbd8d0,#cbd8d0) bottom/100% 1px no-repeat}
+.prose .gv .gv-accounts-list .gv-bar i{flex:1;background:#36856b;border-radius:0 4px 4px 0}
+.prose .gv .gv-accounts-list .gv-abroad i{background:#123e32}
+@container(max-width:520px){.prose .gv .gv-stages li{padding-inline:5px 3px;font-size:13px}.prose .gv .gv-stages strong{font-size:13.5px}}

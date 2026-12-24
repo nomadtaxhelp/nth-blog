@@ -1,0 +1,14 @@
+/* 11. The six months of a police certificate, to scale. The gold line is the day you file. */
+.prose .gv .gv-file{padding-left:calc(var(--x) + 8px);line-height:1.3;font-size:16px}
+.prose .gv .gv-file,.prose .gv .gv-clock-list{background:linear-gradient(#b98a12,#b98a12) var(--x) 0/2px 100% no-repeat}
+.prose .gv .gv-clock-list>li{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:end;padding-top:14px}
+.prose .gv .gv-clock-list>li>p{justify-self:start;background:#f4f7f2;line-height:1.35}
+.prose .gv .gv-clock-list>li>p span{display:block;font-size:14px}
+.prose .gv .gv-clock-list .gv-sum{font-weight:700;color:#123e32}
+.prose .gv .gv-clock-list .gv-bar{position:relative;grid-column:1/-1;height:16px;background:linear-gradient(#d8e1dc,#d8e1dc) bottom/100% 1px no-repeat}
+.prose .gv .gv-clock-list .gv-bar i{position:absolute;top:0;bottom:0;background:#36856b;border-radius:2px}
+.prose .gv .gv-clock-list .gv-valid i{background:#123e32}
+.prose .gv .gv-clock-list .gv-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(#b98a12,#b98a12) var(--x) 0/2px 100% no-repeat}
+.prose .gv .gv-months{position:relative;height:24px;font-size:14px;color:#53645c}
+.prose .gv .gv-months span{position:absolute;top:4px;transform:translateX(-50%)}
+.prose .gv .gv-months span:first-child{transform:none}
