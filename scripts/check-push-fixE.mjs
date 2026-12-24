@@ -11,20 +11,20 @@ const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
 const page = (slug) => text(readFileSync(path.join(root, `dist/client/posts/${slug}/index.html`), 'utf8'));
 
 const has = {
-  'leaving-the-uk-tax-checklist': ['HMRC treats your business as ending on the day you stop being UK resident', '£2,400, which is 20% of the rent', 'you are exempt until your residence status is confirmed', 'On or before 21 April, with no visits back', '£10,760 a year', 'treats a pension as being in the country where the scheme is set up', 'From 6 April 2027 those include most unused UK pension pots'],
+  'leaving-the-uk-tax-checklist': ['HMRC treats your business as ending on the day you stop being UK resident', '£2,400, which is 20% of the rent', 'you are exempt until your residence status is confirmed', 'On or before 21 April, with no visits back', '£10,760 a year', '£176.80 a month', 'so two bills are possible', 'at least 90 days of that year', 'or work full-time abroad', 'treats a pension as being in the country where the scheme is set up', 'From 6 April 2027 those include most unused UK pension pots'],
   'moving-from-spain-to-paraguay': ['report the new address on Modelo 036 within one month instead', 'about $850 to $1,400'],
   'moving-from-germany-to-paraguay': ['line 10 of Anlage WA-ESt'],
-  'leaving-the-netherlands-tax-residency': ['Left to pay with her Dutch tax return €4,250', 'as comparable to a Dutch BV or NV', 'it goes on counting as Dutch until the protective assessment is fully paid', 'Should you wind up the BV, keep it or take it with you?', 'Only the part that belongs to those shares falls due', 'rights to a share in the profits of a business run from the Netherlands'],
-  'uk-split-year-treatment-when-leaving': ['Difference £13,946', 'Case 3 only 31 October', 'So who does Case 3 not suit?', 'you also have to stay non-resident for the whole of the next tax year', 'Box 10 has to include nights you were kept in the UK by exceptional circumstances'],
-  'uk-statutory-residence-test': ['Three ties at 50 days makes Tom UK resident', 'The second test catches travellers.', '670 ÷ 19 = 35.26 hours a week', 'a moral duty to care for a seriously ill relative', '50 days in each of two years does not give you this tie', 'six or more cross-border trips'],
+  'leaving-the-netherlands-tax-residency': ['You pay no interest while it is deferred', 'or the BV pays back capital', 'Left to pay with her Dutch tax return €4,250', 'as comparable to a Dutch BV or NV', 'it goes on counting as Dutch until the protective assessment is fully paid', 'Should you wind up the BV, keep it or take it with you?', 'Only the part that belongs to those shares falls due', 'rights to a share in the profits of a business run from the Netherlands'],
+  'uk-split-year-treatment-when-leaving': ['Difference £13,946', 'Case 3 only 31 October', 'So who does Case 3 not suit?', 'in place on 29 March', 'even the night of your flight breaks it', 'A tax number alone does not prove tax residence', 'you also have to stay non-resident for the whole of the next tax year', 'Box 10 has to include nights you were kept in the UK by exceptional circumstances'],
+  'uk-statutory-residence-test': ['Three ties at 50 days makes Tom UK resident', 'The second test catches travellers.', 'renting somewhere abroad later does not undo it', '30 to 62 more days', '670 ÷ 19 = 35.26 hours a week', 'a moral duty to care for a seriously ill relative', '50 days in each of two years does not give you this tie', 'six or more cross-border trips'],
 };
 const gone = {
   'leaving-the-uk-tax-checklist': ['count as part of your estate too'],
   'moving-from-spain-to-paraguay': ['or Modelo 036 if you are registered as self-employed', 'US$'],
   'moving-from-germany-to-paraguay': ['US$'],
   'leaving-the-netherlands-tax-residency': ['Dutch property and rights relating to it', 'Two departures that look similar on paper', 'What to establish before filing'],
-  'uk-split-year-treatment-when-leaving': ['What changes during the year', 'become central'],
-  'uk-statutory-residence-test': ['prevent you from leaving and you intend'],
+  'uk-split-year-treatment-when-leaving': ['What changes during the year', 'become central', 'one night in Brazil', 'until the end of March'],
+  'uk-statutory-residence-test': ['prevent you from leaving and you intend', 'takes you out of the test. ['],
 };
 for (const [slug, lines] of Object.entries(has)) for (const line of lines) check(page(slug).includes(line), `${slug}: "${line}" is missing`);
 const body = (slug) => readFileSync(path.join(root, `src/content/posts/${slug}.mdx`), 'utf8');
