@@ -51,6 +51,132 @@ const terms = [
       "The ordinary route begins with temporary residence, valid for up to two years, followed by a separate permanent application. Immigration absence rules and document expiry dates are distinct from fiscal residence and tax obligations.",
     seeAlso: { url: '/blog/posts/paraguay-permanent-residency', label: 'Paraguay permanent residency guide' },
   },
+  {
+    id: 'irp',
+    name: 'IRP (Impuesto a la Renta Personal)',
+    section: 'Paraguay',
+    definition:
+      "Paraguay's personal income tax. A resident pays 8% to 10% on pay for work done in Paraguay, but only once the gross income from that work passes PYG 80 million in a year, about US$12,800. Income earned outside Paraguay is taxed at 0%. The exception is a fee for work done abroad when both you and the client are Paraguayan taxpayers, because the law counts it as Paraguayan income.",
+    seeAlso: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 47, 48, 62 and 69" },
+    guide: { url: "/blog/posts/paraguay-foreign-income-tax", label: "Tax in Paraguay, with rates and examples" },
+  },
+  {
+    id: 'iva',
+    name: 'IVA (Impuesto al Valor Agregado)',
+    section: 'Paraguay',
+    definition:
+      "Paraguay's value added tax. The rate is 10%, or 5% on housing rent, medicines and a list of basic foods. A freelancer who works from Paraguay charges it from the first invoice, even when the client is abroad, because the law looks at where the service is carried out. It does not apply to a salary.",
+    seeAlso: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 80, 84 and 90" },
+    guide: { url: "/blog/posts/paraguay-foreign-income-tax#do-you-owe-vat-when-you-work-from-paraguay-for-clients-abroad", label: "Do you owe VAT on work for clients abroad?" },
+  },
+  {
+    id: 'eas',
+    name: 'EAS (Empresa por Acciones Simplificadas)',
+    section: 'Paraguay',
+    definition:
+      "Paraguay's simplified company. One person can own it, there is no minimum capital, and opening it with the standard statutes is free and takes up to 72 hours. The legal representative must be Paraguayan or hold a Paraguayan cédula, and from a foreigner the ministry's list also asks for a permanent residence card. It pays 10% tax on its profit, and unlike a person it is usually taxed in Paraguay on work done abroad too.",
+    seeAlso: { url: "https://mic.gov.py/wp-content/uploads/2024/12/FICHA-INCENTIVOS_EAS_ESPNAOL.pdf", label: "Ministry of Industry and Commerce fact sheet" },
+    guide: { url: "/blog/posts/paraguay-company-vs-foreign-company", label: "A Paraguayan company or a foreign one" },
+  },
+  {
+    id: 'migraciones',
+    name: 'Migraciones (Dirección Nacional de Migraciones)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "Paraguay's immigration office. It grants, extends and cancels temporary and permanent residence, and it issues the residence card. Its head office is in Asunción, on the corner of Caballero and Eligio Ayala. The cédula comes from the National Police and the tax papers come from DNIT, so an approval from Migraciones is the first step and not the last.",
+    seeAlso: { url: "https://www.bacn.gov.py/leyes-paraguayas/10973/ley-n-6984-de-migraciones-0", label: "Migration Law 6984/2022, Article 79" },
+    guide: { url: "/blog/posts/paraguay-residency-requirements", label: "How to get residency in Paraguay, step by step" },
+  },
+  {
+    id: 'dnit',
+    name: 'DNIT (Dirección Nacional de Ingresos Tributarios)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "Paraguay's tax and customs authority, created by Law 7143/2023. It gives you the RUC, receives your returns and issues the tax residency certificate. It took over from two older bodies, the tax office SET and the customs office, so older papers and guides still say SET.",
+    seeAlso: { url: "https://www.dnit.gov.py/web/portal-institucional/sobre-la-dnit", label: "DNIT on what it does" },
+    guide: { url: "/blog/posts/paraguay-residency-ruc-tax-certificate", label: "How to get a RUC and a tax residency certificate" },
+  },
+  {
+    id: 'precaria',
+    name: 'Residencia precaria (provisional residence)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "The status you hold while Migraciones decides on your temporary residence. The card is issued once and is valid for 90 days. While it is valid you can stay in Paraguay, leave, come back, work and study. It does not mean that your residence will be approved.",
+    seeAlso: { url: "https://www.bacn.gov.py/leyes-paraguayas/10973/ley-n-6984-de-migraciones-0", label: "Migration Law 6984/2022, Article 57" },
+    guide: { url: "/blog/posts/paraguay-residency-days-and-timeline", label: "How long Paraguay residency takes" },
+  },
+  {
+    id: 'radicacion',
+    name: 'Certificado de radicación (residence certificate)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "A paper from Migraciones that confirms your residence. You buy it after the residence is granted, because the police ask for the original when you apply for your first cédula. It costs PYG 234,154 in cash, about US$38. Don't confuse it with the certificate of life and residence, which comes from the police or a justice of the peace and proves your address.",
+    seeAlso: { url: "https://migraciones.gov.py/aranceles-migratorios/", label: "Migraciones fee schedule" },
+    guide: { url: "/blog/posts/paraguay-cedula-for-foreigners", label: "Every paper you need for the cédula" },
+  },
+  {
+    id: 'vida',
+    name: 'Certificado de vida y residencia (certificate of life and residence)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "A certificate that you live at an address in Paraguay. The police station for that address issues it, or a justice of the peace does. The police ask for their own form, copies of your ID and your witnesses' ID, and a utility bill or a rental contract. By law it is free. You need it for the cédula and not for the residence application.",
+    seeAlso: { url: "https://www.bacn.gov.py/leyes-paraguayas/5124/ley-n-5622-establece-la-gratuidad-de-la-expedici-n-del-certificado-de-vida-y-residencia-br", label: "Law 5622/2016" },
+    guide: { url: "/blog/posts/paraguay-cedula-for-foreigners#how-do-you-get-the-certificate-of-life-and-residence", label: "How to get the certificate of life and residence" },
+  },
+  {
+    id: 'interpol',
+    name: 'INTERPOL certificate',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "A record check issued by the INTERPOL department of Paraguay's National Police in Asunción. You get it during your trip, and you need it from the age of 14, both for residence and for the first cédula. It is a separate paper from the police certificate you bring from home, so you need both.",
+    seeAlso: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones list for temporary residence" },
+    guide: { url: "/blog/posts/paraguay-tax-residency-cost-2026#what-does-each-step-cost-if-you-do-it-yourself", label: "What each step costs" },
+  },
+  {
+    id: 'antecedentes',
+    name: 'Antecedentes para extranjeros (police record for foreigners)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "A Paraguayan police record for people who are not citizens. The IT department of the National Police (Informática) issues it in Asunción, and it is asked for from the age of 14. It is a different paper from the INTERPOL certificate, and both the residence list and the cédula list ask for the two of them.",
+    seeAlso: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones list for temporary residence" },
+    guide: { url: "/blog/posts/paraguay-residency-requirements#which-documents-do-you-need-for-paraguay-temporary-residency", label: "The documents for temporary residence" },
+  },
+  {
+    id: 'registro',
+    name: 'Registro de Extranjeros (Register of Foreigners card)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "A card from the National Police that shows you are on its register of foreigners. The office is in the basement of the INTERPOL building in Asunción. You need a notarised copy of the card for your first cédula. It is neither your residence card nor your cédula.",
+    seeAlso: { url: "https://www.policianacional.gov.py/identificaciones/cedula-de-identidad-por-primera-vez-a-extranjeros-con-radicacion-permanente/", label: "National Police list for a first cédula" },
+    guide: { url: "/blog/posts/paraguay-cedula-for-foreigners", label: "The order of the offices for the cédula" },
+  },
+  {
+    id: 'traductor',
+    name: 'Traductor público (sworn translator)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "A translator who is registered in Paraguay and whose Spanish translations the public offices accept. A translator authorised in another country can do the work as well, but then the translation needs an apostille of its own. Having your papers translated in Paraguay saves that step.",
+    seeAlso: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones on translations" },
+    guide: { url: "/blog/posts/paraguay-residency-requirements#do-your-documents-need-an-apostille-and-a-spanish-translation", label: "Apostille first, then the translation" },
+  },
+  {
+    id: 'movimiento',
+    name: 'Constancia de movimiento migratorio (record of entries and exits)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "The official record of when you entered and left Paraguay, kept by Migraciones. DNIT asks for it when you apply for the tax residency certificate. You can request it online or in person, and it costs PYG 234,154 in cash, about US$38.",
+    seeAlso: { url: "https://migraciones.gov.py/constancia-de-movimiento-migratorio/", label: "Migraciones on the record" },
+    guide: { url: "/blog/posts/paraguay-residency-ruc-tax-certificate#how-do-you-get-the-record-of-entries-and-exits", label: "How to get the record" },
+  },
+  {
+    id: 'solvencia',
+    name: 'Solvencia económica (proof of solvency)',
+    section: 'Paraguayan offices and papers',
+    definition:
+      "Proof that you can support yourself, which Migraciones asks for when you apply for permanent residence. It is not required for temporary residence. A remote worker shows a certificate that states the working relationship, the income and how it is paid. The 2026 rules give no minimum amount, and a bank deposit is not one of the categories.",
+    seeAlso: { url: "https://migraciones.gov.py/wp-content/uploads/2026/06/RESOLUCION-DNM-Nro-407-28.05.2026-ACREDITACION-DE-SOLVENCIA-ECONOMICA-PARA-RESIDENCIA-PERMANENTE-1.pdf", label: "Migraciones Resolution 407/2026" },
+    guide: { url: "/blog/posts/paraguay-permanent-residency", label: "Which proof of income fits you?" },
+  },
 
   // Tax exit & residency tests
   {
