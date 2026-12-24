@@ -21,8 +21,9 @@ const guides = {
     questions: ['Can I move to Paraguay from the UK?', 'How many days can I spend in the UK after I move to Paraguay?', 'Can I move to Paraguay and keep my UK job?', 'Do UK freelancers need a limited company to move to Paraguay?', 'Does my UK company move with me?'],
   },
   'paraguay-residency-for-canadians': {
-    words: ["What is Canada's departure tax?", 'C$16,500', 'T1161', 'T1243', 'T1244', '30 April', 'Real estate in Canada', '60 months or less', 'Which office apostilles documents from your province?', '183 days or more in a calendar year', 'Paragraphs 1.17 and 1.21', ...visa],
-    questions: ["What is Canada's departure tax?", 'Does Paraguay residency make me a non-resident of Canada?', 'What happens to my Canadian corporation if I move to Paraguay?'],
+    // The exit from Canada moved to leaving-canada-tax-residency (check-round2-guides.mjs).
+    words: ["What is Canada's departure tax?", '30 April', 'Real estate in Canada', 'Which office apostilles documents from your province?', 'A Paraguayan card is thin proof by itself', ...visa],
+    questions: ['Does Paraguay residency make me a non-resident of Canada?', 'What happens to my Canadian corporation if I move to Paraguay?'],
   },
   'moving-from-australia-to-paraguay': {
     words: ['permanent place of abode', 'you will remain a resident of Australia', 'Keep changing country, with an Australian domicile', 'main residence exemption', 'Within 7 days', 'Is there a tax treaty between Australia and Paraguay?', '1 July 2027', 'would not open for us', 'A$105', 'What if you are employed, freelance or own a Pty Ltd?', 'clearance certificate', 'up to 6 years while it is let', ...visa],
@@ -58,12 +59,11 @@ const bands = (income, table) => table.reduce((tax, [from, to, rate]) => tax + M
 const money = (n) => Math.round(n).toLocaleString('en-US');
 const uk = [[12570, 50270, 0.2], [50270, 125140, 0.4]];
 const au = [[18200, 45000, 0.15], [45000, 135000, 0.3], [135000, 190000, 0.37]];
-const ca = [[0, 58523, 0.14], [58523, 117045, 0.205]];
 const ukTax = bands(60000, uk);
 const class4 = bands(60000, [[12570, 50270, 0.06], [50270, Infinity, 0.02]]);
 const sums = {
   'uk-to-paraguay-tax-residency': [`£${money(ukTax)}`, `£${money(bands(60000, [[12570, 50270, 0.08], [50270, Infinity, 0.02]]))}`, `£${money(class4)}`, `£${money(ukTax + class4)}`, `£${money((200000 - 3000) * 0.24)}`, `£${money((200000 - 3000) * 0.18)}`],
-  'paraguay-residency-for-canadians': [`C$${money(bands(80000, ca) - bands(50000, ca))}`, `₲${money(2926925 + 234154)}`, `₲${money(2926925 + 2 * 234154)}`],
+  'paraguay-residency-for-canadians': [`₲${money(2926925 + 234154)}`, `₲${money(2926925 + 2 * 234154)}`],
   'moving-from-australia-to-paraguay': [`A$${money(bands(150000, au) + 150000 * 0.02)}`, `A$${money(bands(110000, au) - bands(90000, au) + 20000 * 0.02)}`, `A$${money(13464 + (4736 / 12) * 9)}`, `A$${money((100000 - 69528) * 0.15)}`, `A$${money(57 + 70 + 2 * 105)}`],
 };
 for (const [slug, amounts] of Object.entries(sums)) {
