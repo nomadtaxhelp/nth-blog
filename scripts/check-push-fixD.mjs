@@ -83,6 +83,13 @@ const anchors = {
   [pay]: 'where-would-paraguay-come',
   'paraguay-residency-us-llc': 'which-state-should-the-llc-be-in',
 };
+// After the independent check: Delaware's fee schedule of August 2026, and the "own name or LLC" answer limited to services.
+for (const slug of [company, 'paraguay-residency-us-llc', form]) {
+  check(page(slug).includes('$110') && !/\$90 (?:to|\$)/.test(page(slug)), `${slug}: Delaware's formation fee is $110 since August 2026`);
+  check(!raw(slug).includes('Aug09feesch'), `${slug}: links Delaware's 2009 fee schedule`);
+}
+check(page('paraguay-residency-us-llc').includes('If you sell your own services, an LLC and your own name come out the same') && !page('paraguay-residency-us-llc').includes('On Paraguayan tax it makes no difference'), 'paraguay-residency-us-llc: the company answer must be limited to services');
+check(page(company).includes(`PYG ${(1200 * 3044000 / 1e9).toFixed(2)} billion`), `${company}: the capital threshold does not match the July 2026 minimum wage`);
 for (const [slug, lines] of Object.entries(added)) for (const line of lines) check(page(slug).includes(line), `${slug}: the added section "${line}" is missing`);
 for (const [slug, id] of Object.entries(anchors)) check(raw(slug).includes(`id="${id}"`), `${slug}: the heading #${id} that another line links to is missing`);
 
