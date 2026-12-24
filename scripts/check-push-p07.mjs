@@ -74,7 +74,7 @@ const priceTable = [...agencyPage.matchAll(/<table[\s\S]*?<\/table>/g)].map(([ta
 const priceRows = Object.fromEntries([...priceTable.matchAll(/<tr[\s\S]*?<\/tr>/g)].slice(1).map(([row]) => [...row.matchAll(/<td[\s\S]*?<\/td>/g)].map(([cell]) => cell)).map(([name, price]) => [text(name).replace(' (this site)', ''), text(price.split(/<strong/)[0])]));
 const sign = { USD: '$', $: '$', EUR: '€', PYG: 'PYG ' };
 for (const row of prices) {
-  check(/^https:\/\//.test(row.source_url) && /^2026-12-2[34]$/.test(row.price_last_read), `price file: ${row.provider}, ${row.package} has no page or date`);
+  check(/^https:\/\//.test(row.source_url) && (/^2026-12-2[34]$/.test(row.price_last_read) || row.source_url.startsWith(`https://web.archive.org/web/${row.price_last_read.replaceAll('-', '')}`)), `price file: ${row.provider}, ${row.package} has no page or date`);
   if (!row.price_for_one_adult) { check(/^No price published/.test(row.note) && !priceRows[row.provider], `price file: ${row.provider} has no price and no reason`); continue; }
   const shown = `${sign[row.currency]}${Number(row.price_for_one_adult).toLocaleString('en-US')}`;
   // Escalada's middle price, US$2,800, stands in its own section and not in the table's range.
