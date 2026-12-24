@@ -53,6 +53,17 @@ for (const [slug, title, opening] of [
 const australia = text(read('moving-from-australia-to-paraguay'));
 fail(australia.indexOf('When do you stop being an Australian tax resident?') < australia.indexOf('Your real plan'), 'moving-from-australia-to-paraguay: the day your residence ends no longer comes first');
 
+// The calculator (eight countries), the country guides and the Exit Guide, linked where they help a reader.
+const calculator = [...countries, 'paraguay-vs-dubai-for-british-expats', 'dubai-vs-georgia-vs-paraguay-tax-residency', 'low-tax-countries-for-uk-citizens'];
+const near = (slug, href) => [...read(slug).matchAll(/<p>[\s\S]*?<\/p>/g)].map(([p]) => p).filter((p) => p.includes(`href="${href}"`)).map(text).join(' ');
+for (const slug of calculator) {
+  const words = near(slug, '/tax-savings-calculator');
+  fail(words, `${slug}: no link to the calculator`);
+  fail(/eight/.test(words) || /(UK|Germany|Spain)/.test(words), `${slug}: the calculator link does not say which countries it covers`);
+}
+fail(calculator.filter((slug) => near(slug, '/country-guides')).length >= 5, 'fewer than five comparisons link to the country guides');
+for (const slug of ['moving-from-australia-to-paraguay', 'paraguay-residency-for-canadians', 'leaving-canada-tax-residency']) fail(near(slug, '/exit'), `${slug}: no link to the Exit Guide`);
+
 const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {
