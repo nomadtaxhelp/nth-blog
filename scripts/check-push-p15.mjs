@@ -27,6 +27,9 @@ for (const slug of [living, dubai]) { has(slug, pounds(tax(30000))); has(slug, p
 has(dubai, pounds(tax(60000)));
 has(dubai, pounds(tax(15000)));
 has(dubai, pounds(15000 * 0.2)); // rent with the allowance lost
+// The same rent and £40,500 of dividends taxed the ordinary way: 10.75% in the basic band, 35.75% above it, £500 free.
+const basicLeft = 37700 - (15000 - allowance) - 500;
+has(dubai, pounds(Math.round((tax(15000) + basicLeft * 0.1075 + (40000 - basicLeft) * 0.3575) / 10) * 10));
 has(living, `£${(241.3 * 1.025 ** 10).toFixed(2)}`);
 has(living, `£${(241.3 * 1.025 ** 20).toFixed(2)}`);
 
@@ -37,6 +40,13 @@ has(residency, `About £${Math.round((fixed + 55 + 75) / 10) * 10} to £${Math.r
 // The residence visa: the official pages disagree, so neither answer is given as a fact, and both are linked.
 check(/our team confirms what applies at the time/i.test(words[residency]), `${residency}: does not say that our team confirms the visa point`);
 for (const link of ['migraciones.gov.py/informacion-sobre-visas', 'comunicado-sobre-requerimiento-de-visas']) check(html[residency].includes(link), `${residency}: no link to ${link}`);
+
+// Points the fact check of 24 December 2026 corrected.
+check(/number 211, was a temporary measure/.test(words[residency]) && /no end date/.test(words[residency]), `${residency}: Resolutions 210 and 211 are mixed up again`);
+for (const country of ['Bolivia', 'Brazil', 'Colombia', 'Guyana', 'Peru']) check(words[residency].match(/health ministry asks[^.]*\./)?.[0].includes(country), `${residency}: the yellow fever list lacks ${country}`);
+for (const part of ['form R43', 'February 2013', 'check any residency requirements']) has(living, part);
+check(!/no British quarter|You are allowed to keep your account/.test(words[living]), `${living}: an overstated claim is back`);
+for (const part of ['form DT-Individual', 'one of the main purposes of an arrangement', 'our estimate', "can't post certificates to the UAE"]) has(dubai, part);
 
 for (const slug of slugs) {
   check(!/—|–/.test(words[slug].split('general information, not tax or legal advice')[0]), `${slug}: a dash in the text`);
