@@ -10,9 +10,9 @@ const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
 const money = (value) => Math.round(value).toLocaleString('en-US');
 
 const guides = {
-  'paraguay-tax-residency-estonian-company': [/22\/78/, /wherever you live or work/, /no exemption/, /approved annual report/, /Buenos Aires and São Paulo/],
-  'paraguay-residency-ecommerce-sellers': [/Buying and selling goods/i, /tax alert for June 2024/, /Do all the sources agree\?/, /1% of gross profit/, /isn't on the US treaty list/, /We have found no ruling that confirms it/],
-  'paraguay-residency-agency-saas-founders': [/publicidad/, /half-time test won't save you/, /effective 4\.5%/, /five years or less/, /No ruling we found says so/],
+  'paraguay-tax-residency-estonian-company': [/22\/78/, /wherever you live or work/, /no exemption/, /approved annual report/, /as long as the company sells services or software and you don't run it from there/, /The OÜ sells services or software/, /Buenos Aires and São Paulo/],
+  'paraguay-residency-ecommerce-sellers': [/Buying and selling goods/i, /binding consultation 540/, /a Paraguayan company bought goods/, /not been automatically exempt since 2020/, /don't count on 0% until you have an answer in writing/, /from 1 January 2027/, /1% of gross profit/, /isn't on the US treaty list/, /We found no published ruling/],
+  'paraguay-residency-agency-saas-founders': [/publicidad/, /half-time test won't save you/, /effective 4\.5%/, /five years or less[\s\S]*four of the seven/, /adds 10% VAT to the invoice/, /depends more on the capital/, /No ruling we found says which reading wins/],
 };
 const words = {};
 for (const [slug, facts] of Object.entries(guides)) {
@@ -46,7 +46,15 @@ for (const sum of [taxable, taxable * 0.1]) has('paraguay-residency-ecommerce-se
 const ukTax = 100000 * 0.25 - (250000 - 100000) * 3 / 200;
 const wage = 3044000;
 const extra = Math.round(wage / 12);
-for (const sum of [90000 * 0.92, 78000, 100000 - ukTax, 79000 * 0.7, wage * 0.165, extra, wage * 1.165 + extra]) has('paraguay-residency-agency-saas-founders', sum);
+for (const sum of [90000 * 0.92, 97000 * 0.92, 91000 * 0.92, 78000, 100000 - ukTax, 79000 * 0.7, wage * 0.165, extra, wage * 1.165 + extra]) has('paraguay-residency-agency-saas-founders', sum);
+
+// Links inside a page lead to a heading that is there.
+for (const slug of Object.keys(guides)) {
+  const file = path.join(root, `posts/${slug}/index.html`);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, 'utf8');
+  for (const [, id] of html.slice(html.indexOf('class="prose"')).matchAll(/<a[^>]*href="#([^"]+)"/g)) check(html.includes(`id="${decodeURIComponent(id)}"`), `${slug}: no heading #${id}`);
+}
 
 if (problems.length) { console.error(`check-push-p16: ${problems.length} problems\n  ${problems.join('\n  ')}`); process.exit(1); }
 console.log('check-push-p16: ok, 3 guides and their sums');
