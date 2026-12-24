@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../dist/client/posts');
+const posts = path.resolve(import.meta.dirname, '../src/content/posts');
 const failures = [];
 const fail = (ok, message) => { if (!ok) failures.push(message); };
 const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -37,6 +38,21 @@ const pages = {
 // The Canadian sums, worked out again from the 2026 federal rates the guide prints.
 const canada = [[0, 58523, 0.14], [58523, 117045, 0.205], [117045, 181440, 0.26], [181440, 258482, 0.29], [258482, Infinity, 0.33]];
 const tax = (income) => canada.reduce((sum, [from, to, rate]) => sum + Math.max(0, Math.min(income, to) - from) * rate, 0);
+// Titles and first lines that use the words people search for (24 Dec 2026).
+for (const [slug, title, opening] of [
+  ['paraguay-vs-dubai-tax-residency', /Paraguay vs Dubai \(UAE\) Tax Residency/, /Paraguay or the UAE comes down to/],
+  ['best-tax-residency-digital-nomads', /^Best Tax Residency for Digital Nomads: 12 Countries Compared/, /The best tax residency for a digital nomad depends on/],
+  ['easiest-countries-to-get-residency', /^Easiest Countries to Get Residency or Permanent Residency/, /The easiest country to get residency in is[\s\S]*The easiest country to get permanent residency from the first day is/],
+  ['moving-from-australia-to-paraguay', /^Leaving Australia: When Does Your Tax Residency End\?/, /You stop being an Australian tax resident when you live somewhere else/],
+]) {
+  const [, front, body] = readFileSync(path.join(posts, `${slug}.mdx`), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const [, shown] = front.match(/^title: "(.*)"$/m);
+  fail(title.test(shown) && shown.length <= 60, `${slug}: title is "${shown}" (${shown.length})`);
+  fail(opening.test(body.slice(0, 1400)), `${slug}: the opening lines no longer answer the search`);
+}
+const australia = text(read('moving-from-australia-to-paraguay'));
+fail(australia.indexOf('When do you stop being an Australian tax resident?') < australia.indexOf('Your real plan'), 'moving-from-australia-to-paraguay: the day your residence ends no longer comes first');
+
 const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {
