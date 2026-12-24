@@ -35,6 +35,8 @@ sources:
     url: "https://web.archive.org/web/20251108173302/https://migraciones.gov.py/migraciones-supera-record-historico-en-solicitudes-y-otorgamientos-de-residencia-en-2025/"
   - name: "Migraciones: figures in the President's report, 2 July 2026 (archive copy of 20 July 2026, checked 23 December 2026)"
     url: "https://web.archive.org/web/20260720102821/https://migraciones.gov.py/informe-presidencial-resalta-cifras-historicas-en-residencias-aumento-del-flujo-migratorio-y-avances-en-gestion-de-fronteras/"
+  - name: "Agencia IP, the state news agency: January to June 2025, 21 July 2025 (archive copy of 17 March 2026, checked 24 December 2026)"
+    url: "https://web.archive.org/web/20260317161419/https://www.ip.gov.py/ip/2025/07/21/arribos-y-solicitudes-de-residencia-con-notable-incremento-en-el-primer-semestre-de-2025/"
   - name: "Diario HOY: January to September 2026, 30 October 2026 (press report, checked 23 December 2026)"
     url: "https://www.hoy.com.py/nacionales/2026/10/30/paraguay-bate-record-historico-de-solicitudes-de-residencia-en-lo-que-va-del-ano"
   - name: "IMI Daily: Paraguay residency statistics, 29 November 2026 (press report, checked 23 December 2026)"
@@ -42,12 +44,16 @@ sources:
 featured: false
 draft: false
 ---
+import PermitsByYear from '../../components/visuals/PermitsByYear.astro';
+import PermitsByNationality from '../../components/visuals/PermitsByNationality.astro';
 
 Paraguay granted 40,600 residence permits to foreigners in 2025, up from 28,464 in 2024. Brazilians and Argentines received more than two thirds of them, and Germans were the largest European group, with 1,652.
 
 The figures come from notices published by Paraguay's immigration office, the Dirección Nacional de Migraciones. Its website did not open for us on 23 December 2026, so we read the Internet Archive's copies and link to them. Where a number reached us only through the press, we say so.
 
 ## How many Paraguay residence permits are granted each year?
+
+<PermitsByYear />
 
 | Period | Applications received | Permits granted |
 |---|---|---|
@@ -56,7 +62,7 @@ The figures come from notices published by Paraguay's immigration office, the Di
 | January to June 2025 | 20,567 | 16,456 |
 | January to June 2026 | 33,243 | 29,765 |
 
-This is how the permits granted divide between temporary and permanent residence. The notice for January to June 2025 does not give the split.
+This is how the permits granted divide between temporary and permanent residence. For January to June 2025 the first count, in July 2025, was [12,370 temporary and 4,036 permanent](https://web.archive.org/web/20260317161419/https://www.ip.gov.py/ip/2025/07/21/arribos-y-solicitudes-de-residencia-con-notable-incremento-en-el-primer-semestre-de-2025/), or 16,406. A year later Migraciones gave 16,456 for the same months, without a split.
 
 | Period | Temporary | Permanent |
 |---|---|---|
@@ -108,6 +114,8 @@ You can [download the permits by nationality as a CSV file](/blog/downloads/para
 
 The European groups are small beside the Brazilian one, but most of them are growing faster. The number of Dutch people granted residence almost tripled in a year, and the number of Spaniards more than doubled. The British do not appear in any of the top-ten lists we read, and Migraciones did not publish a figure for them in these notices.
 
+<PermitsByNationality />
+
 ## What do the press reports add?
 
 We have not seen an official table for the figures in this section, so treat them as reported.
@@ -120,6 +128,8 @@ We have not seen an official table for the figures in this section, so treat the
 
 If the 2022 figure is right, more than twice as many Germans were granted a permit in 2022 as in 2025. It isn't a like-for-like comparison, because the 2022 total includes provisional permits and a new migration law took effect that October. Since then most people have had to hold temporary residence before they can apply for permanent, which is why temporary permits now lead.
 
+You may also see 36,263 quoted as the total for 2025. IMI Daily [printed that figure](https://www.imidaily.com/intelligence/paraguay-recorded-a-50-surge-in-residency-applications-in-2025/) in an earlier article, and its own [later page](https://imidaily.com/intelligence/paraguay-residency-statistics-by-nationality) gives 40,600. That is the number in Migraciones' notice of 26 January 2026, so it is the one we use.
+
 ## How are these figures counted?
 
 - **They count permits granted, not people who live there.** The notices speak of “residencias otorgadas”, or residence granted, and of residence cards issued. Nobody has to live in Paraguay full time to appear in them.
@@ -130,11 +140,12 @@ If the 2022 figure is right, more than twice as many Germans were granted a perm
 
 ## Where do the official figures disagree?
 
-We found three places where Migraciones' own numbers don't fit together. If you plan to quote them, these are worth knowing.
+We found four places where Migraciones' own numbers don't fit together. If you plan to quote them, these are worth knowing.
 
 1. **2024.** The notice opens by saying 29,124 residence cards were granted. Further down it gives 29,124 as the applications received and 28,464 as the permits granted. Later notices also use 28,464 for permits granted, so we do too.
 2. **Brazil in the first half of 2026.** The notice gives Brazilians 22,628 of 29,765 permits, or 76%. That leaves only 543 permits for every nationality outside the top ten, against 5,340 in the whole of 2025. Press reports for the longer periods to August and September put the Brazilian share at about 67%. We would not quote the 22,628 figure without that warning.
 3. **July 2025 to May 2026.** The President's report says 54,946 permits were granted in those eleven months. The half-year figures above add up to 53,909 for the twelve months from July 2025 to June 2026, which should be the larger number.
+4. **January to June 2025.** The first count, in July 2025, was 16,406 permits. The notice of July 2026 says 16,456 for the same months. We use the later one.
 
 ## What does this mean if you are thinking of applying?
 
@@ -144,4 +155,4 @@ If you are a digital nomad or a travelling founder and want the residency, tax p
 
 ## Can I quote these figures?
 
-Yes. Please link to this page and name Migraciones as the source of the official numbers. For example: “Paraguay granted 40,600 residence permits in 2025, according to figures from its immigration office collected by Nomad Tax Help.” If you find a newer official table, tell us through the [contact page](/contact) and we will add it with its date. We expect Migraciones to publish its totals for 2026 at the end of January 2027, as it did for the two years before, and we will update this page then.
+Yes, and you can use the two charts as well. Please link to this page and name Migraciones as the source of the official numbers. For example: “Paraguay granted 40,600 residence permits in 2025, according to figures from its immigration office collected by Nomad Tax Help.” If you find a newer official table, tell us through the [contact page](/contact) and we will add it with its date. We expect Migraciones to publish its totals for 2026 at the end of January 2027, as it did for the two years before, and we will update this page then.

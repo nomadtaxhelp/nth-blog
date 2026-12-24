@@ -51,7 +51,11 @@ for (const [, tag] of readingGuideSource.matchAll(/^  '?([a-z0-9-]+)'?: \{/gm)) 
 }
 
 // The picture of the drawing in each guide that has one (scripts/render-drawings.py).
-const drawingOf = new Map(Object.values(drawings).flatMap(({ file, guides }) => guides.map((slug) => ['https://nomadtaxhelp.com/blog/posts/' + slug, 'https://nomadtaxhelp.com' + file])));
+const drawingOf = new Map();
+for (const { file, guides } of Object.values(drawings)) for (const slug of guides) {
+  const page = 'https://nomadtaxhelp.com/blog/posts/' + slug;
+  drawingOf.set(page, [...(drawingOf.get(page) ?? []), { url: 'https://nomadtaxhelp.com' + file }]);
+}
 
 export default defineConfig({
   site: 'https://nomadtaxhelp.com',
@@ -62,7 +66,7 @@ export default defineConfig({
       const tag = new URL(page).pathname.match(/^\/blog\/tag\/([^/]+)\/?$/)?.[1];
       return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag);
     },
-    serialize: (item) => ({ ...item, ...(drawingOf.has(item.url) ? { img: [{ url: drawingOf.get(item.url) }] } : {}), ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
+    serialize: (item) => ({ ...item, ...(drawingOf.has(item.url) ? { img: drawingOf.get(item.url) } : {}), ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
   }), profileCheck(), seoCheck(), indexNow()],
   markdown: { rehypePlugins: [rehypeTables] },
   vite: {
