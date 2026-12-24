@@ -22,7 +22,7 @@ check(/data-answer-capsule[\s\S]*?<\/p>\s*<p[^>]*>\s*Yes, you can get Paraguay r
 check(/^No\. The deposit was real/.test(under(free, 'Is the US$5,000 bank deposit still required?')), 'no direct answer about the US$5,000 deposit');
 for (const question of ['Can I get Paraguay residency without investment?', 'Is the US$5,000 bank deposit still required for Paraguay residency?', 'Can I use my savings to get permanent residency in Paraguay?']) check(questions(free).includes(question), `the page data lacks "${question}"`);
 const words = text(free);
-for (const part of [/PYG 34,331,150/, /17 October 2022/, /10 March 2023/, /6 July 2026/, /PYG 2,926,925/, /US\$850 to US\$1,400/, /none of its twelve categories is for money in the bank/, /one visit a year is enough/, /Who should not take this route\?/, /PYG 6,339,158, about US\$1,015/, /embassy in Berlin/, /Someone who lives on savings or investments abroad/]) check(part.test(words), `without investment: missing ${part}`);
+for (const part of [/PYG 34,331,150/, /17 October 2022/, /10 March 2023/, /6 July 2026/, /PYG 2,926,925/, /US\$850 to US\$1,400/, /none of its twelve categories is for money in the bank/, /one visit a year is enough/, /Who should not take this route\?/, /PYG 6,339,158, about US\$1,015/, /embassy in Berlin/, /Someone who lives on savings or investments abroad/, /Migraciones can cancel temporary residence after more than one year in a row/, /the rule asks for a registration "within the last two years"|the rule asks for a registration “within the last two years”/, /with a condition about when it was registered/, /Article 18 does tell officials/, /don't plan on a second/, /Beyond six months no procedure is published/, /You can't do this on the first trip/, /Banco Nacional de Fomento/]) check(part.test(words), `without investment: missing ${part}`);
 
 // The fees of both stages add up to the total on the page.
 {
@@ -30,9 +30,13 @@ for (const part of [/PYG 34,331,150/, /17 October 2022/, /10 March 2023/, /6 Jul
   check(Number(total.replaceAll(',', '')) === 2 * (2926925 + 234154 + 8500), `without investment: the fees do not add up to PYG ${total}`);
 }
 
+// A residence card is not tax residence, so the rates never hang on "once you are resident".
+check(!/once you are resident:|while you are not resident yet/.test(text(invest)), 'by investment: a tax rate tied to the residence card');
+check(prose(invest).includes('ley-n-1307-arancel-del-notario-publico'), 'by investment: the notary scale has no source');
+
 // Property: what counts, what does not, and the way between the two guides.
 check(/^Yes, if you put at least US\$200,000 into property that is meant to make money\. Buying a home for yourself doesn't do it/.test(under(invest, 'Can you get residency by buying property?')), 'investor guide: no direct answer about buying property');
-for (const part of [/US\$63,000/, /US\$480 a year/, /Can you add up several smaller flats\?/, /The certificate is issued to one person/]) check(part.test(text(invest)), `by investment: missing ${part}`);
+for (const part of [/US\$63,000/, /US\$480 a year/, /Can you add up several smaller flats\?/, /The certificate is issued to one person/, /if you are tax resident in Paraguay: 8%/, /15% of 30% of the price, whatever you gained\s+US\$9,450/, /The residence card doesn't decide which rate you pay/, /0\.75% of the price for a deed above PYG 200 million/, /Do you report every year\?/, /\+595 21 616 3616/]) check(part.test(text(invest)), `by investment: missing ${part}`);
 check(prose(free).includes('/blog/posts/paraguay-residency-by-investment#can-you-get-residency-by-buying-property') && invest.includes('id="can-you-get-residency-by-buying-property"'), 'the new guide does not lead to the property answer');
 check(prose(invest).includes('/blog/posts/paraguay-residency-without-investment'), 'the investor guide does not lead to the new guide');
 
