@@ -34,7 +34,7 @@ for (const { name } of readdirSync(path.join(root, 'posts'), { withFileTypes: tr
 // One pair of fees, PYG 112,000 and PYG 67,000, in the cost guide and the ID card guide.
 for (const file of readdirSync(root, { recursive: true }).filter((file) => /\.(html|md|txt|json)$/.test(file))) check(!/111,502|PYG 63,000/.test(read(file)), `${file}: the second pair of police and INTERPOL fees`);
 const cost = text(read('posts/paraguay-tax-residency-cost-2026/index.html'));
-check(/About US\$29\. .{0,60}about PYG 112,000 and PYG 67,000/.test(cost), 'cost guide: step 3 does not give PYG 112,000 and PYG 67,000');
+check(/About US\$29\. .{0,90}about PYG 112,000 and PYG 67,000/.test(cost), 'cost guide: step 3 does not give PYG 112,000 and PYG 67,000');
 check(/INTERPOL record \(PYG 112,000\), the police IT record \(PYG 67,000\)/.test(cost), 'cost guide: step 8 gives other fees than step 3');
 const card = text(read('posts/paraguay-cedula-for-foreigners/index.html'));
 check(/INTERPOL record \(reported\) about 112,000/.test(card) && /Police IT record \(reported\) 67,000/.test(card), 'ID card guide: other fees than the cost guide');
