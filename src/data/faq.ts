@@ -156,7 +156,7 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "What is the cheapest 0% tax residency I can get?",
-        a: "For most people who keep travelling it is Paraguay. Doing the residency yourself costs about US$850 to US$1,400 before flights and hotels, and an agency that only handles the residency mostly charges US$1,500 to US$4,000 (December 2026 prices). Georgia’s official fees are lower, but tax residence there takes 183 days. Our full setup is $5,950 because it adds a US company, bank applications and a year of accounting. Paraguay’s 0% applies to income earned outside Paraguay.",
+        a: "For most people who keep travelling it is Paraguay. Doing the residency yourself costs about US$850 to US$1,400 before flights and hotels, plus a visa-waiver fee of about US$38 for most visa-free passports, and an agency that only handles the residency mostly charges US$1,500 to US$4,000 (December 2026 prices). Georgia’s official fees are lower, but tax residence there takes 183 days. Our full setup is $5,950 because it adds a US company, bank applications and a year of accounting. Paraguay’s 0% applies to income earned outside Paraguay.",
         seeAlso: { url: "/blog/posts/best-tax-residency-digital-nomads", label: "Official costs of 12 tax residencies" },
       },
       {
@@ -235,7 +235,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "What does Paraguay residency cost?",
-        a: "About US$850 to US$1,400 on your own, mostly US$1,500 to US$4,000 with a residency-only agency, and $5,950 with our full setup, all before flights and hotels. The government fee inside those figures is PYG 2,926,925 in cash, about US$470. With us, translations and apostilles are extra (December 2026 prices).",
+        a: "About US$850 to US$1,400 on your own, mostly US$1,500 to US$4,000 with a residency-only agency, and $5,950 with our full setup, all before flights and hotels. The government fee inside those figures is PYG 2,926,925 in cash, about US$470. Most passports that enter without a visa also pay a visa-waiver fee of PYG 234,154, about US$38, which comes on top if you do it alone. With us, translations and apostilles are extra (December 2026 prices).",
         seeAlso: { url: "/blog/posts/paraguay-tax-residency-cost-2026", label: "What Paraguay residency costs, line by line" },
         source: { url: "https://migraciones.gov.py/aranceles-migratorios/", label: "Migraciones fees, in force since 1 July 2026" },
       },

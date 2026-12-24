@@ -42,7 +42,7 @@ Your clients pay your US LLC. The LLC pays its own costs and sends the profit to
 - Translations, police records and certified copies: US$340
 - Government fee for the residence, at Migraciones: US$470
 - ID card and the papers it needs, once the permit is granted: US$90
-- First year, with one trip: US$3,045`,
+- First year, with one trip: US$3,045, or US$3,083 if your passport pays the US$38 visa-waiver fee`,
   PermitsByYear: `**Chart: Paraguay residence permits granted, 2024 to June 2026**
 
 - 2024: 28,464 (21,843 temporary and 6,621 permanent)
