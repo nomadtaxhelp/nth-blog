@@ -19,11 +19,31 @@ const pages = {
     from: [...countries, 'best-tax-residency-digital-nomads'],
     asks: ['Which is better for tax, Paraguay or Dubai?', 'Is Paraguay or Panama better for residency?'],
   },
+  '183-day-rule-tax-residency': {
+    says: ['nine of the 31 here count any 12 months', 'Which days count as a day?', '365 plus 51 is 416', 'one stay of 187 days within 12 months', 'covers employees only', 'It is a pure day count'],
+    links: ['revenue.ie', 'canada.ca', 'gesetze-im-internet.de/ao_1977/__9', 'impots.gouv.fr', 'irs.gov', 'rd.go.th', 'skat.dk', 'skatteetaten.no', 'ird.govt.nz', 'oecd.org', 'home-affairs.ec.europa.eu'],
+    out: ['can-digital-nomads-be-tax-resident-nowhere', 'tax-residency-without-living-there', 'dual-tax-residency-tie-breaker', 'paraguay-vs-other-countries'],
+    from: ['can-digital-nomads-be-tax-resident-nowhere', 'tax-residency-without-living-there', 'dual-tax-residency-tie-breaker', 'digital-nomad-taxes', 'paraguay-vs-other-countries'],
+    asks: ['What is the 183-day rule?', 'Do arrival and departure days count towards the 183 days?'],
+  },
+  'leaving-canada-tax-residency': {
+    says: ["What is Canada's departure tax?", 'C$16,500', 'C$13,777.50', 'T1161', 'T1243', 'T1244', 'T2061A', '30 April of the year after you leave', '60 months or less', '183 days or more in a calendar year', 'latest of three days', 'The same money can be taxed twice', 'only covers property that Canada can still tax'],
+    links: ['canada.ca/en/revenue-agency/services/tax/international-non-residents', 'canada.ca/en/department-finance', 'github.com/justicecanada/laws-lois-xml'],
+    out: ['paraguay-residency-for-canadians', '183-day-rule-tax-residency', 'where-is-your-company-taxed-while-you-travel'],
+    from: ['paraguay-residency-for-canadians', '183-day-rule-tax-residency', 'where-is-your-company-taxed-while-you-travel', 'paraguay-tax-residency-guide'],
+    asks: ["How much is Canada's departure tax?", 'Does Canada tax you after you leave?'],
+  },
 };
+// The Canadian sums, worked out again from the 2026 federal rates the guide prints.
+const canada = [[0, 58523, 0.14], [58523, 117045, 0.205], [117045, 181440, 0.26], [181440, 258482, 0.29], [258482, Infinity, 0.33]];
+const tax = (income) => canada.reduce((sum, [from, to, rate]) => sum + Math.max(0, Math.min(income, to) - from) * rate, 0);
+const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {
   'best-tax-residency-digital-nomads': ['after at least 80 days', 'taxed where it was earned', 'taxed where she earned it'],
   'territorial-tax-countries': ['if it was taxed where it was earned'],
+  // Moved to leaving-canada-tax-residency, so the two guides don't compete for the same search.
+  'paraguay-residency-for-canadians': ['T1243', 'C$5,596', 'Can you pay it later?'],
 };
 const never = [/—/, /\$67\b/, /24\/7/, /\b120 days\b/, /taxfreeparaguay/i, /US\$7\b/, /guaranteed approval/i, /border run/i];
 
@@ -43,6 +63,8 @@ for (const [slug, page] of Object.entries(pages)) {
   fail(title.length <= 62 && !/2027/.test(title), `${slug}: the title has ${title.length} characters`);
 }
 for (const [slug, lines] of Object.entries(gone)) for (const line of lines) fail(!text(read(slug)).includes(line), `${slug}: the old line "${line}" is back`);
+
+for (const [slug, amounts] of Object.entries(sums)) for (const amount of amounts) fail(text(read(slug)).includes(amount), `${slug}: the example no longer shows ${amount}`);
 
 if (failures.length) { console.error(`check-round2-guides: ${failures.length} problems\n  ${failures.join('\n  ')}`); process.exit(1); }
 console.log(`check-round2-guides: ok, ${Object.keys(pages).length} guides`);
