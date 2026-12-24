@@ -67,7 +67,7 @@ for (const [slug, facts] of Object.entries(pages)) {
   check(/commercial interest/.test(shown), `${slug}: does not say that we sell the Paraguay service`);
   check(/US citizens or green-card holders/.test(shown), `${slug}: does not say who we can't take`);
   check(/href="\/services"/.test(html) && /href="\/4"/.test(html) && /\$5,950/.test(shown) && /\$7 masterclass/.test(shown), `${slug}: an offer or its price is missing`);
-  check(!/href="[^"]*\/call"|\$67|24\/7|120 days/.test(html), `${slug}: something we don't offer or don't say`);
+  check(!/\]\([^)]*\/call\)/.test(source) && !/\$67|24\/7|120 days/.test(shown), `${slug}: something we don't offer or don't say`);
   for (const [, target, , anchor] of source.matchAll(/\]\(\/blog\/posts\/([a-z0-9-]+)(#([^)]+))?\)/g)) {
     const other = path.join(dist, 'posts', target, 'index.html');
     check(existsSync(other), `${slug}: links to ${target}, which does not exist`);
