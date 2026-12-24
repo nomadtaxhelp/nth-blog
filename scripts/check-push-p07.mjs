@@ -61,6 +61,8 @@ for (const li of periods) {
   check(widths.length === parts.length && widths.every((w, i) => near(w, (number(parts[i]) / number(totals['2025'])) * 100)), `permits: the bar for ${period} has the wrong length`);
 }
 
+check(/First count: 12,370 temporary, 4,036 permanent/.test(text(periods.find((li) => li.includes('January to June 2025')) ?? '')), 'permits: the first count for January to June 2025 is missing');
+
 // 3. The price file against the agency guide: same agencies, same prices, a page and a date on every line.
 const file = 'downloads/paraguay-residency-agency-prices-2026.csv';
 const prices = csv(`public/${file}`);

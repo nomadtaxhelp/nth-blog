@@ -37,8 +37,7 @@ for (const [slug, list] of Object.entries(guides)) {
   if (/^<[A-Z]\w+ ?\/>|^import /m.test(markdown)) failures.push(`${slug}.md: shows a component tag`);
   const around = plain(figures.reduce((page, figure) => page.replace(figure, ''), html));
   const listed = sitemap.split('<url>').find((entry) => entry.includes(`<loc>https://nomadtaxhelp.com/blog/posts/${slug}</loc>`)) ?? '';
-  // The sitemap (astro.config.mjs) gives one picture for each guide, so of two charts one is listed.
-  if (!list.some((name) => drawings[name] && listed.includes(`<image:loc>https://nomadtaxhelp.com${drawings[name].file}</image:loc>`))) failures.push(`${slug}: the sitemap does not list the drawing`);
+  if (!list.filter((_, i) => i % 2 === 0).every((name) => drawings[name] && listed.includes(`<image:loc>https://nomadtaxhelp.com${drawings[name].file}</image:loc>`))) failures.push(`${slug}: the sitemap does not list the drawing`);
   for (let i = 0; i < list.length; i += 2) {
     const [name, facts] = [list[i], list[i + 1]];
     const figure = figures.find((one) => one.includes(`data-guide-visual="${name}"`));
