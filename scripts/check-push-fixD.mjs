@@ -38,7 +38,7 @@ const has = {
 };
 const gone = {
   [company]: ['so about 17.2% in all', 'not for foreign invoices'],
-  'paraguay-residency-us-llc': ['so send a new one'],
+  'paraguay-residency-us-llc': ['so send a new one', 'Residency: OECD-aligned'],
   'bank-tax-residency-self-certification-paraguay': ['may be able to rely on a treaty tie-breaker'],
   'foreign-owned-us-llc-first-year-filings': ['line 7b', 'by phone, fax or post'],
   'european-nomad-tax-playbook': ['Support your case if a treaty tie-breaker applies'],
@@ -46,6 +46,52 @@ const gone = {
 for (const [slug, lines] of Object.entries(has)) for (const line of lines) check(page(slug).includes(line), `${slug}: "${line}" is missing`);
 for (const [slug, lines] of Object.entries(gone)) for (const line of lines) check(!page(slug).includes(line), `${slug}: the old line "${line}" is back`);
 check(raw(company).includes('id="who-can-use-the-simplified-scheme"'), `${company}: the heading other guides link to has moved`);
+
+// 3. The added sections. The Paraguay salary estimate and the freelancer table are worked out again from their inputs.
+const pay = 'remote-worker-take-home-pay-by-country';
+const rate = 6240;
+const irp = (base) => 0.08 * Math.min(base, 50e6) + 0.09 * Math.max(0, Math.min(base, 150e6) - 50e6) + 0.1 * Math.max(0, base - 150e6);
+const gross = 100000 * rate;
+const month = gross / 13;
+const kept = (ipsOnThirteenth) => {
+  const ips = 0.09 * month * (ipsOnThirteenth ? 13 : 12);
+  return (gross - ips - irp(12 * month - ips)) / rate;
+};
+const ten = (n) => usd(Math.round(n / 10) * 10);
+check(page(pay).includes(`US$${ten(kept(true))} to US$${ten(kept(false))}`), `${pay}: the Paraguay estimate should be US$${ten(kept(true))} to US$${ten(kept(false))}`);
+check(page(pay).includes(`About US$${ten(irp(gross) / rate)} before deductions`), `${pay}: the figure for freelance work in Paraguay should be US$${ten(irp(gross) / rate)}`);
+const euros = 100000 * 0.92584;
+const cyprus = (0.2 * 10000 + 0.25 * 10000 + 0.3 * 30000 + 0.35 * (euros - 72000)) / 0.92584;
+check(page(pay).includes(`About US$${ten(cyprus)}`), `${pay}: the Cyprus freelancer figure should be US$${ten(cyprus)}`);
+check(!page(pay).includes('None noted'), `${pay}: the empty regime rows are back`);
+const form = 'foreign-owned-us-llc-first-year-filings';
+check(page(form).includes(`$${usd(2000 + 500)}. That is $2,000 plus $500`), `${form}: lines 1f and 1h do not add up`);
+
+const added = {
+  [company]: ['How do you open an EAS, in order?', 'What happens after day three?', 'What if you already have a company?'],
+  'paraguay-residency-us-llc': ['Which state should the LLC be in?', 'Form 1065'],
+  'where-is-your-company-taxed-while-you-travel': ['Estonian OÜ', 'Hong Kong Ltd', 'UAE company', 'Cyprus Ltd', 'Bulgarian EOOD', 'Every company still has to have at least one place of management', 'What if it has already happened?'],
+  'bank-tax-residency-self-certification-paraguay': ["What happens if you don't answer the bank?"],
+  'dual-tax-residency-tie-breaker': ['Lena', 'Omar', 'three years to ask'],
+  [form]: ['How do you fill in Form 5472, line by line?', 'What if you missed the deadline?', 'What if the LLC is in another state?', 'What about year two, a quiet year, or closing the LLC?'],
+  'digital-nomad-taxes': ['Forgetting inheritance tax'],
+  'can-digital-nomads-be-tax-resident-nowhere': ['Which countries keep hold of you after you leave?', 'The year you move and the next three', "What should you do if you're in this position now?"],
+  'european-nomad-tax-playbook': ['When in the year should you leave?', "Is Paraguay on Spain's tax haven list?", 'If you have a UK pension'],
+};
+const anchors = {
+  [form]: 'what-if-you-missed-the-deadline',
+  [pay]: 'where-would-paraguay-come',
+  'paraguay-residency-us-llc': 'which-state-should-the-llc-be-in',
+};
+// After the independent check: Delaware's fee schedule of August 2026, and the "own name or LLC" answer limited to services.
+for (const slug of [company, 'paraguay-residency-us-llc', form]) {
+  check(page(slug).includes('$110') && !/\$90 (?:to|\$)/.test(page(slug)), `${slug}: Delaware's formation fee is $110 since August 2026`);
+  check(!raw(slug).includes('Aug09feesch'), `${slug}: links Delaware's 2009 fee schedule`);
+}
+check(page('paraguay-residency-us-llc').includes('If you sell your own services, an LLC and your own name come out the same') && !page('paraguay-residency-us-llc').includes('On Paraguayan tax it makes no difference'), 'paraguay-residency-us-llc: the company answer must be limited to services');
+check(page(company).includes(`PYG ${(1200 * 3044000 / 1e9).toFixed(2)} billion`), `${company}: the capital threshold does not match the July 2026 minimum wage`);
+for (const [slug, lines] of Object.entries(added)) for (const line of lines) check(page(slug).includes(line), `${slug}: the added section "${line}" is missing`);
+for (const [slug, id] of Object.entries(anchors)) check(raw(slug).includes(`id="${id}"`), `${slug}: the heading #${id} that another line links to is missing`);
 
 if (failures.length) { console.error(`check-push-fixD: ${failures.length} problem(s)\n- ${failures.join('\n- ')}`); process.exit(1); }
 console.log('check-push-fixD: ok');

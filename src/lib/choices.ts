@@ -22,6 +22,7 @@ const masterclassFirst = new Set([
   'digital-nomad-taxes', 'dual-tax-residency-tie-breaker', 'european-nomad-tax-playbook', 'foreign-owned-us-llc-first-year-filings',
   'leaving-the-netherlands-tax-residency', 'leaving-the-uk-tax-checklist', 'paraguay-crypto-tax-residency', 'paraguay-foreign-income-tax',
   'paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'portugal-nhr-replacement-2026',
+  'paraguay-vs-andorra-tax-residency', 'paraguay-vs-malta-tax-residency', 'paraguay-vs-portugal-tax-residency',
   'remote-worker-take-home-pay-by-country', 'uk-split-year-treatment-when-leaving', 'uk-statutory-residence-test', 'where-is-your-company-taxed-while-you-travel',
 ]);
 
@@ -44,6 +45,7 @@ const storyFor: Record<string, keyof typeof stories> = {
   'european-nomad-tax-playbook': 'steve',
   'paraguay-residency-requirements': 'steve',
   'paraguay-residency-uk-documents': 'steve',
+  'paraguay-vs-portugal-tax-residency': 'steve',
   'portugal-nhr-replacement-2026': 'steve',
   'paraguay-digital-nomad-visa': 'luka',
   'paraguay-residency-client-timelines': 'luka',
