@@ -78,7 +78,7 @@ In 2024 Venezuela and the Netherlands were both behind the United States and Rus
 - From the cédula, after 6 to 10 months: Itaú's digital account, with a selfie. Guaraníes only, up to three minimum salaries a month.
 - From the RUC and some months of returns: a full local account, on your own returns. From the self-employed, Basa takes three VAT returns and the latest income tax payment as proof of income.
 
-If you have foreign income and none of Basa's local proofs, the account abroad may have to carry you until the cédula, 6 to 10 months after you file. The months are what we plan on.`,
+If you have foreign income and none of Basa's local proofs, the account abroad may have to carry you until the cédula, 6 to 10 months after you file. The months are what we normally plan on.`,
   PoliceCertificateClock: `**Diagram: when to order the police certificate, an example from Ireland**
 
 - 26 April to mid-May, three weeks: you order the Garda certificate.
