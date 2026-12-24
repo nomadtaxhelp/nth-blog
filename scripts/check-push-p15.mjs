@@ -34,15 +34,19 @@ has(living, `£${(241.3 * 1.025 ** 10).toFixed(2)}`);
 has(living, `£${(241.3 * 1.025 ** 20).toFixed(2)}`);
 
 // The do-it-yourself total is the sum of its lines, to the nearest ten pounds.
-const fixed = 12.5 + 70 + (2 * 45 + 6) + 22 + 368 + 29 + 1 + 40;
+const fixed = 12.5 + 70 + (2 * 45 + 6) + 22 + 368 + 29 + 29 + 1 + 40; // 368 + 29 + 29: permit, visa waiver, residence certificate
 has(residency, `About £${Math.round((fixed + 55 + 75) / 10) * 10} to £${Math.round((fixed + 118 + 129) / 10) * 10}`);
 
-// The residence visa: the official pages disagree, so neither answer is given as a fact, and both are linked.
-check(/our team confirms what applies at the time/i.test(words[residency]), `${residency}: does not say that our team confirms the visa point`);
-for (const link of ['migraciones.gov.py/informacion-sobre-visas', 'comunicado-sobre-requerimiento-de-visas']) check(html[residency].includes(link), `${residency}: no link to ${link}`);
+// The residence visa: none needed, the waiver and its fee are named, and both sources are linked, on all three pages.
+check(2926925 + 2 * 234154 === 3395233, 'the three official fees do not make the list\'s own total');
+has(residency, 'PYG 3,395,233');
+for (const slug of slugs) {
+  for (const part of ['needs none to apply for residence: you fly in, keep your entry stamp and file in person', 'Resolution DNM 704/2023', 'PYG 234,154']) has(slug, part);
+  for (const link of ['Resolucion_DNM_Ndeg704.pdf', 'migraciones.gov.py/aranceles-migratorios']) check(html[slug].includes(link), `${slug}: no link to ${link}`);
+  check(!/pages (disagree|don't agree)|our team confirms|visa question|£770|£890/i.test(words[slug]), `${slug}: the old visa wording or total is back`);
+}
 
 // Points the fact check of 24 December 2026 corrected.
-check(/number 211, was a temporary measure/.test(words[residency]) && /no end date/.test(words[residency]), `${residency}: Resolutions 210 and 211 are mixed up again`);
 for (const country of ['Bolivia', 'Brazil', 'Colombia', 'Guyana', 'Peru']) check(words[residency].match(/health ministry asks[^.]*\./)?.[0].includes(country), `${residency}: the yellow fever list lacks ${country}`);
 for (const part of ['form R43', 'February 2013', 'check any residency requirements']) has(living, part);
 check(!/no British quarter|You are allowed to keep your account/.test(words[living]), `${living}: an overstated claim is back`);
