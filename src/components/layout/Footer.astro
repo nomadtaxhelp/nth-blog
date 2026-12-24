@@ -4,11 +4,19 @@ const offers = choices(Astro.url.pathname);
 const currentYear = new Date().getFullYear();
 const servicePages = [
   { href: '/services', label: 'Paraguay residency services' },
-  { href: '/reviews', label: 'Client reviews' },
   { href: '/paraguay-residency-for-digital-nomads', label: 'For digital nomads' },
   { href: '/paraguay-residency-for-founders', label: 'For founders' },
   { href: '/country-guides', label: 'Country guides' },
   { href: '/paraguay-faqs', label: 'Paraguay residency FAQs' },
+];
+const companyPages = [
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/guarantee', label: 'Our 120% guarantee' },
+  { href: '/reviews', label: 'Client reviews' },
+  { href: '/is-nomad-tax-help-legit', label: 'Is Nomad Tax Help legit?' },
+  { href: '/felix-yanez-bowker', label: 'Felix Yanez-Bowker' },
+  { href: '/questions', label: 'Questions and answers' },
+  { href: '/paraguay-residency-masterclass', label: 'Paraguay residency masterclass' },
 ];
 ---
 
@@ -28,7 +36,7 @@ const servicePages = [
 
 <!-- Footer -->
 <footer class="bg-teal-deep border-t border-cream-100/10 text-cream-soft/70 py-10 px-5">
-  <div class="max-w-[1200px] mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+  <div class="max-w-[1200px] mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
     <!-- Brand -->
     <div>
       <img src="/blog/brand/nth-oneline-cream.svg" alt="Nomad Tax Help" width="230" height="30" class="mb-5" />
@@ -42,6 +50,16 @@ const servicePages = [
       <p class="font-heading font-semibold text-cream-100 text-sm mb-3 uppercase tracking-wider">Paraguay residency</p>
       <nav class="flex flex-col" aria-label="Paraguay residency">
         {servicePages.map(({ href, label }) => (
+          <a href={href} class="py-2 text-sm text-cream-soft/80 hover:text-amber-600 no-underline transition-colors duration-200">{label}</a>
+        ))}
+      </nav>
+    </div>
+
+    <!-- Company pages on the main site -->
+    <div>
+      <p class="font-heading font-semibold text-cream-100 text-sm mb-3 uppercase tracking-wider">About us</p>
+      <nav class="flex flex-col" aria-label="About Nomad Tax Help">
+        {companyPages.map(({ href, label }) => (
           <a href={href} class="py-2 text-sm text-cream-soft/80 hover:text-amber-600 no-underline transition-colors duration-200">{label}</a>
         ))}
       </nav>
