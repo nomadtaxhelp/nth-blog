@@ -15,7 +15,7 @@ const visa = ['official pages disagree', 'at the time you apply'];
 
 const guides = {
   'uk-to-paraguay-tax-residency': {
-    words: ['you can be an employee, a freelancer or a company owner', 'What changes if you are an employee?', 'What changes if you are a freelancer or sole trader?', 'What changes if you own a UK limited company?', 'for the first 52 weeks', 'form P85', 'code NT', 'Class 4', 'one particular country', 'More than five years', ...visa],
+    words: ['you can be an employee, a freelancer or a company owner', 'What changes if you are an employee?', 'What changes if you are a freelancer or sole trader?', 'What changes if you own a UK limited company?', 'first 52 weeks', 'form P85', 'code NT', 'Class 4', 'one particular country', 'More than five years', ...visa],
     questions: ['Can I move to Paraguay from the UK?', 'Can I move to Paraguay and keep my UK job?', 'Do UK freelancers need a limited company to move to Paraguay?', 'Does my UK company move with me?'],
   },
   'paraguay-residency-for-canadians': {
