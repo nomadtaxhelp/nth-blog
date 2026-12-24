@@ -57,10 +57,12 @@ has(uk, `About £${n(cyprus(50000))}`);
 has(uk, `about £${n(cyprus(100000))} in income tax`);
 has(uk, `About £${n(panama(50000))}`);
 has(uk, `About £${n(paraguay(50000))}, plus VAT`);
-has(uk, `At most £${n(back((euros(50000) - 24000) * 0.1))}`);
-has(uk, `about £${n(back(600000 + 47500) / 1000)},000 or more`);
+const andorra = (p) => { const due = (euros(p) - 24000) * 0.1; return back(due - Math.min(due / 2, 800)); }; // half the tax off, €800 at most
+has(uk, `About £${n(andorra(50000))}, before social contributions`);
+has(uk, `about £${n(back(1000000) / 1000)},000 to place there`);
 has(uk, `or £${n((740 / rate.AED) * rate.GBP)}`);
 check((50000 / rate.GBP) * rate.GEL < 500000 && (100000 / rate.GBP) * rate.AED < 1e6, `${uk}: Georgia's or the UAE's turnover line no longer fits the examples`);
+check(/counts a resident's fees from clients abroad as Georgian/.test(words[uk]), `${uk}: Georgia's row no longer says that foreign clients count as Georgian income`);
 check(/Paraguay No No No/.test(words[uk]), `${uk}: the pension table no longer says that Paraguay has no treaty, no increase and no S1`);
 
 for (const slug of [latin, uk]) {
