@@ -96,7 +96,7 @@ for (const [slug, name, title] of [['paraguay-residency-in-numbers', 'permits', 
 
 // 6. The ID card guide sends people for the stamps before the Register of Foreigners, as its drawing does.
 const cedula = text(page('paraguay-cedula-for-foreigners'));
-check(/Two stamping offices\.[\s\S]*Register of Foreigners , in the basement[\s\S]*stamps first is the safer order/.test(cedula), 'ID card guide: the order of the stamps and the Register of Foreigners differs from the drawing');
+check(/Two stamping offices\.[\s\S]*Register of Foreigners , in the basement[\s\S]*we put the stamps first/.test(cedula), 'ID card guide: the order of the stamps and the Register of Foreigners differs from the drawing');
 
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
 console.log(`PASS: two charts, three drawings and ${prices.length} prices from ${agencies} agencies agree with their guides`);

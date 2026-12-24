@@ -62,7 +62,7 @@ The first six months of 2026 already passed the whole of 2024. These are permits
 - Russia: 416, then 509 (+22%)
 - France: not in the top ten in 2024, then 472
 
-Brazil (23,526 in 2025) and Argentina (4,366) are left out, because beside their bars you could not compare the others. Source: Migraciones, collected by Nomad Tax Help. We calculated the percentages.`,
+In 2024 Venezuela and the Netherlands were both behind the United States and Russia, and in 2025 both passed them. Brazil (23,526 in 2025) and Argentina (4,366) are left out, because beside their bars you could not compare the others. Source: Migraciones, collected by Nomad Tax Help. We calculated the percentages.`,
   CedulaPapers: `**Diagram: what you collect for the ID card, and what each paper needs first**
 
 1. Migraciones, once your residence is granted: the residence card and the residence certificate.
@@ -74,16 +74,16 @@ Brazil (23,526 in 2025) and Argentina (4,366) are left out, because beside their
   BankStages: `**Diagram: which accounts open up as your papers arrive**
 
 - From the day you file, with only a receipt: accounts abroad that take your passport. Give your real address.
-- From the residence card, after 2 to 4 months: Banco Basa, by its list for foreigners, with your passport, the residence card and proof of income.
+- From the residence card, after 2 to 4 months: Banco Basa, by its list for foreigners, with your passport and residence card, both certified, and proof of income. Its list of proofs is written for local work.
 - From the cédula, after 6 to 10 months: Itaú's digital account, with a selfie. Guaraníes only, up to three minimum salaries a month.
-- From the RUC and some months of returns: a full local account, if you are self-employed. Basa asks for three VAT returns and your latest income tax payment.
+- From the RUC and some months of returns: a full local account, on your own returns. From the self-employed, Basa takes three VAT returns and the latest income tax payment as proof of income.
 
-The months are what we plan on, counted from the day you file.`,
+If you have foreign income and none of Basa's local proofs, the account abroad may have to carry you until the cédula, 6 to 10 months after you file. The months are what we plan on.`,
   PoliceCertificateClock: `**Diagram: when to order the police certificate, an example from Ireland**
 
 - 26 April to mid-May, three weeks: you order the Garda certificate.
 - Mid-May to the end of May, two weeks: the apostille, with the post.
 - The first week of June: a week in hand, in case something slips.
 - 7 June: you file in Paraguay.
-- Mid-May to mid-November, six months: the certificate is valid. The six months start on the date of issue, so the apostille and the post use up the first weeks of them.`,
+- Mid-May to mid-November, six months: the certificate is valid. The six months start on the date of issue, so the apostille and the post use up the first weeks of them. With these dates more than five months are left when you file.`,
 };

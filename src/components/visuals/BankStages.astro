@@ -9,9 +9,9 @@ const stages = [
 ];
 const accounts = [
   { name: 'Accounts abroad that take your passport', needs: 'Give your real address. The provider still checks you.', from: 0 },
-  { name: 'Banco Basa, by its list for foreigners', needs: 'Passport, residence card and proof of income.', from: 1 },
+  { name: 'Banco Basa, by its list for foreigners', needs: 'Passport and residence card, both certified, and proof of income. Its list of proofs is written for local work.', from: 1 },
   { name: 'Itaú’s digital account', needs: 'Cédula and a selfie. Guaraníes only, up to three minimum salaries a month.', from: 2 },
-  { name: 'A full local account, if you are self-employed', needs: 'Basa asks for three VAT returns and your latest income tax payment.', from: 3 },
+  { name: 'A full local account, on your own returns', needs: 'From the self-employed, Basa takes three VAT returns and the latest income tax payment as proof of income.', from: 3 },
 ];
 ---
 <GuideFigure name="accounts" title="Which accounts open up as your papers arrive">
@@ -27,5 +27,5 @@ const accounts = [
       </li>
     ))}
   </ul>
-  <Fragment slot="caption">The months are what we plan on, counted from the day you file. In the first months nothing in Paraguay is certain to open, so the account abroad has to carry you. Not to scale.</Fragment>
+  <Fragment slot="caption">If you have foreign income and none of Basa's local proofs, the account abroad may have to carry you until the cédula, 6 to 10 months after you file. The months are what we plan on, and the drawing is not to scale.</Fragment>
 </GuideFigure>
