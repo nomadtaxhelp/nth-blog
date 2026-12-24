@@ -7,7 +7,7 @@ updatedDate: "2026-12-24"
 author: "nth"
 category: "tax-residency"
 tags: ["tax-residency", "digital-nomads", "us-llc", "uk", "europe"]
-readingTime: 18
+readingTime: 22
 answerCapsule: "Your company is usually taxed in the country where it was registered, and moving yourself abroad does not move it. A second country can also tax it if you really run the company from there, or work from one place there for long enough. A US LLC with one foreign owner is different: by default the US looks through it to you."
 faqItems:
   - question: "If I leave the UK, does my Ltd stop paying UK Corporation Tax?"
@@ -23,6 +23,20 @@ faqItems:
   - question: "Is a US LLC tax-free if I am never in the United States?"
     answer: "Not automatically. With one owner and no election, the US taxes the owner rather than the LLC, and generally looks at whether there is a US business and where the work is done. The country where you live or work can still tax the profit, and the LLC can still owe a US information return."
 sources:
+  - name: "German finance ministry, 5 February 2024: place of management, AEAO to section 10, numbers 7 and 8 (in German, checked 24 December 2026)"
+    url: "https://www.steuerschroeder.de/blog/wp-content/uploads/2024/02/2024-02-05-aenderung-des-anwendungserlasses-zur-abgabenordnung-AEAO.pdf"
+  - name: "German Foreign Tax Act, section 7: controlled foreign companies (in German, checked 24 December 2026)"
+    url: "https://www.gesetze-im-internet.de/astg/__7.html"
+  - name: "PwC tax summaries: United Arab Emirates, corporate tax (checked 24 December 2026)"
+    url: "https://taxsummaries.pwc.com/united-arab-emirates/corporate/taxes-on-corporate-income"
+  - name: "PwC tax summaries: Cyprus, corporate residence and tax (checked 24 December 2026)"
+    url: "https://taxsummaries.pwc.com/cyprus/corporate/corporate-residence"
+  - name: "PwC tax summaries: Bulgaria, corporate residence (checked 24 December 2026)"
+    url: "https://taxsummaries.pwc.com/bulgaria/corporate/corporate-residence"
+  - name: "Estonian Tax and Customs Board: company tax at 22/78 (checked 24 December 2026)"
+    url: "https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes"
+  - name: "Hong Kong Inland Revenue Department: profits tax (checked 24 December 2026)"
+    url: "https://www.ird.gov.hk/eng/tax/bus_pft.htm"
   - name: "HMRC INTM120030: company residence, overview"
     url: "https://www.gov.uk/hmrc-internal-manuals/international-manual/intm120030"
   - name: "HMRC INTM120060: central management and control"
@@ -125,7 +139,7 @@ draft: false
 
 Your company is usually taxed in the country where it was registered, and moving yourself abroad does not move it. A second country can also tax it if you really run the company from there, or if you work from one place there for long enough to give the company a taxable base.
 
-So a founder who changes country every few weeks normally keeps one company tax home, the place of registration. The risk grows when you settle somewhere for months. This guide is for founders who are not US citizens or green card holders and who own a company in the UK, the Netherlands, Germany, Spain, Canada, Australia, Ireland or South Africa, or a US LLC.
+So a founder who changes country every few weeks normally keeps one company tax home, the place of registration. The risk grows when you settle somewhere for months. This guide is for founders who are not US citizens or green card holders and who own a company in the UK, the Netherlands, Germany, Spain, Canada, Australia, Ireland or South Africa, or a US LLC. If yours is Estonian, Cypriot, Bulgarian, from Hong Kong or from the UAE, it is in the first table too.
 
 ## Where is each type of company taxed?
 
@@ -139,19 +153,44 @@ So a founder who changes country every few weeks normally keeps one company tax 
 | Australian Pty Ltd | **Taxed at home because** it was incorporated in Australia<br/>**If you run it from abroad:** It stays Australian resident, and it needs a director who lives in Australia |
 | Irish limited company | **Taxed at home because** it was incorporated in Ireland<br/>**If you run it from abroad:** It stays Irish resident unless a treaty gives it to the other country, and it needs a director in the European Economic Area or a bond |
 | South African company | **Taxed at home because** it was formed there, or is managed there<br/>**If you run it from abroad:** It stays South African resident unless a treaty gives it to the other country |
+| Estonian OÜ | **Taxed at home because** it was registered in Estonia<br/>**If you run it from abroad:** Estonia still charges [22% when profit is paid out](https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes), and nothing while you keep it in. E-residency doesn't stop another country from claiming it |
+| Hong Kong Ltd | **Taxed at home** only on [profits that arise in Hong Kong](https://www.ird.gov.hk/eng/tax/bus_pft.htm)<br/>**If you run it from abroad:** The country you run it from can still tax the profit that Hong Kong leaves out |
+| UAE company, free zone or mainland | **Taxed at home because** it was formed there. [0% up to AED 375,000 of profit and 9% above](https://taxsummaries.pwc.com/united-arab-emirates/corporate/taxes-on-corporate-income), with 0% on some free-zone income<br/>**If you run it from abroad:** It stays UAE resident, and can be managed from somewhere else in another country's eyes |
+| Cyprus Ltd | **Taxed at home because** it was formed there. Since 2026 that counts [unless a treaty says otherwise](https://taxsummaries.pwc.com/cyprus/corporate/corporate-residence), at 15%<br/>**If you run it from abroad:** It no longer drops out of Cyprus tax just because it is managed elsewhere |
+| Bulgarian EOOD | **Taxed at home because** it was [formed in Bulgaria](https://taxsummaries.pwc.com/bulgaria/corporate/corporate-residence), at 10%<br/>**If you run it from abroad:** It stays Bulgarian resident, subject to any treaty |
 | US LLC, one foreign owner | **In the US:** By default the US treats the profit as the owner's<br/>**If you run it from abroad:** The tax follows you, your work and any US business. The LLC may still have to file |
 
-In every row, the country where you actually run the company can make a claim of its own. That can mean two countries taxing the same company, which is what the next sections are about.
+In every row, the country where you actually run the company can make a claim of its own. This is about tax on profit. VAT is a separate question that usually depends on what you sell and where the customer is, and [the kind of income you have](/blog/posts/digital-nomad-taxes) matters too.
 
 ## How can a second country tax your company?
 
-There are two separate ways.
+There are two ways.
 
 **The country treats the company as its own resident.** Many countries look at where a company is really managed, as well as where it was registered. In a treaty, this is often called the place of effective management. The OECD describes it as the place where the key management and commercial decisions for the business as a whole [are in substance made](https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/01/updated-guidance-on-tax-treaties-and-the-impact-of-the-covid-19-pandemic_3f44f5d6/df42be07-en.pdf). If you are the only director, that is normally wherever you sit when you decide prices, contracts and hiring. A claim like this can cover the company's whole profit.
 
 **The company has a taxable base there.** The technical name is a permanent establishment: a fixed place through which the company does business. The company stays resident at home, and the second country taxes only the profit that belongs to the work done there.
 
 If two countries both call the company resident, look for a treaty between them. Some treaties give the company to the country of effective management. The [UK-Spain treaty](https://www.gov.uk/government/publications/spain-tax-treaties/synthesised-text-of-the-multilateral-instrument-and-the-2013-uk-spain-double-taxation-convention-in-force) does this in Article 4(3). Others, including the UK's treaty with the Netherlands, leave it to the two tax authorities [to agree](https://www.gov.uk/hmrc-internal-manuals/international-manual/intm120070). With no treaty, there is no tie-breaker, and both claims can stand. People have their own version of this, explained in our guide to [treaty tie-breaker rules](/blog/posts/dual-tax-residency-tie-breaker).
+
+### What if you move so often that no country is the obvious one?
+
+Don't assume that means no country can claim it. Germany's finance ministry has written down what its tax offices should do:
+
+- Decisions you take on business trips don't normally create a place of management, because you have no lasting place there.
+- Every company still has to have at least one place of management.
+- If the place you declare isn't believed, and no other can be found, the tax office is told to use **the managing director's home**, or the home of the shareholders.
+
+So for a founder who travels all year and still has a flat in Berlin, the flat can become the company's address for tax. Other countries word it differently, but the question is the same. It is the best argument we know for having one real base, and for giving up the old flat. [The ministry's text of 5 February 2024](https://www.steuerschroeder.de/blog/wp-content/uploads/2024/02/2024-02-05-aenderung-des-anwendungserlasses-zur-abgabenordnung-AEAO.pdf), in German, numbers 7 and 8 on section 10
+
+### Can your old country tax the company's profit through you?
+
+Yes, for as long as you are still tax resident there yourself. Several countries have rules that look through a foreign company to the person who controls it, even when the company has no office there and pays you nothing:
+
+- **Germany** can add the low-taxed passive profit of a foreign company to your own income if you hold more than half of it, alone or with people close to you. [Foreign Tax Act, section 7](https://www.gesetze-im-internet.de/astg/__7.html)
+- **Spain** has a similar rule for people who hold half or more of a foreign company that pays much less tax than it would in Spain. It is strictest when the company has no real people or premises of its own. [Income tax act, article 91](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764)
+- **The UK** can treat a foreign company's income as yours when you moved assets into it. [HMRC helpsheet HS262](https://www.gov.uk/government/publications/income-and-benefits-from-transfers-of-assets-abroad-and-income-from-non-resident-trusts-hs262-self-assessment-helpsheet/hs262-income-and-benefits-from-transfers-of-assets-abroad-and-income-from-non-resident-trusts-2026)
+
+Each rule has exceptions, often for a real business with people and premises. The order matters more than the company: end your own tax residence first, and only then count on what the company pays.
 
 ## Can you keep your UK Ltd and run it from abroad?
 
@@ -193,27 +232,54 @@ The same rule applies in all four countries: a company formed there is resident 
 
 ### Can you run your Canadian corporation from abroad?
 
-Yes. Canada treats a corporation [incorporated there after 26 April 1965](<https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/businesses-international-non-resident-taxes/residency-a-corporation.html>) as resident, wherever its owner lives. A federal corporation with fewer than four directors also needs [one who is a resident Canadian](<https://ised-isde.canada.ca/site/corporations-canada/en/business-corporations/directors-and-officers>), so if you are the only director, sort that out before you go. The provinces set their own rules, so check yours if you incorporated in one. The tax rate can change too. A Canadian-controlled private corporation pays [9% federal tax](<https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html>) on profit that gets the small business deduction, instead of 15%, and provincial tax comes on top of both. A corporation [controlled by a non-resident](<https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/type-corporation.html>) is not Canadian-controlled, so if you control it, alone or with others who also live abroad, it loses the 9% rate.
+Yes, but it can cost you the lower tax rate, and you may need a second director.
 
-Leaving also counts as [selling your shares at market value](<https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/leaving-canada-emigrants.html>), which people call departure tax. You can ask to pay it later, without interest, when you really sell, but you have to ask by 30 April of the year after you leave. If the federal tax on it is over C$16,500 (C$13,777.50 if you lived in Quebec), you must also [agree security](<https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/dispositions-property.html>) with the Canada Revenue Agency before that date. If everything you owned when you left was worth more than C$25,000, you also have to send in a list of it, Form T1161, and a late one costs C$25 a day, up to C$2,500. Once you live abroad, Canada generally keeps [25% of a dividend](<https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/ic76-12/applicable-rate-part-xiii-tax-on-amounts-paid-credited-persons-countries-which-canada-a-tax-convention.html>) unless a treaty lowers it, and Paraguay is not on its [list of treaties](<https://www.canada.ca/en/department-finance/programs/tax-policy/tax-treaties/in-force.html>).
+| Question | Canada |
+|---|---|
+| **Why it stays there** | It was [incorporated there after 26 April 1965](<https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/businesses-international-non-resident-taxes/residency-a-corporation.html>), wherever you live |
+| **Who must live there** | A federal company with fewer than four directors needs [one who is a resident Canadian](<https://ised-isde.canada.ca/site/corporations-canada/en/business-corporations/directors-and-officers>). If that's you, find somebody before you go. The provinces have their own rules |
+| **What the company pays** | A Canadian-controlled company pays [9% federal tax](<https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/corporation-tax-rates.html>) on profit that gets the small business deduction, instead of 15%. If you [control it from abroad](<https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/corporations/type-corporation.html>), alone or with others who live abroad, it loses the 9% rate. Provincial tax comes on top |
+| **What you pay the day you leave** | You are taxed as if you had [sold your shares at market value](<https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/leaving-canada-emigrants.html>), which people call departure tax. You can ask to pay it when you really sell, without interest |
+| **What is held back from your dividend** | [25%](<https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/ic76-12/applicable-rate-part-xiii-tax-on-amounts-paid-credited-persons-countries-which-canada-a-tax-convention.html>) unless a treaty lowers it. Paraguay is not on the [list of treaties](<https://www.canada.ca/en/department-finance/programs/tax-policy/tax-treaties/in-force.html>) |
+
+**Dates to know:** ask to delay the departure tax by 30 April of the year after you leave. If the federal part is over C$16,500 (C$13,777.50 if you lived in Quebec), you also have to [agree security](<https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/dispositions-property.html>) by then. If everything you owned was worth more than C$25,000, send in Form T1161, a list of it. A late one costs C$25 a day, up to C$2,500.
 
 ### Can you keep an Australian Pty Ltd if you leave Australia?
 
-Yes, but not as its only director. A company [incorporated in Australia](<https://www.legislation.gov.au/C1936A00027/latest/text>) is resident there by law, and a proprietary company needs at least one director who [normally lives in Australia](<https://www.asic.gov.au/for-business-and-companies/companies/company-building-blocks/company-officeholders-directors-and-secretaries>). If you are the only one, appoint somebody before you go, and choose with care, because a director has legal duties. The company’s public officer, the person who answers for its tax, must live there too.
+Yes, but not as its only director.
 
-When you stop being resident, Australian law treats you as if you had sold most of what you own at market value, and that includes shares in your own company. You can [choose to leave that gain out](<https://www.legislation.gov.au/C2004A05138/latest/text>), and then the shares stay inside Australian capital gains tax until you sell them or come back. The choice covers everything you own that the rule applies to, not only the shares. For a resident of Paraguay, [30% is withheld](<https://www.legislation.gov.au/F2017L01227/latest/text>) from a dividend, but not from the part that is [franked](<https://www.legislation.gov.au/C1936A00027/latest/text>), meaning the company has already paid Australian tax on that profit. Paraguay is not on [Australia's treaty list](<https://treasury.gov.au/tax-treaties/income-tax-treaties>).
+| Question | Australia |
+|---|---|
+| **Why it stays there** | A company [incorporated in Australia](<https://www.legislation.gov.au/C1936A00027/latest/text>) is resident there by law |
+| **Who must live there** | At least one director who [normally lives in Australia](<https://www.asic.gov.au/for-business-and-companies/companies/company-building-blocks/company-officeholders-directors-and-secretaries>), and the public officer, who answers for the company's tax. Choose with care, because a director has legal duties |
+| **What you pay the day you leave** | You are treated as having sold most of what you own at market value, your own company's shares included. You can [choose to leave that gain out](<https://www.legislation.gov.au/C2004A05138/latest/text>), and then the shares stay inside Australian capital gains tax until you sell or come back. The choice covers everything the rule applies to, not only the shares |
+| **What is held back from your dividend** | [30%](<https://www.legislation.gov.au/F2017L01227/latest/text>) for a resident of Paraguay, but nothing on the part that is [franked](<https://www.legislation.gov.au/C1936A00027/latest/text>), meaning the company has already paid Australian tax on it. Paraguay is not on [Australia's treaty list](<https://treasury.gov.au/tax-treaties/income-tax-treaties>) |
 
 ### Can you run an Irish limited company from outside Europe?
 
-Yes, if you deal with the director rule. Revenue treats a company [incorporated in Ireland](<https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/company-residency-rules.aspx>) as resident, unless a tax treaty places it in another country, and its trading profit is taxed at [12.5%](<https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/basis-of-charge.aspx>). At least one director must [live in the European Economic Area](<https://cro.ie/registration/company/incidental-obligations/company-officers/>). If nobody does, the company needs a €25,000 bond, or a certificate showing that it has a real and lasting link with business in Ireland.
+Yes, if you deal with the director rule.
 
-You do not leave Irish tax all at once either. After three years as a resident you stay ["ordinarily resident"](<https://www.revenue.ie/en/jobs-and-pensions/tax-residence/ordinarily-resident-tax-purposes.aspx>) for three more tax years. If you are also domiciled in Ireland, you go on paying Irish tax in those years on your gains and on investment income from abroad once it passes €3,810 a year, though not on a job or trade carried out entirely outside Ireland. Pay for being a director of your Irish company is different: Ireland [taxes it wherever you live and work](<https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-01.pdf>), and Paraguay has no treaty with Ireland that could change that. Dividends lose [25%](<https://www.revenue.ie/en/companies-and-charities/dividend-withholding-tax/index.aspx>), and the [exemption](<https://www.revenue.ie/en/companies-and-charities/dividend-withholding-tax/exemptions-for-non-residents.aspx>) is for people who are tax resident in an EU, EEA or treaty country and no longer ordinarily resident in Ireland. Paraguay is [not a treaty country](<https://www.revenue.ie/en/tax-professionals/tax-agreements/rates/index.aspx>). If you were domiciled in Ireland, sell 5% or more of a company, or shares worth more than €500,000, while you are away and come back within five years, Ireland [can tax that gain](<https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-02/02-03-02.pdf>).
+| Question | Ireland |
+|---|---|
+| **Why it stays there** | It was [incorporated in Ireland](<https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/company-residency-rules.aspx>), unless a tax treaty places it somewhere else |
+| **Who must live there** | At least one director must [live in the European Economic Area](<https://cro.ie/registration/company/incidental-obligations/company-officers/>). If nobody does, the company needs a €25,000 bond, or a certificate that it has a real and lasting link with business in Ireland |
+| **What the company pays** | [12.5%](<https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/basis-of-charge.aspx>) on trading profit |
+| **What you pay after you leave** | After three years as a resident you stay ["ordinarily resident"](<https://www.revenue.ie/en/jobs-and-pensions/tax-residence/ordinarily-resident-tax-purposes.aspx>) for three more tax years. If you are also domiciled in Ireland, you go on paying Irish tax on gains, and on foreign investment income once it passes €3,810 a year, though not on work done entirely abroad |
+| **What is held back from what it pays you** | [25%](<https://www.revenue.ie/en/companies-and-charities/dividend-withholding-tax/index.aspx>) of a dividend. The [exemption](<https://www.revenue.ie/en/companies-and-charities/dividend-withholding-tax/exemptions-for-non-residents.aspx>) is for residents of an EU, EEA or treaty country, and Paraguay is [not one](<https://www.revenue.ie/en/tax-professionals/tax-agreements/rates/index.aspx>). Pay for being a director is [taxed in Ireland wherever you live and work](<https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-42/42-04-01.pdf>) |
+
+**If you come back within five years:** Ireland [can tax the gain](<https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-02/02-03-02.pdf>) you made while away if you were domiciled there and sold 5% or more of a company, or shares worth more than €500,000.
 
 ### What happens to a South African company when you move away?
 
-It stays South African. A company is resident if it was [formed in South Africa](<https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IntR-IN-06-Resident-Place-of-effective-management-Companies.pdf>) or is effectively managed there, unless a treaty gives it to another country. The normal company rate is [27%](<https://www.sars.gov.za/tax-rates/income-tax/companies-trusts-and-small-business-corporations-sbc/>). A company that does business or has an office there must also have a [public officer who lives in South Africa](<https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-Gen09-Tax-Guide-for-Small-Businesses.pdf>), the person who answers to SARS for its tax. If that is you, the company has to appoint somebody else.
+It stays South African.
 
-For you, the day your tax residence ends counts as [a sale of everything you own in the world](<https://www.sars.gov.za/individuals/cease-to-be-an-sa-tax-resident-and-reinstatement-of-sa-tax-resident/>), except land and buildings in South Africa. That normally includes your shares in the company. You also have to tell SARS that you have stopped being resident. Dividends are taxed at [20%](<https://www.sars.gov.za/types-of-tax/dividends-tax/>) unless a treaty gives a lower rate, and Paraguay is not on [the SARS list](<https://www.sars.gov.za/legal-counsel/international-treaties-agreements/double-taxation-agreements-protocols/dtas-and-protocols-rest-of-the-world/>).
+| Question | South Africa |
+|---|---|
+| **Why it stays there** | It was [formed in South Africa](<https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IntR-IN-06-Resident-Place-of-effective-management-Companies.pdf>) or is effectively managed there, unless a treaty gives it to another country |
+| **Who must live there** | A [public officer](<https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-Gen09-Tax-Guide-for-Small-Businesses.pdf>), the person who answers to SARS for its tax. If that is you, the company has to appoint somebody else |
+| **What the company pays** | [27%](<https://www.sars.gov.za/tax-rates/income-tax/companies-trusts-and-small-business-corporations-sbc/>), the normal company rate |
+| **What you pay the day you leave** | The day your tax residence ends counts as [a sale of everything you own in the world](<https://www.sars.gov.za/individuals/cease-to-be-an-sa-tax-resident-and-reinstatement-of-sa-tax-resident/>), except land and buildings in South Africa. That normally includes your shares. You also have to tell SARS that you have stopped being resident |
+| **What is held back from your dividend** | [20%](<https://www.sars.gov.za/types-of-tax/dividends-tax/>) unless a treaty lowers it. Paraguay is not on [the SARS list](<https://www.sars.gov.za/legal-counsel/international-treaties-agreements/double-taxation-agreements-protocols/dtas-and-protocols-rest-of-the-world/>) |
 
 **What we could not check.** We read these rules on 24 December 2026. The Australian Taxation Office's own pages would not open for us, so the Australian part rests on the law itself and on the company regulator, ASIC. We did not look at South Africa's exchange control rules, which are separate from tax. In all four countries, ask an adviser there before you leave, because most of these rules apply on the day you go.
 
@@ -254,6 +320,16 @@ The first row fits a year of short stays. It is hard to defend here, because May
 Bigger companies pay Spain more: 23% in 2026 with a turnover of €1 million to €10 million, and 25% above that. At 25% the second row would come to £8,280, because the UK credit stops at £4,560. For a small founder the bigger risk is a Spanish return that nobody filed, found years later, after the UK has been paid on the same profit.
 
 The £24,000 is simply eight twelfths of the profit. A real split follows the work done, the assets used and the risks taken, not the calendar. The example also leaves out Maya's own position, and [more than 183 days in Spain](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764) in a calendar year normally makes her Spanish tax resident too.
+
+## What if it has already happened?
+
+Say you have just read this, and last year you spent eight months in one flat and filed nothing there. It is better to raise it yourself than to wait for a letter.
+
+1. **Put the facts together first.** Dates in the country, the lease, what you did there, which contracts were signed there, and the company's profit for those months.
+2. **Ask a tax adviser in that country two things:** does this make a taxable base or a resident company here, and is there a way to register late with lower penalties?
+3. **Read the treaty** between that country and the company's home, if there is one. It can remove the claim or say who gives way.
+4. **Then claim the credit at home.** The company's own country may give credit for the foreign tax, as in Maya's second row. Time limits apply. In the UK a company normally has four years from the end of the accounting period. If the foreign tax is paid late, it has until a year after the end of the period in which it was paid. [UK law on credit claims](https://www.legislation.gov.uk/ukpga/2010/8/section/77)
+5. **Change the pattern for this year,** so that you don't repeat it.
 
 ## What if two co-founders live in two countries?
 
@@ -309,10 +385,9 @@ Do not assume that a Paraguayan company gets the 0% that you get on income earne
 
 ## What to do before your next long stay
 
-1. Find your company in the first table and note its home country.
-2. List every country where you expect to spend more than two or three months this year, or that you keep going back to.
-3. For each one, check for a treaty with your company's home country, and ask a local adviser two questions: could my company be resident here, and could it have a permanent establishment here?
-4. Decide how you will pay yourself before the first payment, not after it.
-5. Start the travel calendar and the decision log today.
+1. List every country where you expect to spend more than two or three months this year, or that you keep going back to.
+2. For each one, check for a treaty with your company's home country, and ask a local adviser two questions: could my company be resident here, and could it have a permanent establishment here?
+3. Decide how you will pay yourself before the first payment, not after it.
+4. Start the travel calendar and the decision log today.
 
 If you want to plan this alongside your own residency, see [what our done-for-you service includes](/services) and [how Paraguay residency works for founders](/paraguay-residency-for-founders). Have your company type, your travel plans for the next twelve months and the way you pay yourself ready. We do not take on US citizens or green-card holders.
