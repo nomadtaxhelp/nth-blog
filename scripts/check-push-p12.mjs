@@ -47,6 +47,23 @@ for (const [slug, figures] of Object.entries(pages)) {
     check(other && (!anchor || other.includes(`id="${anchor}"`)), `${slug}: links to ${target}${anchor ? `#${anchor}` : ''}, which does not exist`);
   }
 }
+// What the independent fact check of 24 Dec 2026 added or corrected.
+const wage = 1568.67; // Andorra's monthly minimum wage since July 2026
+for (const [slug, part] of [
+  ['paraguay-vs-portugal-tax-residency', '€920 a month in 2026 for the first adult'], ['paraguay-vs-portugal-tax-residency', 'generally exempts income from abroad'],
+  ['paraguay-vs-portugal-tax-residency', 'Five rules decide it'], ['paraguay-vs-portugal-tax-residency', 'Leaving counts as selling your crypto'],
+  ['paraguay-vs-portugal-tax-residency', 'repealed from 1 January 2024, with transitional protection'], ['paraguay-vs-portugal-tax-residency', 'once by more than 25%'],
+  ['paraguay-vs-malta-tax-residency', 'Does the nomad permit make you tax resident in Malta?'], ['paraguay-vs-malta-tax-residency', 'more than 183 days there in a calendar year'],
+  ['paraguay-vs-malta-tax-residency', `${eur(60000 + 37000 + 2000)} once`], ['paraguay-vs-malta-tax-residency', 'The first permit lasts one year'],
+  ['paraguay-vs-andorra-tax-residency', `${about(wage * 36)} a year (US$60,300)`], ['paraguay-vs-andorra-tax-residency', `about ${about(wage * 12)} more for each dependant`],
+  ['paraguay-vs-andorra-tax-residency', 'Andorran investment funds, count for 36 months at most'], ['paraguay-vs-andorra-tax-residency', '€1,000,000 plus €50,000 that you don\'t get back'],
+]) check(text(page(slug)).includes(part), `${slug}: "${part}" is missing`);
+check(!/Shares and funds count|There are two unknowns/.test(text(page('paraguay-vs-andorra-tax-residency'))), 'Andorra: a sentence that the fact check found wrong');
+for (const slug of Object.keys(pages)) {
+  const html = page(slug);
+  check(html.includes('/blog/posts/paraguay-tax-residency-guide'), `${slug}: no link to how Paraguay confirms tax residence`);
+  check(!/\b120 days/.test(text(html)), `${slug}: cites a day count for Paraguay`);
+}
 // The old Andorran price may only appear as the old price.
 check(/Before Now .*€600,000 invested/.test(text(page('paraguay-vs-andorra-tax-residency'))), 'Andorra: €600,000 is not marked as the old amount');
 
