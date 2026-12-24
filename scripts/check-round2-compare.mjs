@@ -25,10 +25,22 @@ for (const [id, figures, links] of [
 // Every named row of the refusal table says what has been paid by the time Paraguay decides.
 const refusals = section('what-happens-if-paraguay-refuses-you');
 const rows = [...refusals.matchAll(/<tr[\s\S]*?<\/tr>/g)].slice(1).map(([row]) => text(row).trim());
-check(rows.length === 16, `refusal table: ${rows.length} rows, not 16`);
+check(rows.length === 17, `refusal table: ${rows.length} rows, not 17`);
 for (const row of rows) check(/Paid by then:/.test(row) || row.startsWith('The others'), `refusal table: no payment line in "${row.slice(0, 40)}"`);
 check(/Paraguay Sovereign 100% of its service fee back if the refusal is its own error/.test(rows.join(' ')), "refusal table: Paraguay Sovereign's refund is missing");
-check(/Paraguay Resident It does not guarantee the decision.*?Paid by then: Half/.test(rows.join(' ')), "refusal table: Paraguay Resident's half on approval is missing");
+// Where a firm's own pages disagree, both answers stand (review of 24 Dec 2026).
+const row = (firm) => rows.find((words) => words.startsWith(`${firm} `)) ?? '';
+for (const [firm, ...parts] of [
+  ['Paraguay Resident', 'once the residency is granted', 'the day you file'],
+  ['Paraguay Sovereign', 'before your trip', 'after you arrive in Paraguay'],
+  ['Project Paraguay', 'does not cover decisions by the Paraguayan government'],
+  ['Paraguay Pathways', "doesn't say on which day you pay"],
+  ['Sweet Home Paraguay', 'generally not possible', 'Most services are paid in advance'],
+]) for (const part of parts) check(row(firm).includes(part), `refusal table: ${firm} does not say "${part}"`);
+const words = text(html);
+check(/Paraguay Residents Trips:.*?Bank accounts: Offered as a service ?, no price published/.test(words), 'Paraguay Residents: its bank account service is missing');
+check(/Paraguay Resident No page found 5\.0, without a count/.test(words), "Paraguay Resident: its Google score is missing");
+for (const wrong of [/half once (it|the residency) is granted/i, /cheap quote/i, /It started from US companies/, /pay once you are (there|in Asunción)/]) check(!wrong.test(words), `the article still says ${wrong}`);
 // No payment split of our own.
 check(/Nomad Tax Help .*?Paid by then: What your written proposal says\./.test(rows.join(' ')), 'refusal table: our own payment line changed');
 
