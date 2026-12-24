@@ -71,6 +71,11 @@ for (const slug of ['moving-from-australia-to-paraguay', 'paraguay-residency-for
   links.forEach((href, i) => { const [, page] = href.match(/^https:\/\/web\.archive\.org\/web\/\d+\/(.+)$/) ?? []; if (page) fail(links[i - 1] === page, `${slug}: only an archive copy for ${page.slice(0, 90)}`); });
 }
 
+// The statistics page: the warnings come right after the main figures, and writers can see how to quote it and what changed.
+const numbers = text(read('paraguay-residency-in-numbers').match(/<article[\s\S]*<\/article>/)?.[0] ?? read('paraguay-residency-in-numbers'));
+const order = ['Which nationalities get Paraguay residency?', 'Where do the official figures disagree?', 'What do the press reports add?', 'How are these figures counted?', 'For writers: how to quote these figures', 'Change log'].map((heading) => numbers.lastIndexOf(heading));
+fail(order.every((at, i) => at > 0 && (!i || at > order[i - 1])), `paraguay-residency-in-numbers: the sections are out of order (${order})`);
+
 const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {
