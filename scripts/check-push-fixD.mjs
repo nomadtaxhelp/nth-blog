@@ -38,7 +38,7 @@ const has = {
 };
 const gone = {
   [company]: ['so about 17.2% in all', 'not for foreign invoices'],
-  'paraguay-residency-us-llc': ['so send a new one'],
+  'paraguay-residency-us-llc': ['so send a new one', 'Residency: OECD-aligned'],
   'bank-tax-residency-self-certification-paraguay': ['may be able to rely on a treaty tie-breaker'],
   'foreign-owned-us-llc-first-year-filings': ['line 7b', 'by phone, fax or post'],
   'european-nomad-tax-playbook': ['Support your case if a treaty tie-breaker applies'],
