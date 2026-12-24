@@ -57,7 +57,7 @@ for (const [what, sum] of [['without', residence + certificate + cedula], ['with
 check(read('src/content/posts/paraguay-residency-without-investment.mdx').includes(money(2 * (residence + certificate + cedula) + waiver)), 'without investment: the total with the waiver fee does not add up');
 for (const post of posts) {
   const text = JSON.stringify(post.faqItems ?? '') + (post.answerCapsule ?? '') + post.body;
-  if (/first[- ]year official cost|budget US\$850|costs about US\$850|cost to start/i.test(text) && post.slug !== 'moving-from-spain-to-paraguay')
+  if (/first[- ]year official cost|budget US\$850|costs about US\$850|cost to start/i.test(text) && post.slug !== 'moving-from-spain-to-paraguay') // the visa table calls the visa free for Spanish passports
     check(/visa[- ]waiver fee|visa waiver/i.test(text), `${post.slug} states what a first application costs and never names the visa-waiver fee`);
 }
 
