@@ -12,7 +12,7 @@ export const felix = {
   description:
     'Felix helps digital nomads and remote entrepreneurs build legal, low-tax setups via Paraguay tax residency and US LLC formation.',
   image: 'https://nomadtaxhelp.com/blog/images/felix.png',
-  url: 'https://nomadtaxhelp.com/blog/about',
+  url: 'https://nomadtaxhelp.com/felix-yanez-bowker', // the same page the company record gives for him
   email: 'hello@nomadtaxhelp.com',
   knowsAbout: [
     'Tax residency',
