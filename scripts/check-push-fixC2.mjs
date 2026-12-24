@@ -24,7 +24,7 @@ const panama = bands(80000, [[0, 11000, 0], [11000, 50000, 0.15], [50000, Infini
 says('georgia', `Up to ${money(paraguay)} income tax, and up to ${money(vat)} VAT`, `${money(80000 * 0.01)} with the 1% status`, `Up to ${money(80000 * 0.2)} without it`, 'GEL 900');
 says('panama', money(panama), `Up to ${money(paraguay)}`, `up to ${money(vat)} VAT`, '15% of US$39,000 plus 25% of US$30,000', 'US$5,030');
 check(Math.round((2740 * 1.07 + 2 * 1050) / 10) * 10 === 5030, "Panama: the couple's bill does not add up");
-for (const [aed, usd] of [[67398, 18400], [89661, 24400], [2000000, 545000], [15500, 4200], [18500, 5000]]) check(Math.abs(aed / 3.6725 - usd) <= usd * 0.01, `Dubai: AED ${aed} is not about ${money(usd)}`);
+for (const [aed, usd] of [[67398, 18400], [89661, 24400], [2000000, 545000], [18000, 4900], [26000, 7100], [375000, 102000]]) check(Math.abs(aed / 3.6725 - usd) <= usd * 0.01, `Dubai: AED ${aed} is not about ${money(usd)}`);
 says('dubai', 'AED 67,398 a year (US$18,400)', 'AED 89,661 (US$24,400)', 'AED 2 million (US$545,000)');
 const UI = 6.74 / 41.6;
 check(Math.round(55.7 * UI) === 9 && Math.round(225.6 * UI) === 37 && Math.abs(15e6 * UI - 2.43e6) < 5000, 'Uruguay: a conversion is wrong');
@@ -45,15 +45,19 @@ check(list.length === 51 && new Set(list).size === 51, `Panama: ${list.length} n
 says('georgia', 'GEL 2,000, about US$770', 'leave Georgia for more than six months', 'by the 15th', 'pass GEL 100,000 (about US$38,600)', 'What is the C5 visa?', 'After ten years in a row', 'GEL 300 for a decision in 30 days, GEL 450 in 20 or GEL 600 in 10');
 says('panama', 'US$36,000 a year', 'non-resident category', 'On the watch list', 'from the last three months', 'After five years in a row', '0% up to US$11,000 a year, 15% up to US$50,000 and 25% above', 'The employer can be your own company');
 says('dubai', 'airspace that closes at short notice', 'as soon as the test is met', "the AED 1 million line isn't for companies", 'By official nomination only', 'the UAE is one of them', '60 days to leave');
+says('georgia', 'takes the exception away from an individual entrepreneur', 'at least GEL 50,000 (about US$19,300)', 'GEL 12,000', 'insurance of at least GEL 30,000', 'you give up your old nationality');
+says('panama', 'a ban on coming back of two to five years', 'NDM quotes US$850 a person', 'whatever visa you hold', 'a pension for life of at least US$1,000 a month');
+says('dubai', 'AED 18,000 to 26,000', 'AED 14,100', 'if the tax office accepts the application', 'pass AED 375,000 a year');
+for (const slug of ['dubai-vs-georgia-vs-paraguay-tax-residency', 'easiest-countries-to-get-residency']) check(/individual entrepreneur who needs a residence permit to stay lawfully/.test(text(raw(slug))) && text(raw(slug)).includes('GEL 50,000'), `${slug}: the limit on Georgia's remote-work exception is missing`);
 says('uruguay', 'form 0307', 'before 31 March', "It doesn't cover pay for work", '30 days or less', 'US$2.43 million', 'bring an interpreter', 'five alone');
 says('uk', "It can't post to the Gulf at the moment", '£7.75', 'checked on its own page on 24 December 2026', 'legal opinion', 'copy certified by a notary', 'São Paulo', 'Northern Ireland: £15');
 
 // 4. What was cut stays cut, and links to a heading still land.
 const gone = {
-  georgia: ['Investigate Georgia', 'is not an accurate summary', 'Those two exercises answer different questions'],
-  panama: ['merits a closer look', 'Compare a named route in each country', 'Separate three questions', 'Obtain the equivalent Panama assessment', 'NTH currently plans'],
-  dubai: ['Read the visual guide', 'Ask each provider for the same two totals', 'relevant conditions still need checking'],
-  uk: ['expires with it in practice', 'latest copy we could read', "doesn't open for us"],
+  georgia: ['ourteen months', 'Investigate Georgia', 'is not an accurate summary', 'Those two exercises answer different questions'],
+  panama: ["isn't a tax home", 'lists a further US$250', 'merits a closer look', 'Compare a named route in each country', 'Separate three questions', 'Obtain the equivalent Panama assessment', 'NTH currently plans'],
+  dubai: ['ourteen months', 'AED 15,500', 'Read the visual guide', 'Ask each provider for the same two totals', 'relevant conditions still need checking'],
+  uk: ['ordered it in the autumn', 'expires with it in practice', 'latest copy we could read', "doesn't open for us"],
 };
 for (const [key, lines] of Object.entries(gone)) for (const line of lines) check(!page[key].includes(line), `${names[key]}: the cut line "${line}" is back`);
 for (const [key, value] of Object.entries(html)) for (const [, id] of value.matchAll(/href="#([^"]+)"/g)) check(value.includes(`id="${id}"`), `${names[key]}: nothing on the page is called #${id}`);
