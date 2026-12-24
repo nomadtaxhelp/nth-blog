@@ -76,6 +76,13 @@ const numbers = text(read('paraguay-residency-in-numbers').match(/<article[\s\S]
 const order = ['Which nationalities get Paraguay residency?', 'Where do the official figures disagree?', 'What do the press reports add?', 'How are these figures counted?', 'For writers: how to quote these figures', 'Change log'].map((heading) => numbers.lastIndexOf(heading));
 fail(order.every((at, i) => at > 0 && (!i || at > order[i - 1])), `paraguay-residency-in-numbers: the sections are out of order (${order})`);
 
+// Costa Rica's bill 25.796, not law on 24 Dec 2026. When it passes or dies, change these pages together.
+for (const slug of ['paraguay-vs-costa-rica-tax-residency', 'territorial-tax-countries', 'best-tax-residency-digital-nomads', 'paraguay-vs-other-countries']) {
+  const html = read(slug);
+  fail(/15%/.test(text(html)) && /in committee/.test(text(html)) && /25796|will-costa-rica-start-taxing/.test(html), `${slug}: nothing about Costa Rica's bill on foreign investment income`);
+}
+fail(text(read('paraguay-vs-costa-rica-tax-residency')).includes(`US$${(3600 + (24000 - 3600) * 0.15).toLocaleString('en-US')}`), "Costa Rica: the dividend example doesn't add up");
+
 const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {
