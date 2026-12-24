@@ -56,7 +56,7 @@ for (const [slug, part] of [
   ['paraguay-vs-malta-tax-residency', 'Does the nomad permit make you tax resident in Malta?'], ['paraguay-vs-malta-tax-residency', 'more than 183 days there in a calendar year'],
   ['paraguay-vs-malta-tax-residency', `${eur(60000 + 37000 + 2000)} once`], ['paraguay-vs-malta-tax-residency', 'The first permit lasts one year'],
   ['paraguay-vs-andorra-tax-residency', `${about(wage * 36)} a year (US$60,300)`], ['paraguay-vs-andorra-tax-residency', `about ${about(wage * 12)} more for each dependant`],
-  ['paraguay-vs-andorra-tax-residency', 'Andorran investment funds, count for 36 months at most'], ['paraguay-vs-andorra-tax-residency', '€1,000,000 plus €50,000 that you don\'t get back'],
+  ['paraguay-vs-andorra-tax-residency', 'Andorran investment funds, count for 36 months at most'], ['paraguay-vs-andorra-tax-residency', '€1,000,000, or €400,000 through the Housing Fund, plus €50,000 that you don\'t get back'],
 ]) check(text(page(slug)).includes(part), `${slug}: "${part}" is missing`);
 check(!/Shares and funds count|There are two unknowns/.test(text(page('paraguay-vs-andorra-tax-residency'))), 'Andorra: a sentence that the fact check found wrong');
 for (const slug of Object.keys(pages)) {
