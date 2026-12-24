@@ -8,21 +8,23 @@ const read = (slug) => readFileSync(path.join(root, slug, 'index.html'), 'utf8')
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;|’/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const problems = [];
 const guides = {
-  'paraguay-digital-nomad-visa': [[/How does Paraguay compare with real digital nomad visas\?/, /€2,849 in 2026/, /COP 5,252,715/, /Can you get the residence and hardly ever use it\?/, /Can you work well from Asunción\?/], [/check any amount you read against/]],
+  'paraguay-digital-nomad-visa': [[/How does Paraguay compare with real digital nomad visas\?/, /€2,849 in 2026/, /COP 5,252,715/, /Can you get the residence and hardly ever use it\?/, /Can you work well from Asunción\?/, /renewed for three at a time/, /Renewed for two at a time/], [/A nomad visa ends on a fixed date/, /check any amount you read against/]],
   'paraguay-residency-by-investment': [[/Which of the four fits you\?/, /can't own rural land within 50 km of the border/, /only if your passport needs one to enter Paraguay/, /We side with Fragomen/], [/People search for a Paraguay golden visa/]],
-  'paraguay-residency-ruc-tax-certificate': [[/add obligation 959 to the RUC/, /The rules set no fee for registering/, /within 30 working days of stopping the activity/, /sets no waiting time between the RUC and the certificate/], [/Keep a simple register/]],
-  'living-in-paraguay': [[/PYG 400,000 for each event/, /works for up to three months from the day you enter/, /US\$990 to US\$1,320 a month/, /Air Europa flies direct from Madrid/], [/If you are tempted, add a few weeks/]],
-  'paraguay-residency-vs-citizenship': [[/How many foreigners become Paraguayan\?/, /tells the country of your previous nationality/, /Can you leave once you have the passport\?/, /Marrying a Paraguayan isn't on the Constitution's list/], [/One word causes confusion/]],
-  'police-certificate-apostille-paraguay-residency': [[/What if you lived in Thailand, Dubai, Bali, Portugal, Mexico or the US\?/, /What proves that you lived there\?/, /A\$162 in Australia/, /except Wednesday/], []],
-  'paraguay-residency-refused-criminal-record': [[/What does the two-year line look like in practice\?/, /Can you be refused over money\?/, /How often does Paraguay refuse people\?/], []],
-  'maintaining-paraguay-residency': [[/The cédula has to be renewed too/, /Migraciones destroys it/, /online form before you travel/], [/When someone else handles a step for you/]],
-  'paraguay-residency-with-children': [[/If you are a same-sex couple/, /What if your child is born in Paraguay\?/, /What does an international school cost\?/], [/That guide is old/]],
+  'paraguay-residency-ruc-tax-certificate': [[/add obligation 959 to the RUC/, /The rules set no fee for registering/, /within 30 working days of stopping the activity/, /includes holding crypto/, /sets no waiting time between the RUC and the certificate/], [/Keep a simple register/]],
+  'living-in-paraguay': [[/PYG 400,000 for each event/, /works for up to three months from the day you enter/, /US\$990 to US\$1,320 a month/, /Air Europa flies direct from Madrid/, /you wait 21 days after the injection/, /in a contract year/], [/the exams and the fee are set locally/, /If you are tempted, add a few weeks/]],
+  'paraguay-residency-vs-citizenship': [[/How many foreigners become Paraguayan\?/, /tells the country of your previous nationality/, /64, revised from 72/, /still in committee/, /Can you leave once you have the passport\?/, /Marrying a Paraguayan isn't on the Constitution's list/], [/One word causes confusion/]],
+  'police-certificate-apostille-paraguay-residency': [[/What if you lived in Thailand, Dubai, Bali, Portugal, Mexico or the US\?/, /What proves that you lived there\?/, /A\$162 in Australia/, /except Wednesday/, /up to 15 days if you do it all by post/, /the Ministry of Interior's certificate/], [/6 to 8 weeks by post/, /Order this one before your other papers/]],
+  'paraguay-residency-refused-criminal-record': [[/What does the two-year line look like in practice\?/, /Can you be refused over money\?/, /How often does Paraguay refuse people\?/, /Law 1340\/1988, Articles 27 and 30/], []],
+  'maintaining-paraguay-residency': [[/The cédula has to be renewed too/, /Migraciones destroys it/, /online form before you travel/, /at least 48 hours before/], [/When someone else handles a step for you/]],
+  'paraguay-residency-with-children': [[/If you are a same-sex couple/, /What if your child is born in Paraguay\?/, /What does an international school cost\?/], [/That guide is old/, /The Ministry of Education recognises studies from abroad/]],
 };
 for (const [slug, [says, gone]] of Object.entries(guides)) {
   const html = read(slug);
   const page = text(html);
   for (const words of says) if (!words.test(page)) problems.push(`${slug}: missing ${words}`);
   for (const words of gone) if (words.test(page)) problems.push(`${slug}: the cut passage is back, ${words}`);
+  // The owner's house rule: every guide offers the $7 masterclass.
+  if (!/href="(?:https:\/\/nomadtaxhelp\.com)?\/4["?#]/.test(html)) problems.push(`${slug}: no link to the masterclass`);
   // Every link to a heading in a guide must find that heading.
   for (const [, target, id] of html.matchAll(/href="(?:https:\/\/nomadtaxhelp\.com)?(?:\/blog\/posts\/([a-z0-9-]+))?#([^"]+)"/g)) {
     const wanted = decodeURIComponent(id).replace(/&#39;/g, "'");
