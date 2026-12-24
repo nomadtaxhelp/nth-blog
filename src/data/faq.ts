@@ -88,7 +88,7 @@ export const faqSections: FAQSection[] = [
   {
     id: 'exit',
     title: "Leaving your home country",
-    intro: "Most people get the destination right and the exit wrong, so this is the part to read twice.",
+    intro: "Most people get the destination right and the exit wrong.",
     items: [
       {
         q: "How do I stop being UK tax resident?",
@@ -99,13 +99,13 @@ export const faqSections: FAQSection[] = [
       {
         q: "How do I stop being Spanish tax resident?",
         a: "You need a calendar year in which you spend 183 days or fewer in Spain and the main base of your work or business is somewhere else. Spain counts occasional absences as Spanish days unless you prove tax residence in another country. If your spouse and dependent children still live there, it presumes that you do too, until you show otherwise. Changing your address does not decide it.",
-        seeAlso: { url: "/country-guides", label: "What 20 countries ask when you leave, Spain included" },
+        seeAlso: { url: "/blog/posts/moving-from-spain-to-paraguay", label: "Moving from Spain to Paraguay, step by step" },
         source: { url: "https://sede.agenciatributaria.gob.es/Sede/en_gb/no-residentes/residencia-personas-fisicas-juridicas/persona-fisica-residente-espana.html", label: "Spanish Tax Agency, residence" },
       },
       {
         q: "What is the German Wegzugsteuer, and does it apply to me?",
-        a: "It is Germany’s exit tax on company shares. It applies if you have held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares on the day you left. On request the tax can be paid in seven yearly instalments, usually against security. A freelancer with no company shares is not affected by it.",
-        seeAlso: { url: "/blog/posts/european-nomad-tax-playbook", label: "Leaving Germany: residence and exit tax" },
+        a: "It is Germany’s exit tax on company shares. It applies if you have held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares on the day you left. On request the tax can be paid in seven yearly instalments, usually against security. A freelancer with no company shares and no large fund holdings is not affected by it. Fund and ETF units count too if you held at least 1% of a fund, or if your units in one fund cost you €500,000 or more.",
+        seeAlso: { url: "/blog/posts/moving-from-germany-to-paraguay", label: "Moving from Germany to Paraguay, exit tax included" },
         source: { url: "https://www.gesetze-im-internet.de/astg/__6.html", label: "German Foreign Tax Act, section 6" },
       },
       {
@@ -128,7 +128,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "Can I keep my home, bank account or company in my old country?",
         a: "You can usually keep a bank account and a company, but a home that you can still use is a risk. In Germany a flat you can use is enough to keep you tax resident, and in the UK it counts as a tie. If you let the home, the rent stays taxable there. A UK company stays UK tax resident after its director moves away. Ask your bank first whether it keeps customers who live abroad.",
-        seeAlso: { url: "/blog/posts/uk-to-paraguay-tax-residency", label: "Moving to Paraguay and keeping a UK company" },
+        seeAlso: { url: "/blog/posts/uk-to-paraguay-tax-residency", label: "Moving from the UK as an employee, freelancer or company owner" },
       },
       {
         q: "What if my partner or children stay behind?",
@@ -161,17 +161,17 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Which tax residency needs the fewest days?",
-        a: "Paraguay, among the 12 countries we compared in December 2026. Its tax certificate rules set no minimum number of days, and one visit a year is enough while your residence is temporary. Cyprus comes next with a 60-day route that needs a home and work there, then the UAE with 90 days if you hold a permit and have a home or work there. Most of the others ask for about 183.",
-        seeAlso: { url: "/blog/posts/best-tax-residency-digital-nomads", label: "Days needed in 12 countries" },
+        a: "Paraguay, among the 12 countries we compared in December 2026. Its tax certificate rules set no minimum number of days, and one visit a year is enough while your residence is temporary. Cyprus comes next with a 60-day route that needs a home and work there, then the UAE with 90 days if you hold a permit and have a permanent home, job or business there. Most of the others ask for about 183.",
+        seeAlso: { url: "/blog/posts/tax-residency-without-living-there", label: "Tax residency without living there" },
       },
       {
         q: "Which countries only tax local income?",
-        a: "Paraguay, Panama, Uruguay and Georgia are the main ones on nomads’ lists, and each has its own limits. Paraguay charges 0% on personal income earned outside Paraguay. Georgia exempts a resident’s foreign income. In Paraguay, Uruguay and Georgia, work you do while you are in the country counts as local income, even when the client is abroad.",
-        seeAlso: { url: "/blog/posts/best-tax-residency-digital-nomads", label: "How 12 countries tax income from abroad" },
+        a: "Paraguay, Panama, Uruguay and Georgia are the main ones on nomads’ lists, and each has its own limits. Paraguay charges 0% on personal income earned outside Paraguay. Georgia exempts a resident’s foreign income too, but it counts most freelance fees as Georgian. In Paraguay, Uruguay and Georgia, work you do while you are in the country counts as local income, even when the client is abroad.",
+        seeAlso: { url: "/blog/posts/territorial-tax-countries", label: "Nine territorial tax countries compared" },
       },
       {
         q: "Why Paraguay over Dubai?",
-        a: "Choose Paraguay if you keep travelling, because one visit a year is enough while your residence is temporary. Choose Dubai if you want to live there, because UAE tax residence takes 183 days a year, or 90 with a residence permit and a home or work in the country. Paraguay charges 0% on income earned outside Paraguay. The UAE has no income tax on salary.",
+        a: "Choose Paraguay if you keep travelling, because one visit a year is enough while your residence is temporary. Choose Dubai if you want to live there, because UAE tax residence takes 183 days a year, or 90 with a residence permit and a permanent home, job or business in the country. Paraguay charges 0% on income earned outside Paraguay. The UAE has no income tax on salary.",
         seeAlso: { url: "/blog/posts/paraguay-vs-dubai-tax-residency", label: "Paraguay vs Dubai tax residency compared" },
       },
       {
@@ -183,7 +183,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "Can I live in Bali, Bangkok or Tbilisi without setting anything up?",
         a: "For a few months, yes, if your visa allows it, but not for most of a year. Indonesia treats you as tax resident after more than 183 days in any 12 months, Thailand once you reach 180 days in a calendar year, and Georgia from 183 days in any 12 months. Work you do in Thailand or Georgia counts as local income there before that point. Your old country can also still count you as resident, because moving around does not end that.",
-        seeAlso: { url: "/blog/posts/paraguay-vs-georgia-tax-residency", label: "Paraguay and Georgia compared" },
+        seeAlso: { url: "/blog/posts/paraguay-residency-living-in-bali-or-thailand", label: "Living in Bali or Thailand with Paraguay as your base" },
         source: { url: "https://www.rd.go.th/english/6045.html", label: "Thai Revenue Department" },
       },
       {
@@ -206,7 +206,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Is the work I do while I am in Paraguay taxed there?",
-        a: "Yes, even when the client is abroad. Income tax is 8% to 10% of your net income from that work, and none is due if it brings in PYG 80 million or less in the year, about US$12,800. A freelancer also owes 10% VAT from the first invoice. A consultant on US$60,000 a year who works two months from Asunción earns about US$10,000 there, so she owes no income tax and up to about US$910 of VAT.",
+        a: "Yes, even when the client is abroad. Income tax is 8% to 10% of your net income from that work, and none is due if it brings in PYG 80 million or less in the year, about US$12,800. A freelancer also owes 10% VAT from the first invoice. A consultant on US$60,000 a year who works two months from Asunción earns about US$10,000 there, so if she is taxed as a resident she owes no income tax and up to about US$910 of VAT. Someone who is not resident pays 10.5% of the fee, without the PYG 80 million line.",
         seeAlso: { url: "/blog/posts/paraguay-foreign-income-tax", label: "How to split income between two countries" },
         source: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 48, 60 and 69" },
       },
@@ -253,7 +253,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "Do I need to put US$5,000 in a Paraguayan bank?",
         a: "No. The official list for temporary residence has no bank deposit and no proof of income on it. The deposit belonged to the system before the 2022 migration law, and some websites still ask for it. You do need to show how you support yourself later, when you apply for permanent residence.",
-        seeAlso: { url: "/blog/posts/paraguay-tax-residency-cost-2026", label: "What you pay, and what you no longer pay" },
+        seeAlso: { url: "/blog/posts/paraguay-residency-without-investment", label: "Residency without a deposit or an investment" },
         source: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones, temporary residence checklist" },
       },
       {
@@ -276,21 +276,21 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "When can I get permanent residence?",
-        a: "In the three months before your temporary card expires, so up to two years after it is granted. This time you must show how you support yourself, for example with a work certificate if you are a remote worker. No minimum income is published. The card is then renewed every ten years.",
-        seeAlso: { url: "/blog/posts/paraguay-permanent-residency", label: "Paraguay permanent residency and proof of income" },
+        a: "In the three months before your temporary card expires, so up to two years after it is granted. This time you must show how you support yourself, for example with a work certificate if you are a remote worker. No minimum income is published. If you are late you can still apply up to one month after the card expires, with a fine of PYG 702,462, about US$113, and after that you can only ask to extend temporary residence. The permanent card is renewed every ten years.",
+        seeAlso: { url: "/blog/posts/paraguay-permanent-residency", label: "Paraguay permanent residency: dates, papers and fees" },
         source: { url: "https://migraciones.gov.py/residencia-permanente-para-el-cambio-de-categoria-de-residente-temporal/", label: "Migraciones, change to permanent residence" },
       },
       {
         q: "Do I get a Paraguayan passport?",
         a: "No, residency gives you a residence card and an ID card, not a passport. You can apply for citizenship after three years as a permanent resident, but the Supreme Court expects a real home in Paraguay and no more than three months a year abroad. Most people who keep travelling stay residents, because the 0% on income earned outside Paraguay does not depend on citizenship.",
-        seeAlso: { url: "/blog/posts/paraguay-residency-vs-citizenship", label: "What Paraguayan citizenship takes" },
+        seeAlso: { url: "/blog/posts/paraguay-passport-visa-free-countries", label: "Who can get a Paraguayan passport, and what it opens" },
       },
     ],
   },
   {
     id: 'compliance',
     title: "Is it legal, and will it hold up?",
-    intro: "The questions you ask when your scam alarm goes off. We asked them too.",
+    intro: "The questions you ask when your scam alarm goes off.",
     items: [
       {
         q: "Is Paraguay residency actually legitimate?",
@@ -323,7 +323,7 @@ export const faqSections: FAQSection[] = [
       {
         q: "What is CRS, and how does it affect me?",
         a: "CRS is the system that countries use to send each other bank account details automatically, and Paraguay is due to start by 2028. Your bank asks where you are tax resident and reports the account to that country. If you have moved properly and told your banks the truth, this changes nothing for you.",
-        seeAlso: { url: "/blog/glossary#crs", label: "CRS in the glossary" },
+        seeAlso: { url: "/blog/posts/paraguay-crs-bank-reporting", label: "What banks report, and from when" },
         source: { url: "https://www.oecd.org/content/dam/oecd/en/networks/global-forum-tax-transparency/aeoi-commitments.pdf", label: "OECD list of commitments, 8 December 2026" },
       },
       {

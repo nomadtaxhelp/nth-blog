@@ -4,7 +4,7 @@ import { breadcrumb } from '../../lib/breadcrumb';
 const title = 'Compare two Paraguay residency quotes';
 const costs = [
   ['Provider’s package price', 'Enter the full package price shown in the written quote.'],
-  ['Government and identity card fees', 'Add only the official fees you still need to pay separately.'],
+  ['Government and identity card fees', 'Add only what the package leaves out. The official fees are PYG 2,926,925 for temporary residence (about US$470), PYG 234,154 for the residence certificate (US$38) and PYG 8,500 for the first cédula. Most passports that enter without a visa also pay a visa-waiver fee of PYG 234,154.'],
   ['Documents and delivery', 'Include translations, apostilles, certified copies and courier charges.'],
   ['Travel and appointments', 'Count the trips, hotel nights and local transport for the people in your quote.'],
   ['Company, banking and filings', 'Include setup charges and recurring fees due within the period you are comparing.'],
@@ -20,6 +20,8 @@ const costs = [
     <section class="fair">
       <h2>What should a fair quote include?</h2>
       <p>A fair quote prices the whole route for the number of people travelling: the government fees, apostilles and translations, the ID card, the tax number and certificate, how many trips you make and who goes with you to the offices. It also says what you will pay in year two and what you get back if you are refused. If one of these is missing, ask for it in writing before you compare totals.</p>
+      <h2>What should make you stop?</h2>
+      <p>Three lines in a quote are wrong whoever writes them: a US$5,000 bank deposit that is “required”, which <a href="/blog/posts/paraguay-residency-without-investment">ended in October 2022</a>; residency without a trip to Paraguay, because you have to apply in person; and a promise that your tax at home will be zero, which only your old country’s rules can decide.</p>
     </section>
     <p class="instructions">Compare the same number of people, residency stage and period. Enter all amounts in US dollars using the same exchange rate. Enter 0 for a cost you know is included or does not apply. Leave an unconfirmed amount blank.</p>
     <div class="worksheet" role="region" aria-label="Residency quote comparison">
@@ -41,7 +43,7 @@ const costs = [
     </div>
     <noscript><p>You can print the worksheet and total each column by hand.</p></noscript>
     <div class="actions"><button type="button" id="print-quotes" hidden>Print or save your comparison</button><a href="/blog/pdfs/paraguay-residency-quote-worksheet.pdf" download>Download a blank worksheet (PDF)</a></div>
-    <p class="follow">Before you sign, ask each provider to confirm any blank line in writing. The <a href="/blog/posts/paraguay-tax-residency-cost-2026">Paraguay residency cost guide</a> explains the fee categories, and our <a href="/blog/posts/paraguay-residency-providers-compared">comparison of Paraguay residency agencies</a> lists the questions to send each one.</p>
+    <p class="follow">Before you sign, ask each provider to confirm any blank line in writing. The <a href="/blog/posts/paraguay-tax-residency-cost-2026">Paraguay residency cost guide</a> explains the fee categories, and our <a href="/blog/posts/paraguay-residency-providers-compared">comparison of Paraguay residency agencies</a> lists the questions to send each one. Ask as well who files your monthly tax returns after the first weeks, and who keeps the receipt that proves your application was filed.</p>
   </div>
 </BaseLayout>
 <script>
