@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const pages = {
   'dubai-vs-georgia-vs-paraguay-tax-residency': ['Article 104', '183, or 90 with a residence permit', 'US$25,550', 'A remote job for a company abroad doesn’t count', 'GEL 200 (US$77)', 'GEL 500,000', '180 days in a row', 'AED 1,050', 'PYG 2,926,925', 'None with Paraguay|none with Paraguay', 'US$500,000', 'Joel'],
   'territorial-tax-countries': ['What is a territorial tax system?', 'US$8,350', 'Article 104', 'Executive Order 86', 'You work in Singapore for a foreign employer', '60 days', 'Philippines', 'end of 2036', 'Freelancers: can be taxed from the start', 'Which countries have no income tax at all?', 'BHD 130,000'],
-  'alternatives-to-dubai-tax-residency': ['three months from the day the business stops', 'Golden Visa', 'US$18,350', 'About US$22,400', 'About US$6,500', 'five years', '€1,000,000 invested, plus €50,000 you don’t get back', 'What about Bahrain, Qatar, Oman', 'QAR 730,000', '1 January 2028', 'Leaving Dubai'],
+  'alternatives-to-dubai-tax-residency': ['three months from the day the business stops', 'Golden Visa', 'US$18,350', 'About US$22,400', 'About US$6,500', 'five years', '€1,000,000 invested, or €400,000 through the state housing fund, plus €50,000 you don’t get back', 'What about Bahrain, Qatar, Oman', 'QAR 730,000', '1 January 2028', 'Leaving Dubai'],
 };
 const failures = [];
 for (const [slug, facts] of Object.entries(pages)) {
