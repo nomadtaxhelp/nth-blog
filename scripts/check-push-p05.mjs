@@ -12,9 +12,11 @@ const guides = {
   'moving-from-the-netherlands-to-paraguay': {
     says: [
       [/within a 12-month period/, 'when you must leave the BRP'],
-      [/€41\.35/, 'the VOG fee'], [/€28 from 1 January 2027/, 'the 2027 apostille fee'], [/€97\.35/, 'the sum for the papers'],
+      [/€41\.35/, 'the VOG fee'], [/€28 from 1 January 2027/, 'the 2027 apostille fee'], [/€115\.65/, 'the sum for the papers'], [/€18\.30/, 'the birth record fee'],
       [/reverse-charged in most cases/, 'VAT on Dutch business clients'], [/permanent establishment/, 'when the Netherlands taxes a freelancer abroad'],
       [/cannot deduct the mortgage interest/, 'the Dutch home'], [/cannot use direct debit/, 'student debt'],
+      [/ask for that and give security/, 'that a BV owner must give security'], [/only the court that gave it/, 'which court handles a divorce judgment'], [/form M\b/, 'the name of the paper return'],
+      [/an apostille of its own/, 'that a translation made at home needs its own apostille'],
     ],
     links: ['/blog/posts/leaving-the-netherlands-tax-residency', '/exit/nl'],
     never: [[/€22\b/, 'the old apostille fee']],
@@ -24,6 +26,8 @@ const guides = {
       [/2042-NR/, 'the departure-year form'], [/2074-ETD/, 'the exit tax form'], [/1 April 2027/, 'the 90-day date'], [/2494-SD/, "the client's form"],
       [/€12,042/, 'the withholding example'], [/€125,600/, 'the exit tax example'], [/€15,386/, 'the small SASU example'],
       [/€150,000 of gain/, 'the home exemption'], [/PEA/, 'the PEA'], [/has not been published yet/, 'that the 2027 budget is not law yet'],
+      [/an apostille of its own/, 'that a translation made at home needs its own apostille'], [/tax representative established in France/, 'the representative for the exit tax delay'],
+      [/Single with no children/, 'the home test for a single person'], [/the client accounts for the French VAT/, 'VAT'], [/assurance-vie/, 'life insurance'], [/already draw a French pension/, 'pensions'], [/family allowances/, 'children'],
     ],
     links: ['/blog/posts/where-is-your-company-taxed-while-you-travel', '/blog/posts/paraguay-foreign-income-tax'],
     never: [[/30% flat tax/i, 'the old flat tax rate']],
@@ -48,7 +52,7 @@ for (const [slug, { says, links, never }] of Object.entries(guides)) {
 
 // The sums on the pages, worked out again.
 const cents = (n) => Math.round(n * 100) / 100;
-check(cents(41.35 + 2 * 28) === 97.35, 'the Dutch papers do not add up');
+check(cents(41.35 + 18.3 + 2 * 28) === 115.65, 'the Dutch papers do not add up');
 const tax = Math.round(29579 * 0.2 + (50000 - 29579) * 0.3);
 check(tax === 12042 && 60000 * 0.25 - tax === 2958, 'the French withholding example does not add up');
 check(Math.round(400000 * 0.314) === 125600 && Math.round(49000 * 0.314) === 15386, 'the exit tax examples do not add up');
