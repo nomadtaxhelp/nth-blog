@@ -64,6 +64,13 @@ for (const slug of calculator) {
 fail(calculator.filter((slug) => near(slug, '/country-guides')).length >= 5, 'fewer than five comparisons link to the country guides');
 for (const slug of ['moving-from-australia-to-paraguay', 'paraguay-residency-for-canadians', 'leaving-canada-tax-residency']) fail(near(slug, '/exit'), `${slug}: no link to the Exit Guide`);
 
+// An archive copy never stands alone: the official page is the main link and the copy we read stands beside it.
+for (const slug of ['moving-from-australia-to-paraguay', 'paraguay-residency-for-canadians', 'paraguay-tax-residency-guide', 'paraguay-foreign-income-tax', 'paraguay-residency-in-numbers']) {
+  const html = read(slug);
+  const links = [...html.matchAll(/<a[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+  links.forEach((href, i) => { const [, page] = href.match(/^https:\/\/web\.archive\.org\/web\/\d+\/(.+)$/) ?? []; if (page) fail(links[i - 1] === page, `${slug}: only an archive copy for ${page.slice(0, 90)}`); });
+}
+
 const sums = { 'leaving-canada-tax-residency': [tax(80000) - tax(50000), tax(320000), tax(80000), tax(320000) - tax(80000)].map((n) => `C$${Math.round(n).toLocaleString('en-US')}`) };
 // Lines that were wrong until 24 Dec 2026, by page.
 const gone = {

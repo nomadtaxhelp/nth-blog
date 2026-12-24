@@ -105,7 +105,7 @@ for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-
 // Paraguay's offices often don't open from abroad: those sources carry a saved copy beside them.
 const saved = JSON.parse(readFileSync(path.resolve(root, '../../src/data/saved-copies.json'), 'utf8'));
 for (const slug of ['paraguay-residency-requirements', 'paraguay-residency-days-and-timeline', 'paraguay-residency-ruc-tax-certificate', 'maintaining-paraguay-residency']) check((pages[slug].match(/>saved copy<\/a>/g) ?? []).length >= 2, `${slug}: the sources in Paraguay have no saved copy beside them`);
-for (const [url, stamp] of Object.entries(saved)) check(/^20\d{12}$/.test(stamp) && /\.gov\.py\//.test(url), `saved copies: ${url} has no date`);
+for (const [url, stamp] of Object.entries(saved)) check(/^20\d{12}$/.test(stamp) && /\.gov\.(py|au)\//.test(url), `saved copies: ${url} has no date`);
 
 // The figures by nationality can be downloaded, and the checklist says when it was checked.
 const csv = 'downloads/paraguay-residency-permits-by-nationality.csv';
