@@ -1,0 +1,44 @@
+---
+import GuideFigure from './GuideFigure.astro';
+// The figures of the guide's first two tables. scripts/check-push-p07.mjs compares them. All bars share one scale.
+const groups = [
+  { name: 'Full years', rows: [
+    { period: '2024', total: 28464, temporary: 21843, permanent: 6621 },
+    { period: '2025', total: 40600, temporary: 29976, permanent: 10624 },
+  ] },
+  { name: 'First half of the year', rows: [
+    { period: 'January to June 2025', total: 16456 },
+    { period: 'January to June 2026', total: 29765, temporary: 23833, permanent: 5932 },
+  ] },
+];
+const top = 40600;
+const n = (value: number) => value.toLocaleString('en-US');
+const width = (value: number) => `width:${(value / top) * 100}%`;
+---
+<GuideFigure name="permits" title="Paraguay residence permits granted, 2024 to June 2026">
+  {groups.map((group) => (
+    <Fragment>
+      <p class="gv-group">{group.name}</p>
+      <ul class="gv-permits-list">
+        {group.rows.map((row) => (
+          <li>
+            <p>{row.period}</p>
+            <p class="gv-sum">{n(row.total)}</p>
+            {row.temporary && row.permanent ? (
+              <Fragment>
+                <span class="gv-bar" aria-hidden="true"><i class="gv-t" style={width(row.temporary)} /><i class="gv-p" style={width(row.permanent)} /></span>
+                <p class="gv-key"><span><i class="gv-t" aria-hidden="true" />{n(row.temporary)} temporary</span> <span><i class="gv-p" aria-hidden="true" />{n(row.permanent)} permanent</span></p>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <span class="gv-bar" aria-hidden="true"><i class="gv-n" style={width(row.total)} /></span>
+                <p class="gv-key"><span><i class="gv-n" aria-hidden="true" />Split not published</span></p>
+              </Fragment>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}
+  <Fragment slot="caption">All four bars use the same scale. The first six months of 2026 already passed the whole of 2024. These are permits granted, not people living in Paraguay. Source: Migraciones, collected by Nomad Tax Help.</Fragment>
+</GuideFigure>

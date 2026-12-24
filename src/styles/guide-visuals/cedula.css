@@ -1,0 +1,14 @@
+/* 9. The papers for the ID card */
+.prose .gv-cedula-list>li{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:28px}
+.prose .gv-cedula-list>li:last-child{padding-bottom:0}
+.prose .gv-cedula-list>.gv-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prose .gv-cedula-list>li:not(:last-child)::after{content:'↓';position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:21px;line-height:28px;font-weight:700;color:#123e32}
+.prose .gv-cedula-list>.gv-two::before{content:'↓';position:absolute;bottom:0;left:0;right:50%;text-align:center;font-size:21px;line-height:28px;font-weight:700;color:#123e32}
+.prose .gv-cedula-list>.gv-two:not(:last-child)::after{left:50%}
+.prose .gv-cedula-list .gv-stop{display:flex;flex-direction:column;padding:12px 14px;background:#fff;border:1px solid #cbd8d0;border-radius:6px;line-height:1.4}
+.prose .gv-cedula-list .gv-gets{display:flex;gap:9px;align-items:center;margin-top:auto;padding-top:9px;font-weight:700;color:#123e32}
+.prose .gv-cedula-list .gv-gets i{flex:none;width:14px;height:18px;border:1.5px solid #8a6500;border-radius:2px;background:#f5c542}
+.prose .gv-cedula-list .gv-goal .gv-stop{background:#123e32;border-color:#123e32;color:#e4eee7}
+.prose .gv-cedula-list .gv-goal :is(strong,.gv-gets){color:#fff}
+@container(max-width:520px){.prose .gv-cedula-list>.gv-two{gap:8px}.prose .gv-cedula-list .gv-stop{padding:10px 11px;font-size:14px}.prose .gv-cedula-list .gv-stop .gv-head{font-size:15px}}
+@media(forced-colors:active){.prose .gv-cedula-list .gv-gets i{forced-color-adjust:none}}
