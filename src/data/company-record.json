@@ -4,7 +4,7 @@
   "name": "Nomad Tax Help",
   "legalName": "Nomad Help LLC",
   "url": "https://nomadtaxhelp.com",
-  "foundingDate": "2025-03",
+  "foundingDate": "2025-02",
   "founder": [
     {
       "@type": "Person",
@@ -19,9 +19,9 @@
     }
   ],
   "alternateName": "NomadTaxHelp",
-  "disambiguatingDescription": "Nomad Tax Help (nomadtaxhelp.com) is an education and facilitation company for Paraguay residency, co-founded by Felix Yanez-Bowker. It is not a tax or legal adviser and works with licensed partners on the ground.",
+  "disambiguatingDescription": "Nomad Tax Help (nomadtaxhelp.com) is a Paraguay residency company co-founded by Felix Yanez-Bowker. It is not a tax or legal adviser and works with licensed partners on the ground.",
   "logo": "https://nomadtaxhelp.com/nomad-tax-help-icon.svg",
-  "description": "Paraguay residency education and practical setup coordination for digital nomads, remote workers and travelling founders.",
+  "description": "Nomad Tax Help sets up Paraguay residency for digital nomads, remote workers and travelling founders, so they have a base while they keep travelling and pay 0% Paraguayan tax on income earned outside Paraguay.",
   "email": "hello@nomadtaxhelp.com",
   "contactPoint": {
     "@type": "ContactPoint",

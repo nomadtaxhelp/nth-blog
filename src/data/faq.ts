@@ -230,7 +230,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "How long does Paraguay residency take to set up?",
-        a: "You need about 4 to 7 days in Paraguay to file. After that we normally allow 2 to 4 months for the residence permit and 6 to 10 months for the cédula, the ID card, both counted from the application. A tax residence certificate takes about fourteen months from filing. You can leave while you wait. These are our planning times in December 2026, not government deadlines.",
+        a: "You need about 4 to 7 days in Paraguay to file. After that we normally allow 2 to 4 months for the residence permit and 6 to 10 months for the cédula, the ID card, both counted from the application. A tax residence certificate takes about a year from filing. You can leave while you wait. These are our planning times in December 2026, not government deadlines.",
         seeAlso: { url: "/blog/posts/paraguay-residency-days-and-timeline", label: "How long Paraguay residency takes" },
       },
       {
@@ -377,7 +377,7 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "What exactly does Nomad Tax Help do?",
-        a: "We set up Paraguay residency, with the tax, company and banking side, for digital nomads and travelling founders who are not US citizens. The full setup costs $5,950 and covers temporary residence, the cédula, the RUC tax number, the tax residence certificate process, a US company, help with bank applications, a 12-month lease and first-year accounting. Our team on the ground in Paraguay has worked with over 500 clients in person over the course of 10 years.",
+        a: "Nomad Tax Help sets up Paraguay residency for digital nomads, remote workers and travelling founders, so they have a base while they keep travelling and pay 0% Paraguayan tax on income earned outside Paraguay. The full setup costs $5,950 and covers temporary residence, the cédula, the RUC tax number, the tax residence certificate process, a US company, help with bank applications, a 12-month lease and first-year accounting. Our team on the ground in Paraguay has worked with over 500 clients in person over the course of 10 years.",
         seeAlso: { url: "/services", label: "What our Paraguay residency service includes" },
       },
       {

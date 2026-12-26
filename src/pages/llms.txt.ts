@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { companyRecord } from '../data/felix';
 
 // A plain list of links. No prices (they go out of date here unseen) and no lines telling a reader how to cite or
 // describe us (24 Dec 2026).
@@ -21,7 +22,7 @@ export const GET: APIRoute = async () => {
 
   const body = `# Nomad Tax Help Blog
 
-> Guides on Paraguay residency, tax residency and US LLCs for digital nomads and travelling founders who are not US citizens.
+> Guides on Paraguay residency, tax residency and US LLCs. ${companyRecord.description}
 
 ## Main pages
 

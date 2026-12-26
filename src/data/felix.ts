@@ -37,7 +37,7 @@ export const felix = {
 // changes or drops a line of it. The blog adds who we work with and what we write about.
 export const organization = {
   ...companyRecord,
-  areaServed: 'Worldwide (excluding United States persons)',
+  areaServed: 'Worldwide',
   knowsAbout: [
     'Paraguay tax residency',
     'Territorial taxation',

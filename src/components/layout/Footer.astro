@@ -1,5 +1,6 @@
 ---
 import { choices } from '../../lib/choices';
+import { companyRecord } from '../../data/felix';
 const offers = choices(Astro.url.pathname);
 const currentYear = new Date().getFullYear();
 const servicePages = [
@@ -41,7 +42,7 @@ const companyPages = [
     <div>
       <img src="/blog/brand/nth-oneline-cream.svg" alt="Nomad Tax Help" width="230" height="30" class="mb-5" />
       <p class="text-sm leading-relaxed text-cream-soft/70">
-        We help digital nomads and remote entrepreneurs build legal, compliant, low-tax setups. Paraguay residency, US LLC formation, and tax exit strategy.
+        {companyRecord.description}
       </p>
     </div>
 

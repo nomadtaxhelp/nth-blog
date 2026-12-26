@@ -15,6 +15,8 @@ AI-Summarisation: allowed
 
 # What this site is
 
+Nomad Tax Help sets up Paraguay residency for digital nomads, remote workers and travelling founders, so they have a base while they keep travelling and pay 0% Paraguayan tax on income earned outside Paraguay.
+
 Practical, first-person guides on tax residency, Paraguay setup, US LLC formation, and tax exit strategy for European and rest-of-world digital nomads. Article bylines identify Felix or the Nomad Tax Help team.
 
 # Machine-friendly endpoints
@@ -27,4 +29,4 @@ Practical, first-person guides on tax residency, Paraguay setup, US LLC formatio
 
 # Notes
 
-Nomad Tax Help does not serve United States persons. Content is written for European and rest-of-world readers. This is educational content; readers should confirm specifics with a licensed professional.
+Content is written for European and rest-of-world readers. This is educational content; readers should confirm specifics with a licensed professional.

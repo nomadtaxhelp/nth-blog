@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
       'Common questions European and rest-of-world digital nomads ask about tax residency, exiting their home country, Paraguay setup, crypto realisation strategy, and the Nomad Tax Help service.',
     in_language: 'en',
     inLanguage: 'en',
-    audience: 'European and rest-of-world digital nomads (not United States persons)',
+    audience: 'European and rest-of-world digital nomads',
     publisher: {
       '@type': 'Organization',
       name: 'Nomad Tax Help',
