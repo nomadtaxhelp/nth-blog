@@ -21,6 +21,8 @@ const { description } = JSON.parse(readFileSync(path.join(root, 'src/data/compan
 const guides = pages.filter(({ name }) => /posts\/(?!index)[^/]+(\/index)?\.html$/.test(name));
 for (const { name, text } of [...guides, ...pages.filter(({ name }) => /client\/(llms\.txt|about\/index\.html|faq\/index\.html|ai\/summary\.json|\.well-known\/ai\.txt)$/.test(name))]) if (!text.includes(description)) failures.push(`${name}: does not say what we are in the shared words`);
 never('a nationality in what we are', /travelling founders who are not US citizens|excluding United States persons|United States persons|low-tax setups\. Paraguay residency, US LLC formation/);
+// 6. The refund as a percentage only.
+never('our refund in dollars', /\$ ?7,140/);
 
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
 console.log(`PASS: ${pages.length} pages keep the rulings of 26 December 2026`);
