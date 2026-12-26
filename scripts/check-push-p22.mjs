@@ -61,7 +61,8 @@ for (const figure of figures) {
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 const low = sum([70, 29, 95, 470, 39, 51]), high = sum([300, 29, 165, 470, 39, 51]);
 has('scams', `US$${n(low)}`, `US$${n(high)}`, `US$${n(low + 38)}`, `US$${n(high + 38)}`, `$${n(5950 * 1.2)}`, `US$${n(2000 * 0.3)}`);
-has('scams', "It's a refund if Paraguay says no, not a promise that it will say yes.", 'Your documents were validated first.', 'You did every step set out in your portal.', 'Paraguay refused in a written decision', 'Send us the written refusal within 60 days of the decision. We pay within 14 days of receiving it, to the card or account you paid from.', 'Where the cause of the refusal is unclear, we refund.', 'unless the appointment was missed because of us', 'on or after 8 December 2026', 'He denied fraud', 'suspected of');
+has('scams', "It's a refund if Paraguay says no, not a promise that it will say yes.", 'Your documents were validated first.', 'You did every step set out in your portal.', 'Paraguay refused in a written decision', 'Send us the written refusal within 60 days of the decision. We pay within 14 days of receiving it, to the card or account you paid from.', 'We decide within 14 days, on the written refusal and the record of your steps in the portal, and explain our reasons in writing.', 'within 30 days of us asking you in writing', 'within 12 months of your first payment', 'unless the appointment was missed because of us', 'on or after 8 December 2026', 'He denied fraud', 'suspected of');
+check(!/unclear, we refund/i.test(html.scams), 'scams guide: a guarantee line taken out on 26 December 2026');
 check(html.scams.includes('href="/guarantee"'), 'scams guide: no link to the guarantee page');
 check((html.scams.match(/<table/g) ?? []).length >= 6, 'scams guide: fewer than six tables');
 
