@@ -24,7 +24,7 @@ for (const part of [
   "The rule doesn't name freelancers", 'our reading and not a rule', 'relación laboral', // category 5 for freelancers is our reading
   'moves it back by about two years', 'expect to wait about two years', // what an extension costs in time
   'You have ten working days', 'silence counts as a no', 'it can cancel your temporary residence', // refusal, and a year away
-  'Supporting papers from abroad need an apostille and a Spanish translation too', 'signed in a country without apostilles',
+  'Supporting papers from abroad need an apostille or legalisation and a Spanish translation too', 'signed in a country without apostilles',
 ]) check(words.includes(part), `proof of income: missing "${part}"`);
 for (const [sentence] of words.matchAll(/[^.]*\b0%[^.]*\./g)) check(sentence.includes('outside Paraguay'), `proof of income: 0% without "outside Paraguay": ${sentence.trim().slice(0, 80)}`);
 
