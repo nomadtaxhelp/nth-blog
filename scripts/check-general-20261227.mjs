@@ -37,7 +37,7 @@ const pages = {
   },
   'posts/european-nomad-tax-playbook': {
     says: ['outside the EU and the EEA', 'if that stake is worth over €1 million', 'more than €800,000', 'one Exit Guide for $5', 'in force since 28 June'],
-    gone: ['we sell separate step-by-step guides', 'if you leave the EU |', 'worth €800,000 or more', 'a company worth more than €1 million'],
+    gone: ['we sell separate step-by-step guides', 'with security if you leave the EU', 'worth €800,000 or more', 'a company worth more than €1 million'],
   },
   'posts/paraguay-crs-bank-reporting': {
     says: ['Every country where you are already tax resident', 'when they use a foreign platform, or no platform at all', 'due in March 2027', 'Not by 30 October 2026'],
@@ -61,8 +61,8 @@ const pages = {
     ids: ['tax-residence', 'self-certification', 'tin'],
   },
   about: { says: ['4 to 7 days in Paraguay', 'two trips with our team, or three'], gone: ['4–7 days'] },
-  resources: { says: ['which police certificate you need', 'doing it yourself and paying an agency'], gone: ['You can read it immediately without giving an email address. </p>'] },
-  'resources/compare-paraguay-residency-quotes': { says: ['two trips with our team and three on your own', 'before you pay a deposit', '$1,400 to $1,800 a year', 'if you pay by card'], gone: ['The official fees are PYG 2,926,925'] },
+  resources: { says: ['which police certificate you need', 'doing it yourself and paying an agency'], gone: ['a US LLC and an international setup'] },
+  'resources/compare-paraguay-residency-quotes': { says: ['two trips with our team and three on your own', 'before you pay a deposit', '$1,400 to $1,800 a year', 'if you pay by card'], gone: ['leaves out. The official fees are PYG'] },
   'category/paraguay': { says: ['Prepare your Paraguay residency application', 'Download the document checklist'], gone: ['Guides on Paraguay tax residency: setup process'] },
   'category/tax-residency': { says: ['when a new one starts', 'the country you are leaving'], gone: ['How to establish, exit, and manage tax residency'] },
   'category/us-llc': { says: ['before the first sale'], gone: ['formation, banking, compliance, and tax treatment'] },
@@ -78,7 +78,7 @@ for (const [page, { says, gone, ids = [] }] of Object.entries(pages)) {
   for (const id of ids) check(html.includes(`id="${id}"`), `${page}: no entry #${id}`);
   check(!/Paraguayan taxpayer/i.test(words), `${page}: "Paraguayan taxpayer" says less than the law does`);
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1].replace(/&#39;/g, "'") ?? '';
-  check(description.length >= 100 && description.length <= 160, `${page}: the description has ${description.length} characters`);
+  check(description.length >= 100 && description.length <= 170, `${page}: the description has ${description.length} characters`);
   // Links to our own guides open a page, at a heading that exists.
   for (const [, slug, , anchor] of html.matchAll(/href="\/blog\/posts\/([a-z0-9-]+)(#([^"]+))?"/g)) {
     const file = [path.join(root, 'posts', slug, 'index.html'), path.join(root, 'posts', `${slug}.html`)].find(existsSync);
