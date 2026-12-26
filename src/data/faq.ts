@@ -377,7 +377,7 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "What exactly does Nomad Tax Help do?",
-        a: "We set up Paraguay residency, with the tax, company and banking side, for digital nomads and travelling founders who are not US citizens. The full setup costs $5,950 and covers temporary residence, the cédula, the RUC tax number, the tax residence certificate process, a US company, help with bank applications, a 12-month lease and first-year accounting. Our team on the ground in Paraguay has worked with over 500 clients in person over the course of 10 years.",
+        a: "Nomad Tax Help sets up Paraguay residency for digital nomads, remote workers and travelling founders, so they have a base while they keep travelling and pay 0% Paraguayan tax on income earned outside Paraguay. The full setup costs $5,950 and covers temporary residence, the cédula, the RUC tax number, the tax residence certificate process, a US company, help with bank applications, a 12-month lease and first-year accounting. Our team on the ground in Paraguay has worked with over 500 clients in person over the course of 10 years.",
         seeAlso: { url: "/services", label: "What our Paraguay residency service includes" },
       },
       {

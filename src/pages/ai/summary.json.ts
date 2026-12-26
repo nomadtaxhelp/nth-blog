@@ -28,7 +28,6 @@ export const GET: APIRoute = async () => {
       logo: organization.logo,
       description: organization.description,
       area_served: organization.areaServed,
-      not_serving: 'United States persons',
       knows_about: organization.knowsAbout,
       same_as: organization.sameAs,
     },
