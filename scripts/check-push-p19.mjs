@@ -36,7 +36,7 @@ has(latin, `US$${n(1394000 / rate.MXN)} in savings`);
 has(latin, `MXN 11,141, about US$${n(11141 / rate.MXN)}`);
 has(latin, `PYG 2,926,925, about US$${n(2926925 / rate.PYG)}`);
 has(latin, `ARS 100,000 or about US$${n(100000 / rate.ARS)}`);
-has(latin, `clears it by US$${n(1600 - Math.round(colombia[0] / rate.COP))}`);
+has(latin, `would have cleared by US$${n(1600 - Math.round(colombia[0] / rate.COP))}`);
 has(latin, `misses it by about US$${n(Math.round(colombia[1] / rate.COP) - 1600)}`);
 has(latin, `S/58.80, about US$${n(58.8 / 3.4877)}`);
 // Rules that must stay in line with the other guides, after the fact check of 24 December 2026.
@@ -60,7 +60,7 @@ has(uk, `£${n(ukTax(100000) - island(100000))} less on the island`);
 has(uk, `About £${n(cyprus(50000))}`);
 has(uk, `about £${n(cyprus(100000))} in income tax`);
 has(uk, `About £${n(panama(50000))}`);
-has(uk, `About £${n(paraguay(50000))}, plus 10% VAT, up to about £${n(50000 / 11)}`);
+has(uk, `About £${n(paraguay(50000 / 1.1))}, plus £${n(50000 / 11)} of VAT`);
 const andorra = (p) => { const due = (euros(p) - 24000) * 0.1; return back(due - Math.min(due / 2, 800)); }; // half the tax off, €800 at most
 has(uk, `About £${n(andorra(50000))}, plus social security of about £${n(back(808.44 * 12))}`);
 has(uk, `about £${n(back(1000000) / 1000)},000 to place there`);

@@ -38,6 +38,6 @@ fail(groups.length === 3, 'passport: the full list has lost a group');
 for (const [count, names] of groups) fail(count === names, `passport: the list says ${count} and names ${names}`);
 fail(groups.reduce((sum, [count]) => sum + count, 0) === 143, 'passport: the groups do not add up to 143');
 // The three-year total for doing it yourself, which the average and the break-even salary are worked out from.
-fail(/US\$7,355/.test(pages['paraguay-residency-pros-and-cons'] ?? ''), 'pros and cons: the three-year total is gone');
+fail(/US\$9,275/.test(pages['paraguay-residency-pros-and-cons'] ?? ''), 'pros and cons: the three-year total is gone');
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
 console.log(`check-push-p17: ok, ${Object.keys(guides).length} guides`);

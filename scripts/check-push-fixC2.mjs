@@ -13,16 +13,17 @@ const html = Object.fromEntries(Object.entries(names).map(([key, slug]) => [key,
 const page = Object.fromEntries(Object.entries(html).map(([key, value]) => [key, text(value)]));
 const says = (key, ...lines) => { for (const line of lines) check(page[key].includes(line), `${names[key]}: "${line}" is missing`); };
 const money = (value) => `US$${value.toLocaleString('en-US')}`;
-const hundred = (value) => Math.ceil(value / 100) * 100;
+const ten = (value) => Math.round(value / 10) * 10;
 
 // 1. The sums, from the rates.
 const PYG = 6243;
 const bands = (income, steps) => steps.reduce((tax, [from, to, rate]) => tax + Math.max(0, Math.min(income, to) - from) * rate, 0);
-const paraguay = hundred(bands(80000 * PYG, [[0, 50e6, 0.08], [50e6, 150e6, 0.09], [150e6, Infinity, 0.1]]) / PYG);
-const vat = hundred(80000 / 11);
+const paraguay = (income) => ten(bands(income * PYG, [[0, 50e6, 0.08], [50e6, 150e6, 0.09], [150e6, Infinity, 0.1]]) / PYG);
+// The VAT is inside a freelancer's price and comes off first, and so does an employee's 9% social security.
+const vat = ten(80000 / 11), freelancer = paraguay(80000 / 1.1), employee = paraguay(80000 * 0.91);
 const panama = bands(80000, [[0, 11000, 0], [11000, 50000, 0.15], [50000, Infinity, 0.25]]);
-says('georgia', `Up to ${money(paraguay)} income tax, and up to ${money(vat)} VAT`, `${money(80000 * 0.01)} with the 1% status`, `Up to ${money(80000 * 0.2)} without it`, 'GEL 900');
-says('panama', money(panama), `Up to ${money(paraguay)}`, `up to ${money(vat)} VAT`, '15% of US$39,000 plus 25% of US$30,000', 'US$5,030');
+says('georgia', `About ${money(freelancer)} income tax and ${money(vat)} VAT`, `${money(80000 * 0.01)} with the 1% status`, `Up to ${money(80000 * 0.2)} without it`, 'GEL 900');
+says('panama', money(panama), `About ${money(employee)}, plus ${money(80000 * 0.09)} for the 9% social security`, `About ${money(freelancer)}, plus ${money(vat)} of VAT`, '15% of US$39,000 plus 25% of US$30,000', 'US$5,030');
 check(Math.round((2740 * 1.07 + 2 * 1050) / 10) * 10 === 5030, "Panama: the couple's bill does not add up");
 for (const [aed, usd] of [[67398, 18400], [89661, 24400], [2000000, 545000], [18000, 4900], [26000, 7100], [375000, 102000]]) check(Math.abs(aed / 3.6725 - usd) <= usd * 0.01, `Dubai: AED ${aed} is not about ${money(usd)}`);
 says('dubai', 'AED 67,398 a year (US$18,400)', 'AED 89,661 (US$24,400)', 'AED 2 million (US$545,000)');
@@ -47,9 +48,9 @@ says('panama', 'US$36,000 a year', 'non-resident category', 'On the watch list',
 says('dubai', 'airspace that closes at short notice', 'as soon as the test is met', "the AED 1 million line isn't for companies", 'By official nomination only', 'the UAE is one of them', '60 days to leave');
 says('georgia', 'takes the exception away from an individual entrepreneur', 'at least GEL 50,000 (about US$19,300)', 'GEL 12,000', 'insurance of at least GEL 30,000', 'you give up your old nationality');
 says('panama', 'a ban on coming back of two to five years', 'NDM quotes US$850 a person', 'whatever visa you hold', 'a pension for life of at least US$1,000 a month');
-says('dubai', 'AED 18,000 to 26,000', 'AED 14,100', 'if the tax office accepts the application', 'pass AED 375,000 a year');
+says('dubai', 'AED 18,000 to 26,000', 'AED 14,100', 'if the tax office accepts the application', 'pass AED 375,000 in the last 12 months', 'in the next 30 days');
 for (const slug of ['dubai-vs-georgia-vs-paraguay-tax-residency', 'easiest-countries-to-get-residency']) check(/individual entrepreneur who needs a residence permit to stay lawfully/.test(text(raw(slug))) && text(raw(slug)).includes('GEL 50,000'), `${slug}: the limit on Georgia's remote-work exception is missing`);
-says('uruguay', 'form 0307', 'before 31 March', "It doesn't cover pay for work", '30 days or less', 'US$2.43 million', 'bring an interpreter', 'five alone');
+says('uruguay', 'form 0307', 'by 31 March of the next one', "It doesn't cover pay for work", '30 days or less', 'US$2.43 million', 'bring an interpreter', 'five alone');
 says('uk', "It can't post to the Gulf at the moment", '£7.75', 'checked on its own page on 24 December 2026', 'legal opinion', 'copy certified by a notary', 'São Paulo', 'Northern Ireland: £15');
 
 // 4. What was cut stays cut, and links to a heading still land.
