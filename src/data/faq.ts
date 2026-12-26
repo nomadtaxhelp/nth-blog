@@ -258,7 +258,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Does a Paraguay residence permit make me tax resident?",
-        a: "No. The permit lets you live in Paraguay, and a separate certificate from the tax office, DNIT, shows that you are tax resident. A registered taxpayer needs a RUC tax number, up-to-date filings, a valid cédula and the official record of entries and exits. DNIT issues the certificate within ten working days of an application it accepts, and it is valid for one year.",
+        a: "No. The permit lets you live in Paraguay, and a separate certificate from the tax office, DNIT, shows that you are tax resident. A registered taxpayer needs a RUC tax number, up-to-date filings, a valid cédula and the official record of entries and exits. If DNIT accepts the application, it issues the certificate within ten working days of the day you apply, and it is valid for one year.",
         seeAlso: { url: "/blog/posts/paraguay-residency-ruc-tax-certificate", label: "The permit, cédula, RUC and tax certificate explained" },
         source: { url: "https://www.dnit.gov.py/en/web/portal-institucional/w/resolucion-general-n-65-20", label: "DNIT General Resolution 65/2020" },
       },

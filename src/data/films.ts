@@ -19,8 +19,8 @@ export const filmText: Record<string, { time: string; words: string }[]> = {
 const plain = 'Felix’s words are lightly edited for reading. Where a figure differs from the guide, use the guide, because it is newer. The 0% in Paraguay is for income earned outside Paraguay.';
 const oecd = `${plain} “OECD-aligned” is Felix’s own description: the OECD does not approve or certify residencies.`;
 export const filmNote: Record<string, string> = {
-  fFu8Ag2YGUA: `${plain} Four points are shorter in the film than in the rules. The UAE also has a 90-day route, for people with a residence permit and a home, job or business there. Panama also accepts a permanent home there instead of the days. UAE company tax is 9% on taxable profit above AED 375,000, not on revenue. Georgia’s 1% rate runs up to GEL 500,000 of turnover a year (about US$193,000).`,
-  '4B19iCmO1Zw': oecd,
+  fFu8Ag2YGUA: `${plain} Six points are shorter in the film than in the rules. The UAE also has a 90-day route, for people with a residence permit and a home, job or business there, and a test for people whose main home and centre of life are in the UAE. Paraguay’s 0% on capital gains is for gains from outside Paraguay, and most gains on things you own in Paraguay are taxed at 8%. A US LLC doesn’t make income tax free by itself: what counts is where you do the work and who pays for it. Panama also accepts a permanent home there instead of the days. UAE company tax is 9% on taxable profit above AED 375,000, not on revenue. Georgia’s 1% rate runs up to GEL 500,000 of turnover a year (about US$193,000).`,
+  '4B19iCmO1Zw': `${oecd} The 100% approval rate is our record so far.`,
   eRDEvaGMi1A: oecd,
   'vWJ5DqYN-tk': plain,
 };

@@ -28,7 +28,7 @@ for (const [slug, facts] of Object.entries(pages)) {
 }
 // 24 Dec 2026, after the independent check: the 12-country guide keeps its corrections, and none of the four brings an old error back.
 const best = readFileSync(path.join(root, 'src/content/posts/best-tax-residency-digital-nomads.mdx'), 'utf8');
-for (const fact of ['Three of the 12 do this most clearly', 'Fees you bill to clients abroad count as Georgian', '90 with a residence permit and a permanent home, a UAE job or a UAE business', '€1,000,000 invested', '557.30 indexed units', 'a freelancer doesn’t', 'Croatia and Malta are missing on purpose', 'What would you pay on US$80,000']) if (!best.includes(fact)) failures.push(`best-tax-residency-digital-nomads: lost "${fact}"`);
+for (const fact of ['Three of the 12 do this most clearly', 'Fees you bill to clients abroad count as Georgian', '90 with a residence permit and a permanent home, a UAE job or a UAE business', '€1,000,000 invested', '557.30 indexed units', 'A freelancer gets no such exemption', 'Croatia and Malta are missing on purpose', 'What would you pay on US$80,000']) if (!best.includes(fact)) failures.push(`best-tax-residency-digital-nomads: lost "${fact}"`);
 const old = { 'Andorra at its old price': /€600,000|€47,500|€650,000/, 'the 90-day route with only "work there"': /home or work there|home and work there all/, 'a date for the Paraguayan certificate': /fourteen months/, 'a hedge on Article 104': /on our reading/ };
 for (const slug of [...Object.keys(pages), 'best-tax-residency-digital-nomads']) {
   const source = readFileSync(path.join(root, `src/content/posts/${slug}.mdx`), 'utf8');

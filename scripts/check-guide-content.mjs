@@ -76,7 +76,7 @@ for (const slug of ['paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-
   check(/PYG 80 million/.test(words) && /10% VAT/.test(words), `${slug}: tax on work done in Paraguay needs the PYG 80 million line and the VAT`);
   check(!/pays 8% to 10%|pay 8% to 10% there/.test(words), `${slug}: says 8% to 10% without the PYG 80 million line`);
 }
-check(/labour ministry's migration database that day/.test(text(prose('paraguay-vs-georgia-tax-residency'))), 'Georgia guide: the 1 January 2027 date belongs to the migration database');
+check(/active registration in the labour ministry's migration database on 1 March 2026/.test(text(prose('paraguay-vs-georgia-tax-residency'))), 'Georgia guide: the 1 January 2027 date belongs to the migration database');
 for (const [slug, note] of [['paraguay-residency-diy-vs-agency', /the OECD does not approve or certify residencies/], ['paraguay-residency-us-llc', /the OECD does not approve or certify residencies/], ['best-tax-residency-digital-nomads', /UAE also has a 90-day route[\s\S]*9% on taxable profit above AED 375,000/]]) {
   const [block = ''] = pages[slug].match(/<p class="film-text-note"[\s\S]*?<\/p>\s*<details class="film-text"/) ?? []; // in view, above the fold-out
   const [, spoken = ''] = pages[slug].match(/"transcript":"((?:[^"\\]|\\.)*)"/) ?? [];
