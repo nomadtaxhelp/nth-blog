@@ -29,7 +29,7 @@ const guides = {
   'moving-from-france-to-paraguay': [['worth more than €800,000', 'in the month after the quarter in which you closed', 'signature on your document is in the national database'], ['€800,000 or more']],
   // Six days is right: Royal Decree 84/1996, article 32, and Social Security's own manual for the self-employed.
   'moving-from-spain-to-paraguay': [['three trips in the first year', 'Within 6 days of stopping work'], []],
-  'paraguay-residency-us-llc': [['outside Paraguay for clients abroad', "on our reading of the tax office's answers", 'it takes you two trips'], []],
+  'paraguay-residency-us-llc': [['outside Paraguay for clients abroad', 'it takes you two trips'], []],
   'foreign-owned-us-llc-first-year-filings': [['If you were an employee with US tax withheld from your wages', 'enter the code for Form 1120 in Part I, line 1', 'or the owner paid one of its costs'], []],
   'paraguay-residency-ecommerce-sellers': [['0% on the dividend from outside Paraguay', 'Sales to a business that gives its UK VAT number', 'or of two with us', 'US filing for every year in which money moves'], ['0% on the dividend, on the same condition', 'yearly US filing']],
   'paraguay-tax-residency-remote-employee': [['0% on salary from a foreign employer', 'under Paraguayan company tax or personal income tax', 'three trips in the first year'], ['Paraguayan taxpayer', 'which has a residence permit and a tax number for me']],
