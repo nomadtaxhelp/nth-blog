@@ -32,7 +32,7 @@ const groups: { title: string; fields: Field[] }[] = [
       { name: 'lastYearDays', label: 'Nights you spent in the UK in the tax year before this one', help: 'An estimate is fine unless it is close to 90. Leave out nights outside your control, up to 60 in a year.', source: 'rfig20570', number: true },
       { name: 'yearBeforeDays', label: 'Nights you spent in the UK in the tax year before that', number: true },
       { name: 'earlierDayVisits', label: 'In either of those two years, were you also in the UK on more than 30 days without staying the night?', help: 'Those extra days can count towards the 90-day tie if you had 3 or more UK ties that year and had been UK resident shortly before it.', source: 'rfig20720', only: 'yearBeforeDays' },
-      { name: 'country', label: 'Did you spend more midnights in the UK than in any other single country?', help: 'Answer Yes if the UK shares first place.', source: 'rfig20580', only: 'recentResident' },
+      { name: 'country', label: 'Did you spend at least as many midnights in the UK as in any other single country?', help: 'Answer Yes if the UK is first, or shares first place with another country.', source: 'rfig20580', only: 'recentResident' },
     ],
   },
 ];
