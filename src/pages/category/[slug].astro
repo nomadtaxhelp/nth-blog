@@ -10,25 +10,29 @@ export const getStaticPaths: GetStaticPaths = async () => {
     paraguay: {
       label: 'Paraguay residency applications',
       question: 'Where should I start if I want to apply from abroad?',
-      answer: 'Start with your nationality and your countries of residence during the past three years. These can affect which police records you need. Once you know where each document comes from, ask how it must be certified or translated and whether you must bring the original. That gives you a realistic starting date for the appointment trip.',
+      answer: 'Start with your nationality and your countries of residence during the past three years. These can affect which police records you need. Once you know where each document comes from, ask how it must be certified or translated and whether you must bring the original. For example, if you lived outside your home country for more than one of the last three years, Migraciones asks for the police certificate from that country and proof that you lived there.',
       reading: [
         ['Check the Paraguay residency requirements before ordering records', '/blog/posts/paraguay-residency-requirements'],
         ['See how long Paraguay residency takes, from the trip to the last card', '/blog/posts/paraguay-residency-days-and-timeline'],
         ['Read how Paraguay tax residency works once you have the permit', '/blog/posts/paraguay-tax-residency-guide'],
+        ['Download the document checklist', '/blog/resources'],
+        ['Compare two quotes line by line before you pay a deposit', '/blog/resources/compare-paraguay-residency-quotes'],
         ['Check the ordinary route with Migraciones', 'https://migraciones.gov.py/residencia-temporal/'],
       ],
-      description: 'Guides on Paraguay tax residency: setup process, documents, costs, timelines, and ongoing requirements.',
+      description: 'Prepare your Paraguay residency application: which police record to order, how to certify your papers, how many trips it takes and what to budget.',
     },
     'tax-residency': {
       label: 'Tax residency when moving abroad',
       question: 'Which country’s rules should I check first?',
       answer: 'Write down where you lived and worked during the year of the move, then list the income you received before and after you left. If you keep a home in one country and work in another, the country you leave, the country you enter and the countries where you work can each raise a different question. Start with the guide that matches the decision you face.',
       reading: [
+        ['Find the short guide to the country you are leaving', '/country-guides'],
+        ['See what a tax treaty does when two countries claim you', '/blog/posts/dual-tax-residency-tie-breaker'],
         ['Work out what to ask a departure-year accountant', '/blog/posts/digital-nomad-taxes'],
         ['Check how keeping a home affects a move from Europe', '/blog/posts/european-nomad-tax-playbook'],
         ['Compare potential bases against one travel calendar', '/blog/posts/best-tax-residency-digital-nomads'],
       ],
-      description: 'How to establish, exit, and manage tax residency as a digital nomad or remote entrepreneur.',
+      description: 'When your old country stops treating you as resident, when a new one starts, and what a country where you work can still tax.',
     },
     'us-llc': {
       label: 'US LLCs for non-US founders',
@@ -36,11 +40,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
       answer: 'Start with an actual customer payment. Who signs the contract, where do you do the work, which account receives the money, and how will you pay yourself? Those details tell an adviser what to examine before recommending a company. If you already have an LLC, bring its formation documents and a record of money you put in or took out, even if the business made no sales.',
       reading: [
         ['Check a foreign-owned LLC’s first-year filing example', '/blog/posts/foreign-owned-us-llc-first-year-filings'],
+        ['See which country can tax your company while you travel', '/blog/posts/where-is-your-company-taxed-while-you-travel'],
         ['See how a US LLC fits with Paraguay residency', '/blog/posts/paraguay-residency-us-llc'],
         ['Follow a client payment into a business account', '/blog/posts/paraguay-residency-banking'],
         ['Read the IRS instructions on reportable owner transactions', 'https://www.irs.gov/instructions/i5472'],
       ],
-      description: 'Setting up and running a US LLC as a non-resident: formation, banking, compliance, and tax treatment.',
+      description: 'What a non-US owner of a US LLC has to file, how to bank and how the profit is taxed. Money you put in can mean a US return before the first sale.',
     },
   };
 

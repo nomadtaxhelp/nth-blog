@@ -64,7 +64,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Does a digital nomad visa make my income tax-free?",
-        a: "No. The visa lets you stay and work remotely, and tax follows separate rules. Malaysia, for example, taxes remote work done there once you stay 61 days or more, while Costa Rica asks its nomad permit holders for no local tax but does not make them tax residents either. Paraguay has no separate nomad visa, so remote workers apply for ordinary temporary residence.",
+        a: "No. The visa lets you stay and work remotely, and tax follows separate rules. In Malaysia, for example, an employee’s remote work is exempt only while the job there lasts 60 days or less, while Costa Rica asks its nomad permit holders for no local tax but does not make them tax residents either. Paraguay has no separate nomad visa, so remote workers apply for ordinary temporary residence.",
         seeAlso: { url: "/blog/posts/best-tax-residency-digital-nomads", label: "12 countries compared on tax, days and cost" },
       },
       {
@@ -92,7 +92,7 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "How do I stop being UK tax resident?",
-        a: "You become non-resident under HMRC’s Statutory Residence Test, which looks at a whole tax year from 6 April to 5 April. If you lived in the UK recently, fewer than 16 UK days in the year makes you non-resident, and above that it depends on your ties. You tell HMRC with form P85, or with the residence pages (SA109) if you file a tax return. The year you leave is only split in two if you meet every condition of one of HMRC’s split-year cases, and UK rent stays taxable after you go.",
+        a: "You become non-resident under HMRC’s Statutory Residence Test, which looks at a whole tax year from 6 April to 5 April. If you lived in the UK recently, fewer than 16 UK days in the year makes you non-resident, and above that it depends on your ties. You tell HMRC on the residence pages (SA109) if you file a tax return, or with form P85 if you don’t. You need both if you will work full time abroad for a UK employer for at least one full tax year. The year you leave is only split in two if you meet every condition of one of HMRC’s split-year cases, and UK rent stays taxable after you go.",
         seeAlso: { url: "/blog/posts/leaving-the-uk-tax-checklist", label: "Checklist for leaving the UK tax system" },
         source: { url: "https://www.gov.uk/tax-right-retire-abroad-return-to-uk", label: "GOV.UK, tax if you leave the UK" },
       },
@@ -104,13 +104,13 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "What is the German Wegzugsteuer, and does it apply to me?",
-        a: "It is Germany’s exit tax on company shares. It applies if you have held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares on the day you left. On request the tax can be paid in seven yearly instalments, usually against security. A freelancer with no company shares and no large fund holdings is not affected by it. Fund and ETF units count too if you held at least 1% of a fund, or if your units in one fund cost you €500,000 or more.",
+        a: "It is Germany’s exit tax on company shares. It applies if you have held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares on the day you left. On request the tax can be paid in seven yearly instalments, usually against security. A freelancer with no company shares and no large fund holdings is not affected by it. Fund and ETF units count too if you held at least 1% of a fund in the past five years, or if your units in one fund cost you €500,000 or more, as long as they show a gain overall.",
         seeAlso: { url: "/blog/posts/moving-from-germany-to-paraguay", label: "Moving from Germany to Paraguay, exit tax included" },
         source: { url: "https://www.gesetze-im-internet.de/astg/__6.html", label: "German Foreign Tax Act, section 6" },
       },
       {
         q: "Is there an exit tax when I leave the Netherlands?",
-        a: "Yes, if you own 5% or more of a company, such as your own BV, because leaving then counts as selling the shares. The tax is set down in a protective assessment, which can wait until you sell, take a dividend or the company stops. If you move outside the EU, for example to Paraguay, you must give security for it. Smaller holdings of ordinary shares are due to be covered from 2029.",
+        a: "Yes, if you own 5% or more of a company, such as your own BV, because leaving then counts as selling the shares. The tax is set down in a protective assessment, which can wait until you sell, take a dividend or the company stops. If you move outside the EU and the EEA, for example to Paraguay, you must give security for it. Smaller holdings of ordinary shares are due to be covered from 2029.",
         seeAlso: { url: "/blog/posts/leaving-the-netherlands-tax-residency", label: "Leaving the Netherlands and the Dutch exit tax" },
         source: { url: "https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/content/protective-assessment-in-the-case-of-emigration", label: "Belastingdienst, assessment on emigration" },
       },
@@ -171,7 +171,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Why Paraguay over Dubai?",
-        a: "Choose Paraguay if you keep travelling, because one visit a year is enough while your residence is temporary. Choose Dubai if you want to live there, because UAE tax residence takes 183 days a year, or 90 with a residence permit and a permanent home, job or business in the country. Paraguay charges 0% on income earned outside Paraguay. The UAE has no income tax on salary.",
+        a: "Choose Paraguay if you keep travelling, because one visit a year is enough while your residence is temporary. Choose Dubai if you want to live there, because UAE tax residence takes 183 days a year, or 90 with a residence permit and a permanent home, job or business in the country. A third test has no fixed number of days, but your main home and the centre of your life have to be there. Paraguay charges 0% on income earned outside Paraguay. The UAE has no income tax on salary.",
         seeAlso: { url: "/blog/posts/paraguay-vs-dubai-tax-residency", label: "Paraguay vs Dubai tax residency compared" },
       },
       {
@@ -200,7 +200,7 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "How does Paraguay’s tax system work?",
-        a: "Paraguay taxes income that comes from Paraguay and charges 0% personal income tax on income earned outside Paraguay. For work, the place where you do it decides. A website you build in Mexico for a German client is outside the tax, and the same job done in Asunción is taxed at 8% to 10% once such work brings in more than PYG 80 million a year (about US$12,800). A freelancer also owes 10% VAT on work done there.",
+        a: "Paraguay taxes income that comes from Paraguay and charges 0% personal income tax on income earned outside Paraguay. For work, the place where you do it decides, unless your client pays Paraguayan company tax or personal income tax. A website you build in Mexico for a German client is outside the tax, and the same job done in Asunción is taxed at 8% to 10% once such work brings in more than PYG 80 million a year (about US$12,800). A freelancer also owes 10% VAT on work done there.",
         seeAlso: { url: "/blog/posts/paraguay-foreign-income-tax", label: "Tax in Paraguay: rates and worked examples" },
         source: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 48, 60 and 69" },
       },
@@ -224,13 +224,13 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Can I get Paraguay residency without going there?",
-        a: "No. Migraciones requires you to apply in person, so plan about 4 to 7 days in Asunción. You can leave as soon as you have filed, and a legal representative can follow the case while you are away. Anyone who offers residency without a trip is not describing the ordinary route.",
+        a: "No. Migraciones requires you to apply in person, so plan about 4 to 7 days in Asunción for the first trip. The full setup takes two trips with us, or three on your own. You can leave as soon as you have filed, and a legal representative can follow the case while you are away. Anyone who offers residency without a trip is not describing the ordinary route.",
         seeAlso: { url: "/blog/posts/is-paraguay-tax-residency-legit", label: "How to check a Paraguay residency provider" },
         source: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones, temporary residence checklist" },
       },
       {
         q: "How long does Paraguay residency take to set up?",
-        a: "You need about 4 to 7 days in Paraguay to file. After that we normally allow 2 to 4 months for the residence permit and 6 to 10 months for the cédula, the ID card, both counted from the application. A tax residence certificate takes about a year from filing. You can leave while you wait. These are our planning times in December 2026, not government deadlines.",
+        a: "You need about 4 to 7 days in Paraguay to file. The full setup takes two trips with us, or three on your own. After the first trip we normally allow 2 to 4 months for the residence permit and 6 to 10 months for the cédula, the ID card, both counted from the application. A tax residence certificate takes about a year from filing. You can leave while you wait. These are our planning times in December 2026, not government deadlines.",
         seeAlso: { url: "/blog/posts/paraguay-residency-days-and-timeline", label: "How long Paraguay residency takes" },
       },
       {
@@ -246,7 +246,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "What documents do I need for Paraguay residency?",
-        a: "A valid passport or national ID, proof of entry such as your entry stamp, a birth certificate, a police certificate and, if it applies to you, a marriage, divorce or death record. Papers from abroad need an apostille and, unless they are in Spanish, a Spanish translation. You get two more records during the trip, one from INTERPOL and one from the Paraguayan police.",
+        a: "A valid passport or national ID, proof of entry such as your entry stamp, a birth certificate, a police certificate and, if it applies to you, a marriage, divorce or death record. Papers from abroad need an apostille, or legalisation at the Paraguayan consulate if your country isn’t in the Hague Convention. They also need a Spanish translation, unless they are in Spanish or are Brazilian papers in Portuguese. The police certificate is asked for from the age of 14. You get two more records during the trip, one from INTERPOL and one from the Paraguayan police.",
         seeAlso: { url: "/blog/posts/paraguay-residency-requirements", label: "Paraguay residency requirements, document by document" },
         source: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones, temporary residence checklist" },
       },
@@ -294,9 +294,9 @@ export const faqSections: FAQSection[] = [
     items: [
       {
         q: "Is Paraguay residency actually legitimate?",
-        a: "Yes. Migraciones grants it under Law 6984/2022, and it approved 46,879 applications between January and September 2026, according to Diario HOY. Bad sellers do exist, so check the company, the contract and the papers it promises before you pay.",
+        a: "Yes. Migraciones grants it under Law 6984/2022, and it approved 46,879 applications between January and September 2026, according to its own count. Bad sellers do exist, so check the company, the contract and the papers it promises before you pay.",
         seeAlso: { url: "/blog/posts/is-paraguay-tax-residency-legit", label: "Is Paraguay tax residency legit?" },
-        source: { url: "https://www.hoy.com.py/nacionales/2026/10/30/paraguay-bate-record-historico-de-solicitudes-de-residencia-en-lo-que-va-del-ano", label: "Diario HOY, 30 October 2026" },
+        source: { url: "https://migraciones.gov.py/dnm-alcanzo-un-nuevo-record-historico-de-residencias-y-supero-en-septiembre-el-total-de-solicitudes-durante-todo-2025/", label: "Migraciones, residence figures to September 2026" },
       },
       {
         q: "Is Paraguay tax residency a myth for digital nomads?",
@@ -322,7 +322,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "What is CRS, and how does it affect me?",
-        a: "CRS is the system that countries use to send each other bank account details automatically, and Paraguay is due to start by 2028. Your bank asks where you are tax resident and reports the account to that country. If you have moved properly and told your banks the truth, this changes nothing for you.",
+        a: "CRS is the system that countries use to send each other bank account details automatically, and Paraguay is due to start by 2028. Your bank asks where you are tax resident and reports the account to its own tax office, which passes it on to that country if the two exchange data. If you have moved properly and told your banks the truth, this changes nothing for you.",
         seeAlso: { url: "/blog/posts/paraguay-crs-bank-reporting", label: "What banks report, and from when" },
         source: { url: "https://www.oecd.org/content/dam/oecd/en/networks/global-forum-tax-transparency/aeoi-commitments.pdf", label: "OECD list of commitments, 8 December 2026" },
       },
@@ -346,13 +346,13 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "Do I have to report crypto in Paraguay?",
-        a: "Yes, if you are resident and your crypto transactions pass US$5,000 in a year. General Resolution 47/2026 brought in a yearly information return, starting with the 2026 tax year. The US$5,000 counts what you moved and not what you gained, and it covers foreign platforms and your own wallet too.",
+        a: "Yes, if you are resident and your crypto transactions pass US$5,000 in a year. General Resolution 47/2026 brought in a yearly information return, starting with the 2026 tax year. The US$5,000 counts what you moved and not what you gained, and it covers what you do on foreign platforms or without any platform. The first return covers 2026 and is due in March 2027.",
         seeAlso: { url: "/blog/posts/paraguay-crypto-tax-residency", label: "DNIT’s 2026 crypto reporting rules" },
         source: { url: "https://www.dnit.gov.py/en/web/portal-institucional/w/resoluci%C3%B3n-general-dnit-n%C2%B0-47/26", label: "DNIT General Resolution 47/2026" },
       },
       {
         q: "What counts as selling crypto for tax?",
-        a: "In the UK, selling for money, swapping one coin for another, paying with coins and giving them away all count. Moving coins between your own wallets does not. Other countries keep their own lists, so check the rules of the country where you are tax resident on the day.",
+        a: "In the UK, selling for money, swapping one coin for another, paying with coins and giving them away all count. A gift to your spouse, your civil partner or a charity is the exception. Moving coins between your own wallets does not. Other countries keep their own lists, so check the rules of the country where you are tax resident on the day.",
         seeAlso: { url: "/blog/posts/paraguay-crypto-tax-residency", label: "Build your transaction file first" },
         source: { url: "https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets", label: "GOV.UK, tax on cryptoassets" },
       },

@@ -56,7 +56,7 @@ const terms = [
     name: 'IRP (Impuesto a la Renta Personal)',
     section: 'Paraguay',
     definition:
-      "Paraguay's personal income tax. A resident pays 8% to 10% on what is left, after deductions, of the pay for work done in Paraguay, but only once the gross income from that work passes PYG 80 million in a year, about US$12,800. Income earned outside Paraguay is taxed at 0%. The exception is a fee for work done abroad when both you and the client are Paraguayan taxpayers, because the law counts it as Paraguayan income.",
+      "Paraguay's personal income tax. A resident pays 8% to 10% on what is left, after deductions, of the pay for work done in Paraguay, but only once the gross income from that work passes PYG 80 million in a year, about US$12,800. Income earned outside Paraguay is taxed at 0%. The exception is a fee for work done abroad when your client pays Paraguayan company tax or personal income tax, because the law counts it as Paraguayan income.",
     seeAlso: { url: "https://www.bacn.gov.py/leyes-paraguayas/9332/ley-n-6380-de-modernizaci-n-y-simplificaci-n-del-sistema-tributario-nacional", label: "Law 6380/2019, Articles 47, 48, 62 and 69" },
     guide: { url: "/blog/posts/paraguay-foreign-income-tax", label: "Tax in Paraguay, with rates and examples" },
   },
@@ -155,7 +155,7 @@ const terms = [
     name: 'Traductor público (sworn translator)',
     section: 'Paraguayan offices and papers',
     definition:
-      "A translator who is registered in Paraguay and whose Spanish translations the public offices accept. A translator authorised in another country can do the work as well, but then the translation needs an apostille of its own. Having your papers translated in Paraguay saves that step.",
+      "A translator who is registered in Paraguay and whose Spanish translations the public offices accept. A translator authorised in another country can do the work as well, but then the translation needs an apostille or legalisation of its own. Having your papers translated in Paraguay saves that step.",
     seeAlso: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones on translations" },
     guide: { url: "/blog/posts/paraguay-residency-requirements#do-your-documents-need-an-apostille-and-a-spanish-translation", label: "Apostille first, then the translation" },
   },
@@ -180,6 +180,14 @@ const terms = [
 
   // Tax exit & residency tests
   {
+    id: 'tax-residence',
+    name: 'Tax residence (tax residency)',
+    section: 'Tax exit tests',
+    definition:
+      "The status that lets a country tax you as one of its own, often on income from anywhere in the world. Each country decides it by its own rules on days, homes, family and work, so two countries can claim you for the same year. It is separate from citizenship and from a residence permit.",
+    seeAlso: { url: '/blog/posts/dual-tax-residency-tie-breaker', label: 'What happens when two countries claim you' },
+  },
+  {
     id: 'uk-srt',
     name: 'UK SRT (Statutory Residence Test)',
     section: 'Tax exit tests',
@@ -193,7 +201,7 @@ const terms = [
     name: 'Wegzugsteuer (German exit tax)',
     section: 'Tax exit tests',
     definition:
-      "Germany’s exit tax on company shares. It applies if you held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares when you left. Fund and ETF units count too if you held at least 1% of a fund, or if your units in one fund cost you €500,000 or more.",
+      "Germany’s exit tax on company shares. It applies if you held at least 1% of a company in the past five years and were fully taxable in Germany for at least seven of the last twelve years. Germany then taxes you as if you had sold the shares when you left. Fund and ETF units count too if you held at least 1% of a fund in the past five years, or if your units in one fund cost you €500,000 or more, as long as they show a gain overall.",
     seeAlso: { url: "https://www.gesetze-im-internet.de/astg/__6.html", label: "German Foreign Tax Act, section 6" },
     guide: { url: "/blog/posts/moving-from-germany-to-paraguay", label: "Moving from Germany to Paraguay" },
   },
@@ -220,7 +228,8 @@ const terms = [
     section: 'Tax exit tests',
     definition:
       'Common shorthand for the 183-day rule that many countries use as one (not the only) test of tax residency. Spending 183+ days in country X usually triggers residency in X. Falling under doesn\'t automatically make you non-resident; countries also look at family, home, business control, and centre of vital interests.',
-    seeAlso: { url: '/blog/posts/can-digital-nomads-be-tax-resident-nowhere', label: 'Can you be tax resident nowhere?' },
+    seeAlso: { url: '/blog/posts/183-day-rule-tax-residency', label: 'How 31 countries count the days' },
+    guide: { url: '/blog/posts/can-digital-nomads-be-tax-resident-nowhere', label: 'Can you be tax resident nowhere?' },
   },
   {
     id: 'centre-of-vital-interests',
@@ -268,9 +277,26 @@ const terms = [
     name: 'OECD CRS (Common Reporting Standard)',
     section: 'International compliance',
     definition:
-      "The system countries use to send each other bank account details automatically. Your bank asks where you are tax resident and reports the account to that country, if the two exchange data. Paraguay has not started yet: the OECD’s list of 8 December 2026 has it starting by 2028.",
+      "The system countries use to send each other bank account details automatically. Your bank asks where you are tax resident and reports the account to its own tax office, which passes it on to that country if the two exchange data. Paraguay has not started yet: the OECD’s list of 8 December 2026 has it starting by 2028.",
     seeAlso: { url: '/blog/posts/paraguay-crs-bank-reporting', label: 'Is Paraguay a CRS country?' },
     guide: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'How to fill in a bank’s tax residency form' },
+  },
+  {
+    id: 'self-certification',
+    name: 'Self-certification (bank tax form)',
+    section: 'International compliance',
+    definition:
+      "The form on which you tell a bank every country where you are tax resident and your tax number in each. You sign it yourself, so it is not a certificate from a tax office. A new form given to a UK bank since 1 January 2026 has to list every country, even if a tax treaty would pick only one of them.",
+    seeAlso: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'A bank form filled in line by line' },
+    guide: { url: 'https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim402015', label: 'HMRC on listing every country' },
+  },
+  {
+    id: 'tin',
+    name: 'TIN (Tax Identification Number)',
+    section: 'International compliance',
+    definition:
+      "The number a tax office knows you by. Bank forms ask for one for each country where you are tax resident. For Paraguay it is your own RUC with its check digit, and not your cédula number by itself or your company’s number.",
+    seeAlso: { url: '/blog/posts/bank-tax-residency-self-certification-paraguay', label: 'Where the number goes on a bank form' },
   },
   {
     id: 'fatca',
@@ -299,7 +325,7 @@ const terms = [
     name: 'Apostille',
     section: 'International compliance',
     definition:
-      'A certificate that proves the signature and seal on a public document are genuine, so other countries in the Hague Convention accept it. It does not check what the document says. For Paraguay you need one on your birth certificate, your police certificate and, if it applies to you, your marriage or divorce record.',
+      'A certificate that proves the signature and seal on a public document are genuine, so other countries in the Hague Convention accept it. It does not check what the document says. For Paraguay you need one on your birth certificate, your police certificate and, if it applies to you, your marriage or divorce record. If the country that issued the paper is not in the convention, the Paraguayan consulate legalises it instead.',
     seeAlso: { url: 'https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille', label: 'Hague Conference on the apostille' },
     guide: { url: '/blog/posts/police-certificate-apostille-paraguay-residency', label: 'Which police certificate you need and how to get it apostilled' },
   },
@@ -334,7 +360,7 @@ const terms = [
     name: 'UAE / Dubai tax',
     section: 'Other regimes',
     definition:
-      "The UAE has no income tax on salary. Tax residence takes 183 days in 12 months, or 90 if you hold a residence permit and have a permanent home, a job or a business there. If you work in your own name, corporate tax starts once your business turnover passes AED 1 million in a calendar year. A company comes under it from the start. The rate for both is normally 0% on the first AED 375,000 of profit and 9% above it. A residence permit by itself does not make you tax resident.",
+      "The UAE has no income tax on salary. Tax residence takes 183 days in 12 months, or 90 if you hold a residence permit and have a permanent home, a job or a business there. A third test has no fixed number of days, for people whose main home and centre of life are there. If you work in your own name, corporate tax starts once your business turnover passes AED 1 million in a calendar year. A company comes under it from the start. The rate for both is normally 0% on the first AED 375,000 of profit and 9% above it. A residence permit by itself does not make you tax resident.",
     seeAlso: { url: '/blog/posts/paraguay-vs-dubai-tax-residency', label: 'Paraguay vs Dubai tax residency' },
   },
 ];
