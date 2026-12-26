@@ -1,15 +1,17 @@
 ---
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
+  label?: string;
+  title?: string;
 }
 
-const { headings } = Astro.props;
+const { headings, label = 'Table of contents', title = 'In this post' } = Astro.props;
 const tocHeadings = headings.filter((h) => h.depth === 2);
 ---
 
 {tocHeadings.length > 1 && (
-  <nav class="surface-muted p-5 sm:p-6 mb-6" aria-label="Table of contents">
-    <p class="font-heading font-semibold text-cream-100 text-xs uppercase tracking-[0.15em] mb-3">In this post</p>
+  <nav class="surface-muted p-5 sm:p-6 mb-6" aria-label={label}>
+    <p class="font-heading font-semibold text-cream-100 text-xs uppercase tracking-[0.15em] mb-3">{title}</p>
     <ol class="list-none p-0 m-0">
       {tocHeadings.map((heading) => (
         <li class="m-0">

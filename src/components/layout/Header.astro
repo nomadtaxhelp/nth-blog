@@ -1,36 +1,39 @@
 ---
 // The menu of the main site (24 Dec 2026): the same four links as SiteFrame.tsx in remix-of-nth-website-v2 and /services.
 // Where that menu has "Talk to Felix", the blog keeps its two offers.
-import { choices } from '../../lib/choices';
+// The German and the Dutch page show the same menu in their own words (src/lib/languages.ts).
+import { offersFor, translator, type Lang } from '../../lib/languages';
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = translator(lang);
 const menu = [
-  { label: 'Services', href: '/services' },
-  { label: 'Client stories', href: '/reviews' },
-  { label: 'Guides', href: '/blog' },
-  { label: 'About', href: '/our-story' },
+  { label: t('Services'), href: '/services' },
+  { label: t('Client stories'), href: '/reviews' },
+  { label: t('Guides'), href: '/blog' },
+  { label: t('About'), href: '/our-story' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '');
 const current = (href: string) => href !== '/blog' ? undefined : path === '/blog' ? 'page' : 'true';
-const [lead, other] = choices(Astro.url.pathname);
+const [lead, other] = offersFor(lang, Astro.url.pathname);
 ---
 
 <header class="site-header">
   <div class="site-header-row">
     <a class="site-brand" href="/"><img src="/blog/brand/nth-oneline-green.svg" alt="Nomad Tax Help" width="200" height="26" /></a>
-    <nav class="site-nav" aria-label="Main navigation">
+    <nav class="site-nav" aria-label={t('Main navigation')}>
       {menu.map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </nav>
     <span class="site-offers" data-offer-placement="header">
       <a class="site-offer-second" href={other.href}>{other.label}</a>
       <a class="site-offer-lead" href={lead.href}>{lead.label}</a>
     </span>
-    <button type="button" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <button type="button" id="mobile-menu-btn" aria-label={t('Menu')} aria-expanded="false" aria-controls="mobile-menu">
       <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path class="menu-open" d="M4 6h16M4 12h16M4 18h16" />
         <path class="menu-close" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
-  <nav id="mobile-menu" aria-label="Phone menu" hidden>
+  <nav id="mobile-menu" aria-label={t('Phone menu')} hidden>
     {menu.map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
     <span data-offer-placement="header">
       <a class="site-offer-lead" href={lead.href}>{lead.label}</a>

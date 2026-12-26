@@ -1,0 +1,136 @@
+---
+// The layout of a guide in German or Dutch (src/pages/de, src/pages/nl). It looks like PostLayout, with the words
+// around the article in the page's own language. The public address has no /blog in it: the main site passes it on
+// (vercel.json in remix-of-nth-website-v2), and that address is the canonical one. No hreflang: no English page is the
+// same page in another language.
+import BaseLayout from './BaseLayout.astro';
+import AnswerCapsule from '../post/AnswerCapsule.astro';
+import TableOfContents from '../post/TableOfContents.astro';
+import FAQAccordion from '../post/FAQAccordion.astro';
+import TwoChoices from '../cta/TwoChoices.astro';
+import saved from '../../data/saved-copies.json';
+import { companyRecord } from '../../data/felix';
+import { englishNotice, locales, offersFor, translator, type Lang } from '../../lib/languages';
+
+interface Props {
+  frontmatter: {
+    lang: Exclude<Lang, 'en'>;
+    path: string; title: string; heading: string; description: string; answer: string; about: string;
+    publishDate: string; updatedDate: string; readingTime: number;
+    more: { href: string; label: string }[];
+    sources: { name: string; url: string }[];
+    faqItems: { question: string; answer: string }[];
+    notice: string;
+  };
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { frontmatter: page, headings } = Astro.props;
+const t = translator(page.lang);
+const canonicalUrl = `https://nomadtaxhelp.com${page.path}`;
+const savedCopies: Record<string, string> = saved;
+const [setup, masterclass] = offersFor(page.lang, page.path);
+const notice = englishNotice[page.lang];
+const day = (date: string) => new Date(date).toLocaleDateString(locales[page.lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${canonicalUrl}#article`,
+      headline: page.heading,
+      description: page.description,
+      author: companyRecord,
+      publisher: companyRecord,
+      datePublished: new Date(page.publishDate).toISOString(),
+      dateModified: new Date(page.updatedDate).toISOString(),
+      image: 'https://nomadtaxhelp.com/brand/nth-social.png?v=20261111',
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      publishingPrinciples: 'https://nomadtaxhelp.com/blog/about#how-we-check-our-guides',
+      inLanguage: page.lang,
+      about: page.about,
+      url: canonicalUrl,
+      citation: page.sources.map(({ url }) => url),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Nomad Tax Help', item: 'https://nomadtaxhelp.com/' },
+        { '@type': 'ListItem', position: 2, name: page.heading },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: page.lang,
+      mainEntity: page.faqItems.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={page.title} description={page.description} canonicalUrl={canonicalUrl} ogType="article" jsonLd={jsonLd} lang={page.lang}>
+  <article class="language-page max-w-[1200px] mx-auto px-5 sm:px-8 py-10">
+    <nav class="text-sm text-cream-soft/60 mb-5" aria-label={t('Breadcrumb')}>
+      <ol class="flex items-center gap-1.5 flex-wrap">
+        <li><a href="/" class="inline-block py-1.5 hover:text-amber-600 no-underline text-cream-soft/60">Nomad Tax Help</a></li>
+        <li class="text-cream-soft/40">/</li>
+        <li class="text-cream-100">{page.about}</li>
+      </ol>
+    </nav>
+
+    <div class="post-layout lg:grid lg:grid-cols-[1fr_300px] lg:gap-10">
+      <div class="post-main max-w-[760px]">
+        <h1 class="text-3xl sm:text-5xl text-cream-100 font-heading font-bold leading-[1.1] tracking-[-0.01em] mb-5">{page.heading}</h1>
+        <p class="flex flex-wrap items-center gap-3 text-sm text-cream-soft/70 mb-8">
+          <span>Nomad Tax Help</span>
+          <span class="text-cream-soft/30">&middot;</span>
+          <time datetime={page.updatedDate}>{t('Updated')} {day(page.updatedDate)}</time>
+          <span class="text-cream-soft/30">&middot;</span>
+          <span>{page.readingTime} {t('min read')}</span>
+        </p>
+
+        <AnswerCapsule text={page.answer} label={t('The short answer')} />
+
+        <aside class="surface-muted p-5 sm:p-6 mb-6" data-english-notice>
+          <p class="font-heading font-semibold text-cream-100 text-base mb-2">{notice.title}</p>
+          <p class="text-base leading-relaxed text-cream-soft m-0">{notice.text}</p>
+          <p class="mt-3 mb-0 flex flex-wrap gap-x-6 gap-y-1" data-offer-placement="notice">
+            {[setup, masterclass].map((offer) => <a href={offer.href} class="inline-block py-1.5 font-semibold underline underline-offset-4 hover:no-underline">{offer.button}</a>)}
+          </p>
+        </aside>
+
+        <TableOfContents headings={headings} label={t('Table of contents')} title={t('In this post')} />
+
+        <div class="post-reading bg-cream-100 text-teal-900 mt-10 p-6 sm:p-10" style="border-radius: 0.625rem; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);">
+          <div class="prose">
+            <slot />
+            <section aria-label={t('Sources')}>
+              <h2>{t('Sources')}</h2>
+              <ul>{page.sources.map(({ name, url }) => <li><a href={url}>{name}</a>{savedCopies[url] && <> (<a href={`https://web.archive.org/web/${savedCopies[url]}/${url}`}>{t('saved copy')}</a>)</>}</li>)}</ul>
+            </section>
+            <p class="guide-notice">{page.notice}</p>
+          </div>
+        </div>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-heading font-bold text-cream-100 mb-6">{t('Frequently asked questions')}</h2>
+          <FAQAccordion items={page.faqItems} />
+        </section>
+
+        <TwoChoices placement="end" lang={page.lang} />
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 space-y-5">
+          <TwoChoices placement="sidebar" size="small" lang={page.lang} />
+          <nav class="surface-muted p-5" aria-label={t('More in English')}>
+            <p class="font-heading font-semibold text-cream-100 text-xs uppercase tracking-[0.15em] mb-3">{t('More in English')}</p>
+            <ul class="list-none m-0 p-0 space-y-2.5">
+              {page.more.map(({ href, label }) => <li><a href={href} hreflang="en" class="text-sm font-body leading-snug underline underline-offset-4 hover:no-underline">{label}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

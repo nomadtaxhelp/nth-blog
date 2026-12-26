@@ -1,10 +1,11 @@
 ---
 // The two offers side by side ("full") or stacked in a narrow space ("small"). Wording and order: src/lib/choices.ts.
-import { approval, choices, clientStory, setup } from '../../lib/choices';
-interface Props { placement: 'end' | 'inline' | 'sidebar' | 'popup'; size?: 'full' | 'small'; heading?: string }
-const { placement, size = 'full', heading = 'Two ways to get your Paraguay residency' } = Astro.props;
-const offers = choices(Astro.url.pathname);
-const story = clientStory(Astro.url.pathname);
+import { approval, clientStory, setup } from '../../lib/choices';
+import { offersFor, proofIn, translator, type Lang } from '../../lib/languages';
+interface Props { placement: 'end' | 'inline' | 'sidebar' | 'popup'; size?: 'full' | 'small'; heading?: string; lang?: Lang }
+const { placement, size = 'full', lang = 'en', heading = translator(lang)('Two ways to get your Paraguay residency') } = Astro.props;
+const offers = offersFor(lang, Astro.url.pathname);
+const proof = lang === 'en' ? { approval, story: clientStory(Astro.url.pathname) } : proofIn(lang);
 ---
 
 <div class:list={['two-choices', `two-choices-${size}`]} data-offer-placement={placement}>
@@ -14,7 +15,7 @@ const story = clientStory(Astro.url.pathname);
       <div class:list={['two-choices-card', i === 0 && 'two-choices-lead']}>
         <p class="two-choices-title">{offer.title}</p>
         <p class="two-choices-text">{size === 'full' ? offer.text : offer.short}</p>
-        {offer === setup && <p class="two-choices-text two-choices-proof"><strong>{approval}</strong> <a href={story.href}>{story.label}</a>.</p>}
+        {offer.href === setup.href && <p class="two-choices-text two-choices-proof"><strong>{proof.approval}</strong> <a href={proof.story.href}>{proof.story.label}</a>.</p>}
         <a class="two-choices-button" href={offer.href}>{offer.button}</a>
       </div>
     ))}

@@ -4,6 +4,7 @@ import Footer from './Footer.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { organization } from '../../data/felix';
+import { translator, type Lang } from '../../lib/languages';
 import { POSTHOG_SNIPPET } from '../../lib/posthogSnippet';
 import '../../styles/global.css';
 import '../../styles/green-brand.css';
@@ -19,6 +20,7 @@ interface Props {
   markdownUrl?: string;
   editorial?: boolean;
   noindex?: boolean;
+  lang?: Lang;
 }
 
 const {
@@ -32,7 +34,9 @@ const {
   markdownUrl,
   editorial = false,
   noindex = false,
+  lang = 'en',
 } = Astro.props;
+const t = translator(lang);
 
 // PostHog: the shared head script (src/lib/posthogSnippet.ts), then this blog's own named events, which run only where
 // PostHog loaded (the live site). Loaded via Fragment set:html to bypass Astro's JSX parsing of script body.
@@ -95,13 +99,13 @@ const pageJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': 'https://nomadtaxhelp.com/#website', url: 'https://nomadtaxhelp.com/', name: 'Nomad Tax Help', publisher: { '@id': organizationJsonLd['@id'] }, inLanguage: 'en' },
-    { '@type': collectionPage ? 'CollectionPage' : 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: title, description, inLanguage: 'en', isPartOf: { '@id': 'https://nomadtaxhelp.com/#website' }, ...pageEntity },
+    { '@type': collectionPage ? 'CollectionPage' : 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: title, description, inLanguage: lang, isPartOf: { '@id': 'https://nomadtaxhelp.com/#website' }, ...pageEntity },
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     {/* Google tag: the Google Tag Manager container GTM-NHKKVFGJ (Google Ads; Google's install code, 10 Dec 2026). */}
     <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHKKVFGJ"></script>
@@ -204,17 +208,17 @@ const pageJsonLd = {
     <slot name="head" />
   </head>
   <body class:list={["min-h-screen flex flex-col", editorial ? "editorial-library" : "green-editorial", Astro.url.pathname.includes("choose-paraguay-residency-agency") && "decision-guide"]}>
-    <Header />
+    <Header lang={lang} />
     <main class="flex-1">
       <slot />
     </main>
-    {!editorial && <Footer />}
+    {!editorial && <Footer lang={lang} />}
 
     {/* Sitewide lightbox. Any element with [data-lightbox] becomes a trigger
         that opens its target image in a modal. Falls back to opening the
         image as a link if JS is disabled. */}
-    <dialog id="global-lightbox" class="lightbox-dialog" aria-label="Image viewer">
-      <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <dialog id="global-lightbox" class="lightbox-dialog" aria-label={t('Image viewer')}>
+      <button type="button" class="lightbox-close" aria-label={t('Close')}>&times;</button>
       <img id="lightbox-img" alt="" />
     </dialog>
 
