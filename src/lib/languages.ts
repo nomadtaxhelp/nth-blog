@@ -34,19 +34,19 @@ const words: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
     'All rights reserved.': 'Alle Rechte vorbehalten.',
   },
   nl: {
-    Services: 'Onze hulp', 'Client stories': 'Klantverhalen', Guides: 'Gidsen', About: 'Over ons',
+    Services: 'Diensten', 'Client stories': 'Klantverhalen', Guides: 'Gidsen', About: 'Over ons',
     'Main navigation': 'Hoofdmenu', Menu: 'Menu', 'Phone menu': 'Menu op je telefoon',
     Breadcrumb: 'Je bent hier', 'Table of contents': 'Inhoud', 'In this post': 'Op deze pagina', 'The short answer': 'Het korte antwoord',
-    Updated: 'Bijgewerkt op', 'min read': 'min. lezen', 'Frequently asked questions': 'Veelgestelde vragen', Sources: 'Bronnen', 'saved copy': 'bewaarde kopie',
+    Updated: 'Bijgewerkt op', 'min read': 'min. leestijd', 'Frequently asked questions': 'Veelgestelde vragen', Sources: 'Bronnen', 'saved copy': 'bewaarde kopie',
     'Two ways to get your Paraguay residency': 'Twee manieren om je verblijfsvergunning te regelen',
     'More in English': 'Meer in het Engels',
     'Image viewer': 'Afbeelding bekijken', Close: 'Sluiten',
     'Ready to get your Paraguay residency?': 'Klaar om je verblijfsvergunning te regelen?',
     'Have our team do it all for you, or learn how to do it yourself with the masterclass.': 'Ons team regelt alles voor je, of je leert in de masterclass hoe je het zelf doet. Beide zijn in het Engels.',
     'Paraguay residency': 'Paraguay', 'About us': 'Over ons', 'About Nomad Tax Help': 'Over Nomad Tax Help', Links: 'Links', Contact: 'Contact',
-    'Paraguay residency services': 'Onze hulp', 'For digital nomads': 'Voor digital nomads', 'For founders': 'Voor ondernemers',
+    'Paraguay residency services': 'Diensten', 'For digital nomads': 'Voor digital nomads', 'For founders': 'Voor ondernemers',
     'Country guides': 'Gidsen per land', 'Paraguay residency FAQs': 'Vragen over Paraguay',
-    Pricing: 'Prijzen', 'Our 120% guarantee': 'Onze garantie van 120%', 'Client reviews': 'Klantbeoordelingen',
+    Pricing: 'Prijzen', 'Our 120% guarantee': 'Onze 120%-garantie', 'Client reviews': 'Klantbeoordelingen',
     'Is Nomad Tax Help legit?': 'Is Nomad Tax Help te vertrouwen?', 'Felix Yanez-Bowker': 'Felix Yanez-Bowker', 'Questions and answers': 'Vragen en antwoorden',
     'Paraguay residency masterclass': 'Masterclass over Paraguay',
     'All guides': 'Alle gidsen', FAQ: 'Veelgestelde vragen', Glossary: 'Begrippenlijst', 'Main Site': 'Homepage',
@@ -79,7 +79,7 @@ export const englishNotice = {
   },
   nl: {
     title: 'Wij werken in het Engels',
-    text: 'Alleen deze pagina is in het Nederlands. Onze videocursus, het aanvraagformulier, alle gesprekken en de begeleiding zijn in het Engels. Bij de instanties in Paraguay gaat er iemand van ons team mee die het Spaans voor je vertaalt.',
+    text: 'Alleen deze pagina is in het Nederlands. Onze videocursus, het aanvraagformulier, alle gesprekken en de begeleiding zijn in het Engels. Kies je voor de volledige begeleiding, dan gaat er in Paraguay iemand van ons team mee naar elke afspraak en vertaalt die het Spaans voor je.',
   },
 };
 
