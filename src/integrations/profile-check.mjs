@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
-const FINGERPRINT = '7758c26c7796fefb'; // the same value in all three code bases
+const FINGERPRINT = '2c83f5f2e7d5063e'; // the same value in all three code bases
 const file = readFileSync(new URL('../data/company-record.json', import.meta.url), 'utf8');
 const RECORD = Object.entries(JSON.parse(file));
 
