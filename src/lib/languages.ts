@@ -11,11 +11,11 @@ export const locales = { en: 'en-GB', de: 'de-DE', nl: 'nl-NL' } as const;
 const words: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   de: {
     // Header
-    Services: 'Leistungen', 'Client stories': 'Kundenberichte', Guides: 'Ratgeber', About: 'Über uns',
+    Services: 'Leistungen', 'Client stories': 'Kundenstimmen', Guides: 'Ratgeber', About: 'Über uns',
     'Main navigation': 'Hauptmenü', Menu: 'Menü', 'Phone menu': 'Menü auf dem Handy',
     // Page
     Breadcrumb: 'Du bist hier', 'Table of contents': 'Inhalt', 'In this post': 'Auf dieser Seite', 'The short answer': 'Kurz gesagt',
-    Updated: 'Stand', 'min read': 'Min. Lesezeit', 'Frequently asked questions': 'Häufige Fragen', Sources: 'Quellen', 'saved copy': 'gespeicherte Kopie',
+    Updated: 'Stand', 'min read': 'Min. Lesezeit', 'Frequently asked questions': 'Häufige Fragen', Sources: 'Quellen', 'saved copy': 'archivierte Kopie',
     'Two ways to get your Paraguay residency': 'Zwei Wege zu deiner Aufenthaltsgenehmigung',
     'More in English': 'Mehr auf Englisch',
     'Image viewer': 'Bildanzeige', Close: 'Schließen',
@@ -75,7 +75,7 @@ export const footerText = {
 export const englishNotice = {
   de: {
     title: 'Wir arbeiten auf Englisch',
-    text: 'Nur diese Seite ist auf Deutsch. Unser Videokurs, das Anmeldeformular, alle Gespräche und die Betreuung sind auf Englisch. Zu den Behörden in Paraguay kommt jemand aus unserem Team mit und übersetzt aus dem Spanischen.',
+    text: 'Nur diese Seite ist auf Deutsch. Unser Videokurs, das Anmeldeformular, alle Gespräche und die Betreuung sind auf Englisch. Buchst du unseren Komplettservice, kommt jemand aus unserem Team mit zu den Behörden in Paraguay und übersetzt aus dem Spanischen.',
   },
   nl: {
     title: 'Wij werken in het Engels',
@@ -87,7 +87,7 @@ const offersIn: Record<Exclude<Lang, 'en'>, { setup: Omit<typeof setup, 'href'>;
   de: {
     setup: {
       title: 'Unser Team macht es für dich',
-      text: 'Wir kümmern uns um deine Aufenthaltsgenehmigung, die Cédula, die Steuernummer, deine US-Firma und die Kontoanträge. Wir holen dich am Flughafen ab und sind bei jedem Termin dabei. Das kostet 5.950 Dollar, inklusive der staatlichen Gebühr für die befristete Aufenthaltsgenehmigung. Lehnt Paraguay ab, nachdem wir deine Unterlagen freigegeben haben, bekommst du 120 % zurück.',
+      text: 'Wir kümmern uns um deine Aufenthaltsgenehmigung, die Cédula, die Steuernummer, deine US-Firma und die Kontoanträge. Wir holen dich am Flughafen ab und sind bei jedem Termin dabei. Das kostet 5.950 Dollar, inklusive der staatlichen Gebühr für die befristete Aufenthaltsgenehmigung. Lehnt Paraguay ab, nachdem wir deine Unterlagen freigegeben haben, bekommst du 120 % deiner Zahlung zurück.',
       short: 'Aufenthaltsgenehmigung, Cédula, Steuernummer, US-Firma und Kontoanträge, mit unserem Team an deiner Seite.',
       button: 'Zum Komplettservice (auf Englisch)',
       label: 'Komplettservice (Englisch)',

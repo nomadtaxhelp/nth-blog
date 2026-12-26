@@ -17,7 +17,7 @@ const pages = {
     english: /Englisch/,
     says: [
       /5\.950 Dollar/, /7 Dollar/, /1\.400 bis 1\.800 Dollar im Jahr/, /120 %/, /ein Besuch im Jahr/, /dreimal, wenn du alles selbst machst, und zweimal/,
-      /0 % persönliche Einkommensteuer/, /Einkommen von außerhalb Paraguays/, /US-Staatsbürger/, /Green Card/, /100 % unserer Anträge genehmigt/,
+      /0 % Einkommensteuer/, /Einkommen von außerhalb Paraguays/, /US-Staatsbürger/, /Green Card/, /100 % unserer Anträge genehmigt/,
       /2\.926\.925 Guaraníes/, /Zusatzgebühr für deutsche und österreichische Pässe 234\.154/, /3\.169\.579/, /3\.403\.733/,
       /verlängerst die befristete Genehmigung um bis zu zwei weitere Jahre/, /sechs Monate ab dem Tag der Ausstellung/,
       /13 Euro und die Apostille dafür 25 Euro\. Zusammen sind das 38 Euro/, /26 Euro, online mit der ID Austria 18 Euro/, /17 Franken/, /20 Franken/, /8 bis 10 %/, /10 % Mehrwertsteuer/,

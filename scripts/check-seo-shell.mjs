@@ -20,7 +20,7 @@ const siteMenu = 'Services /services,Client stories /reviews,Guides /blog,About 
 // The German and the Dutch page: their address has no /blog in it, the main site's sitemap lists them, and the menu is
 // the same one in their own words. scripts/check-languages.mjs checks the rest of them.
 const languagePages = {
-  '/blog/de/paraguay-aufenthaltsgenehmigung': 'Leistungen /services,Kundenberichte /reviews,Ratgeber /blog,Über uns /our-story',
+  '/blog/de/paraguay-aufenthaltsgenehmigung': 'Leistungen /services,Kundenstimmen /reviews,Ratgeber /blog,Über uns /our-story',
   '/blog/nl/verblijfsvergunning-paraguay': 'Onze hulp /services,Klantverhalen /reviews,Gidsen /blog,Over ons /our-story',
 };
 const legalLinks = ['/privacy', '/terms', '/contact'];
