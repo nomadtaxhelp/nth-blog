@@ -38,7 +38,7 @@ const pages = {
       /verlengt de tijdelijke vergunning met maximaal twee jaar/, /8 tot 10%/, /10% btw/,
       // Both sides of 1 January 2027, so the page is right before and after it.
       /In 2026 Vanaf 1 januari 2027 VOG via de gemeente € 41,35 € 41,35 Geboorteakte € 17,80 € 18,30 Twee apostilles € 54,00 € 56,00 Samen € 113,15 € 115,65/,
-      /24,5% 23,5%/, /31% 29%/, /€ 500\.000 € 420\.000/, /20 euro per document/, /24 maanden/,
+      /24,5% 23,5%/, /31% 29%/, /€ 500\.000 € 420\.000/, /25 euro per document/, /24 maanden/,
     ],
     exit: '/exit/nl/nederlands',
     guides: ['posts/moving-from-the-netherlands-to-paraguay', 'posts/leaving-the-netherlands-tax-residency'],

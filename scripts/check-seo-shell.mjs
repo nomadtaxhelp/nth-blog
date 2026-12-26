@@ -21,7 +21,7 @@ const siteMenu = 'Services /services,Client stories /reviews,Guides /blog,About 
 // the same one in their own words. scripts/check-languages.mjs checks the rest of them.
 const languagePages = {
   '/blog/de/paraguay-aufenthaltsgenehmigung': 'Leistungen /services,Kundenstimmen /reviews,Ratgeber /blog,Über uns /our-story',
-  '/blog/nl/verblijfsvergunning-paraguay': 'Onze hulp /services,Klantverhalen /reviews,Gidsen /blog,Over ons /our-story',
+  '/blog/nl/verblijfsvergunning-paraguay': 'Diensten /services,Klantverhalen /reviews,Gidsen /blog,Over ons /our-story',
 };
 const legalLinks = ['/privacy', '/terms', '/contact'];
 const indexedTags = [];
