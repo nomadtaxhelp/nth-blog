@@ -16,14 +16,14 @@ import seoCheck from './src/integrations/seo-check.mjs';
 // Keep sitemap dates tied to each page's editorial update, not each deployment.
 const editorialDates = new Map([
   ['https://nomadtaxhelp.com/blog/', '2026-11-25'],
-  ['https://nomadtaxhelp.com/blog/about', '2026-12-24'],
+  ['https://nomadtaxhelp.com/blog/about', '2026-12-27'],
   ['https://nomadtaxhelp.com/blog/posts', '2026-11-25'],
-  ['https://nomadtaxhelp.com/blog/resources', '2026-12-24'],
+  ['https://nomadtaxhelp.com/blog/resources', '2026-12-27'],
   ['https://nomadtaxhelp.com/blog/category/us-llc', '2026-11-25'],
   ['https://nomadtaxhelp.com/blog/category/paraguay', '2026-11-25'],
   ['https://nomadtaxhelp.com/blog/category/tax-residency', '2026-11-25'],
-  ['https://nomadtaxhelp.com/blog/faq', '2026-12-24'],
-  ['https://nomadtaxhelp.com/blog/glossary', '2026-12-24'],
+  ['https://nomadtaxhelp.com/blog/faq', '2026-12-27'],
+  ['https://nomadtaxhelp.com/blog/glossary', '2026-12-27'],
 ]);
 const hubLatest = new Map();
 for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))) {
@@ -40,11 +40,12 @@ for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))
 }
 
 for (const [hub, date] of hubLatest) editorialDates.set(hub, date);
-editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-24');
+editorialDates.set('https://nomadtaxhelp.com/blog/category/us-llc', '2026-12-27');
+editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-27');
 
 // Topic pages with a curated reading path last changed when their guide text did.
 // Date each tag's reading text last changed (Changelog); other tags keep the launch date.
-const tagGuideDates = { 'us-llc': '2026-12-24', 'digital-nomads': '2026-12-24', 'nomad-setup': '2026-12-24', visa: '2026-12-24', paraguay: '2026-12-24', uk: '2026-12-24', 'tax-residency': '2026-12-24', comparison: '2026-12-24', cost: '2026-12-24', europe: '2026-12-24', 'tax-exit': '2026-12-24', dubai: '2026-12-24', georgia: '2026-12-24', panama: '2026-12-24', portugal: '2026-12-24', banking: '2026-12-24', ruc: '2026-12-24', legitimacy: '2026-12-24', 'foreign-income': '2026-12-24', 'territorial-tax': '2026-12-24' };
+const tagGuideDates = { 'us-llc': '2026-12-24', 'digital-nomads': '2026-12-27', 'nomad-setup': '2026-12-24', visa: '2026-12-24', paraguay: '2026-12-24', uk: '2026-12-24', 'tax-residency': '2026-12-27', comparison: '2026-12-24', cost: '2026-12-24', europe: '2026-12-24', 'tax-exit': '2026-12-24', dubai: '2026-12-24', georgia: '2026-12-24', panama: '2026-12-24', portugal: '2026-12-24', banking: '2026-12-24', ruc: '2026-12-24', legitimacy: '2026-12-24', 'foreign-income': '2026-12-24', 'territorial-tax': '2026-12-24' };
 const readingGuideSource = readFileSync(new URL('./src/data/topic-reading.ts', import.meta.url), 'utf8');
 for (const [, tag] of readingGuideSource.matchAll(/^  '?([a-z0-9-]+)'?: \{/gm)) {
   editorialDates.set('https://nomadtaxhelp.com/blog/tag/' + tag, tagGuideDates[tag] || '2026-11-25');

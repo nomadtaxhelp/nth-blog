@@ -53,12 +53,11 @@ const rate = 6240;
 const irp = (base) => 0.08 * Math.min(base, 50e6) + 0.09 * Math.max(0, Math.min(base, 150e6) - 50e6) + 0.1 * Math.max(0, base - 150e6);
 const gross = 100000 * rate;
 const month = gross / 13;
-const kept = (ipsOnThirteenth) => {
-  const ips = 0.09 * month * (ipsOnThirteenth ? 13 : 12);
-  return (gross - ips - irp(12 * month - ips)) / rate;
-};
+// IPS leaves the 13th salary (aguinaldo) out of the pay it charges on, so there is one figure and no range (27 Dec 2026).
+const ips = 0.09 * 12 * month;
+const kept = (gross - ips - irp(12 * month - ips)) / rate;
 const ten = (n) => usd(Math.round(n / 10) * 10);
-check(page(pay).includes(`US$${ten(kept(true))} to US$${ten(kept(false))}`), `${pay}: the Paraguay estimate should be US$${ten(kept(true))} to US$${ten(kept(false))}`);
+check(page(pay).includes(`We make it about US$${ten(kept)}`), `${pay}: the Paraguay figure should be US$${ten(kept)}`);
 check(page(pay).includes(`About US$${ten(irp(gross) / rate)} before deductions`), `${pay}: the figure for freelance work in Paraguay should be US$${ten(irp(gross) / rate)}`);
 const euros = 100000 * 0.92584;
 const cyprus = (0.2 * 10000 + 0.25 * 10000 + 0.3 * 30000 + 0.35 * (euros - 72000)) / 0.92584;

@@ -4,14 +4,14 @@ import { breadcrumb } from '../../lib/breadcrumb';
 const title = 'Compare two Paraguay residency quotes';
 const costs = [
   ['Provider’s package price', 'Enter the full package price shown in the written quote.'],
-  ['Government and identity card fees', 'Add only what the package leaves out. The official fees are PYG 2,926,925 for temporary residence (about US$470), PYG 234,154 for the residence certificate (US$38) and PYG 8,500 for the first cédula. Most passports that enter without a visa also pay a visa-waiver fee of PYG 234,154.'],
+  ['Government and identity card fees', 'Add only what the package leaves out. In cash, the official fees are PYG 2,926,925 for temporary residence (about US$470), PYG 234,154 for the residence certificate (US$38) and PYG 8,500 for the first cédula. Migraciones charges 2.2% to 3.3% more if you pay by card. Most passports that enter without a visa also pay a visa-waiver fee of PYG 234,154.'],
   ['Documents and delivery', 'Include translations, apostilles, certified copies and courier charges.'],
-  ['Travel and appointments', 'Count the trips, hotel nights and local transport for the people in your quote.'],
+  ['Travel and appointments', 'Count every trip, hotel night and local journey for the people in your quote. The full setup takes two trips with our team and three on your own, so ask each provider how many theirs takes and who collects the cards.'],
   ['Company, banking and filings', 'Include setup charges and recurring fees due within the period you are comparing.'],
   ['Other agreed costs', 'Include later appointments or a change of residency category only if both quotes cover that stage.'],
 ];
 ---
-<BaseLayout jsonLd={breadcrumb(['Free resources', '/blog/resources'], [title, '/blog/resources/compare-paraguay-residency-quotes'])} title={title + ' | Nomad Tax Help'} description="Compare two Paraguay residency quotes side by side. Add fees, travel and ongoing costs, see which figures are missing, and print the worksheet.">
+<BaseLayout jsonLd={breadcrumb(['Free resources', '/blog/resources'], [title, '/blog/resources/compare-paraguay-residency-quotes'])} title="Compare Paraguay Residency Quotes: Free Cost Worksheet" description="Compare two Paraguay residency quotes side by side. Add fees, travel and ongoing costs, see which figures are missing, and print the worksheet.">
   <div class="sheet">
     <nav aria-label="Breadcrumb"><a href="/blog">Blog</a> / <a href="/blog/resources">Free resources</a> / Quote worksheet</nav>
     <p class="imprint">Nomad Tax Help · nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes</p>
@@ -44,6 +44,12 @@ const costs = [
     <noscript><p>You can print the worksheet and total each column by hand.</p></noscript>
     <div class="actions"><button type="button" id="print-quotes" hidden>Print or save your comparison</button><a href="/blog/pdfs/paraguay-residency-quote-worksheet.pdf" download>Download a blank worksheet (PDF)</a></div>
     <p class="follow">Before you sign, ask each provider to confirm any blank line in writing. The <a href="/blog/posts/paraguay-tax-residency-cost-2026">Paraguay residency cost guide</a> explains the fee categories, and our <a href="/blog/posts/paraguay-residency-providers-compared">comparison of Paraguay residency agencies</a> lists the questions to send each one. Ask as well who files your monthly tax returns after the first weeks, and who keeps the receipt that proves your application was filed.</p>
+    <section class="fair">
+      <h2>What should you ask before you pay a deposit?</h2>
+      <p>Ask who receives the deposit, when the rest falls due and what happens if your documents turn out to be wrong. If you pay one company now and somebody else in Paraguay later, check that both amounts are in the quoted total. Then ask for the refund terms in writing, with the cases they leave out.</p>
+      <h2>What would you enter for our setup?</h2>
+      <p>Our <a href="/paraguay-setup">full setup</a> is $5,950 with the government fees included. It covers temporary residence, the ID card, the tax number and certificate work, a US company, help with bank applications, a 12-month lease and the first year of accounting. Add your flights, your hotel and your translations. From the second year it costs $1,400 to $1,800 a year for the lease renewal and accounting, plus your yearly trip. If Paraguay refuses you after we have validated your documents, you get 120% back, and the <a href="/guarantee">guarantee page</a> has the conditions.</p>
+    </section>
   </div>
 </BaseLayout>
 <script>
