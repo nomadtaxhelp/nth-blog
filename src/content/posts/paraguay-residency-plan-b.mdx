@@ -9,11 +9,12 @@ category: "paraguay"
 tags: ["paraguay", "nomad-setup"]
 readingTime: 13
 answerCapsule: "Yes, Paraguay residency works as a Plan B if you visit once a year for the first two years and can prove your income at the permanent stage. After that you can be away for up to three years in a row. It gives you the right to live and work in Paraguay, with the waiting already done. It doesn't change where you pay tax while you still live at home, it isn't a passport, and it covers only the person whose name is on the card, so your family needs their own."
-faqItems: [{"question": "Can I get Paraguay residency without moving there?", "answer": "You can hold it without living there all year. The migration law measures absence: more than one year in a row for a temporary resident, more than three for a permanent one. You still have to go in person to apply, and once a year while the permit is temporary."}, {"question": "Does a backup residency in Paraguay change my taxes?", "answer": "Not by itself. While you keep living at home, your own country goes on taxing you under its own rules. Paraguay taxes only income earned in Paraguay, so holding the card and earning nothing there gives it nothing to tax."}, {"question": "Do I need a RUC if Paraguay is only my Plan B?", "answer": "No. The RUC is the tax number, and it isn't on the list of papers for residence. Get it when you start to work, invoice or set up your tax there, because some registrations bring a return every month."}, {"question": "How much does it cost to keep Paraguay as a Plan B?", "answer": "About US$9,300 over six years for one person who flies from Europe and does the paperwork alone. About US$7,700 of that is four trips. After permanent residence there is no yearly fee."}, {"question": "Does my family get residency through me?", "answer": "No. Each person files an application, including the children. Your husband or wife can use your income for the permanent stage, but needs a residence of their own first."}, {"question": "Can I get a Paraguayan passport through a Plan B residency?", "answer": "No. Citizenship asks for three years as a permanent resident who really lives in Paraguay, and a card you hardly use doesn't show that."}, {"question": "Could Paraguay refuse to let a resident in?", "answer": "It has happened. In March 2020 residents could still enter after tourists were stopped, and then for some weeks nearly nobody could. A residence puts you ahead of a visitor. It isn't the same as citizenship."}]
+faqItems: [{"question": "Can I get Paraguay residency without moving there?", "answer": "You can hold it without living there all year. The migration law measures absence: more than one year in a row for a temporary resident, more than three for a permanent one. You still have to go in person to apply, and once a year while the permit is temporary."}, {"question": "Does a backup residency in Paraguay change my taxes?", "answer": "Not by itself. While you keep living at home, your own country goes on taxing you under its own rules. Paraguay taxes only income earned in Paraguay, so holding the card and earning nothing there gives it nothing to tax."}, {"question": "Do I need a RUC if Paraguay is only my Plan B?", "answer": "No. The RUC is the tax number, and it isn't on the list of papers for residence. Get it when you start to work, invoice or set up your tax there, because some registrations bring a return every month."}, {"question": "How much does it cost to keep Paraguay as a Plan B?", "answer": "About US$11,200 over six years for one person who flies from Europe and does the paperwork alone. About US$9,600 of that is five trips. Migraciones charges residents no yearly fee."}, {"question": "Does my family get residency through me?", "answer": "No. Each person files an application, including the children. Your husband or wife can use your income for the permanent stage, but needs a residence of their own first."}, {"question": "Can I get a Paraguayan passport through a Plan B residency?", "answer": "No. Citizenship asks for three years as a permanent resident who really lives in Paraguay, and a card you hardly use doesn't show that."}, {"question": "Could Paraguay refuse to let a resident in?", "answer": "It has happened. In March 2020 residents could still enter after tourists were stopped, and then for some weeks nearly nobody could. A residence puts you ahead of a visitor. It isn't the same as citizenship."}]
 sources: [{"name": "Migration Law 6984/2022, Articles 44, 46, 47, 54, 55 and 57 (checked 27 December 2026)", "url": "https://www.bacn.gov.py/leyes-paraguayas/10973/ley-n-6984-de-migraciones-0"}, {"name": "Migraciones: temporary residence and its document list (copy of 16 December 2026, checked 27 December 2026)", "url": "https://migraciones.gov.py/residencia-temporal/"}, {"name": "Migraciones: fee schedule in force since 1 July 2026 (checked 27 December 2026)", "url": "https://migraciones.gov.py/aranceles-migratorios/"}, {"name": "Migraciones: Resolution 407/2026 on proof of income for permanent residence", "url": "https://migraciones.gov.py/wp-content/uploads/2026/06/RESOLUCION-DNM-Nro-407-28.05.2026-ACREDITACION-DE-SOLVENCIA-ECONOMICA-PARA-RESIDENCIA-PERMANENTE-1.pdf"}, {"name": "Migraciones: Resolution 376/2026 on long absences", "url": "https://migraciones.gov.py/wp-content/uploads/2026/08/RES.-DNM-N%C2%B0-376-REGLAMENTA-PROCEDIMIENTO-APLICABLE-PARA-LA-CANCELACION-DE-TEMPORALES-O-PERMANENTES-POR-AUSENCIAS-INJUSTIFICADAS.pdf"}, {"name": "Voice of America: Paraguay closes its borders completely (March 2020, checked 27 December 2026)", "url": "https://www.vozdeamerica.com/a/paraguay-se-aisla-cerrando-totalmente-sus-fronteras/5343722.html"}, {"name": "La Nación: total closure of borders and airports, residents included (24 March 2020, checked 27 December 2026)", "url": "https://www.lanacion.com.py/pais/2020/03/24/cierre-total-de-fronteras-y-aeropuertos-hasta-este-domingo/"}, {"name": "IFRC: research on Paraguay's 2020 emergency decrees (checked 27 December 2026)", "url": "https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-03/COVID-19%20Emergency%20Decree%20Research%20-%20Paraguay.pdf"}, {"name": "IMI Daily: the end of the easy Plan B (2026, checked 27 December 2026)", "url": "https://www.imidaily.com/opinion/the-end-of-the-easy-plan-b-latin-america-now-wants-your-capital-or-your-time/"}]
 featured: false
 draft: false
 ---
+import ResidencyYears from '../../components/visuals/ResidencyYears.astro';
 
 You like your life where it is. You have a home, maybe a school run, and no wish to move next month. You would only like to know that if things change, there is a country where you can already live and work, and that you won't be starting with a stack of forms on the worst week of the year.
 
@@ -52,7 +53,7 @@ Less than for almost any other residence, but it isn't nothing. There are three 
 
 | Stage | What keeps it alive | What ends it |
 |---|---|---|
-| **Years one and two**, temporary | One visit a year | More than one year away in a row |
+| **Years one and two**, temporary | The trips to file and to collect your cards, then one visit a year | More than one year away in a row |
 | **The change**, last three months of the card | A trip, proof of income and the full fee again | Missing the date, or a gap of more than a year in your travel record |
 | **After that**, permanent | One visit inside every three years, and a new card every ten | More than three years away in a row |
 
@@ -69,7 +70,7 @@ The limits are in [Migration Law 6984/2022](https://www.bacn.gov.py/leyes-paragu
 | How you live at home | At the permanent stage |
 |---|---|
 | You have a remote job, or clients you work for at a distance | The remote-worker category. You need a certificate of the work, the pay and how it reaches you |
-| You have a job that needs you in the office at home | **No clear category.** The employee category is built on Paraguayan social security or a contract registered there. Ask Migraciones before you count on it |
+| You have a job that needs you in the office at home | **No clear category.** The employee category is built on Paraguayan social security or a contract registered there. Ask Migraciones or [a lawyer who files these cases](/blog/posts/paraguay-immigration-lawyer) before you count on it |
 | You draw a pension | The pensioner category, with a certificate of the amount |
 | Your husband or wife has the income | The dependent category, once their own case is in order |
 | You live on savings, shares, crypto or rent from abroad | **No category.** A bank deposit no longer counts either |
@@ -84,16 +85,17 @@ Paraguay isn't alone in this. Advisers who sell these programmes now write about
 
 This is one adult who flies from Europe and does the paperwork alone. It uses the same figures as our [cost guide](/blog/posts/paraguay-tax-residency-cost-2026): US$1,920 for a trip of about a week.
 
-| Year | What happens | Cost |
+| When | What happens | Cost |
 |---|---|---|
-| 1 | Papers from home, the trip and the application | US$3,045 |
-| 2 | One visit | US$1,920 |
-| 3 | The trip to apply for permanent residence, and the fee of PYG 2,926,925 | US$2,390 |
-| 4 and 5 | Nothing | US$0 |
-| 6 | One visit, inside the three years | US$1,920 |
-| **Six years** | | **US$9,275** |
+| Year one | Papers and official fees, US$1,125, and three trips: to file, to collect the residence card and start on the ID card, and one more before twelve months have passed | US$6,885 |
+| End of year two | The trip to apply for permanent residence, and the fee of PYG 2,926,925 | US$2,390 |
+| The next years | Nothing | US$0 |
+| Before three years have passed | One visit | US$1,920 |
+| **About six years** | | **US$11,195** |
 
-That is about US$1,550 a year, and four fifths of it is travel. The local papers and the new ID card in year three aren't in it, so keep a little aside. If you visit friends in Argentina or Brazil anyway, one of these trips becomes a bus ride. Combining the yearly visit with a holiday is the best saving there is.
+That is about US$1,870 a year, and most of it is travel. The local papers and the new ID card at the permanent stage aren't in it, so keep a little aside.
+
+So save on trips before you save on anything else. A relative in Paraguay, or someone with a notarised authorisation, can collect the residence card for you, and that takes one trip off the first year. With our team it is two trips and not three. And if you visit friends in Argentina or Brazil anyway, one of these flights becomes a bus ride.
 
 A family pays the government fee and buys a seat for each person. For two adults and two children, do the sum before you fall in love with the idea.
 
@@ -141,7 +143,7 @@ You already have the right to be there, so the first week is for housing and a d
 
 *These people are invented, to show how the answer changes.*
 
-**A family with a home.** Marta and Jon live near Bilbao with two children. Jon has a remote job and Marta is a nurse. They want a way out and don't want to move. Four applications, four sets of papers and four seats a year is a lot, so they start with both parents, combine the visits with their summer trip, and order the children's birth certificates now. In year three Jon uses the remote-worker category and Marta, who couldn't document a hospital job in Spain, uses the dependent one. Spain goes on taxing them as before.
+**A family with a home.** Marta and Jon live near Bilbao with two children. Jon has a remote job and Marta is a nurse. They want a way out and don't want to move. Four applications, four sets of papers and four seats on every trip is a lot, so they start with both parents, combine the visits with their summer trip, and order the children's birth certificates now. In year three Jon uses the remote-worker category and Marta, who couldn't document a hospital job in Spain, uses the dependent one. Spain goes on taxing them as before.
 
 **A founder who may leave in two years.** Tom runs a small software company in Manchester and thinks about selling it. For him this isn't only a backup. The date he leaves the UK and the date he sells matter more than the card, so he talks to a UK tax adviser first and applies for the residency early, because it is the slow part. When he decides to go, the permit is there.
 
