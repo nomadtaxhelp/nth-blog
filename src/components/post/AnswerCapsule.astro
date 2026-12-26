@@ -1,9 +1,10 @@
 ---
 interface Props {
   text: string;
+  label?: string;
 }
 
-const { text } = Astro.props;
+const { text, label = 'The short answer' } = Astro.props;
 ---
 
 <aside
@@ -12,7 +13,7 @@ const { text } = Astro.props;
   data-answer-capsule="true"
 >
   <p class="font-heading text-amber-600 text-xs font-semibold uppercase tracking-[0.15em] mb-2">
-    The short answer
+    {label}
   </p>
   <p class="text-base leading-relaxed text-cream-soft m-0 font-body">{text}</p>
 </aside>

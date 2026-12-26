@@ -17,6 +17,12 @@ const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsW
 const footerLinks = ['/services', '/reviews', '/paraguay-residency-for-digital-nomads', '/paraguay-residency-for-founders', '/country-guides', '/paraguay-faqs'];
 const buyerPages = ['/blog/posts/paraguay-tax-residency-guide', '/blog/posts/paraguay-residency-requirements', '/blog/posts/paraguay-tax-residency-cost-2026', '/reviews'];
 const siteMenu = 'Services /services,Client stories /reviews,Guides /blog,About /our-story';
+// The German and the Dutch page: their address has no /blog in it, the main site's sitemap lists them, and the menu is
+// the same one in their own words. scripts/check-languages.mjs checks the rest of them.
+const languagePages = {
+  '/blog/de/paraguay-aufenthaltsgenehmigung': 'Leistungen /services,Kundenstimmen /reviews,Ratgeber /blog,Über uns /our-story',
+  '/blog/nl/verblijfsvergunning-paraguay': 'Diensten /services,Klantverhalen /reviews,Gidsen /blog,Over ons /our-story',
+};
 const legalLinks = ['/privacy', '/terms', '/contact'];
 const indexedTags = [];
 const titles = new Map();
@@ -35,7 +41,9 @@ for (const file of files) {
   const noindex = robots.join().includes('noindex');
   // One robots tag a page; large previews wherever it may be indexed; the sitemap lists the indexable pages only.
   check(robots.length === 1 && (noindex ? robots[0] === 'noindex, follow' : robots[0] === 'max-image-preview:large'), `${page}: robots is ${JSON.stringify(robots)}`);
-  check(listed.has(`https://nomadtaxhelp.com${page}`) !== noindex, `${page}: noindex and the sitemap disagree`);
+  const address = languagePages[page] ? page.replace('/blog', '') : page;
+  if (languagePages[page]) check(!noindex && !listed.has(`https://nomadtaxhelp.com${page}`), `${page}: belongs in the main site's sitemap, under ${address}`);
+  else check(listed.has(`https://nomadtaxhelp.com${page}`) !== noindex, `${page}: noindex and the sitemap disagree`);
   if (page.startsWith('/blog/tag/') && !noindex) indexedTags.push(page.slice('/blog/tag/'.length));
 
   // What a page in search results needs: one title of its own, one heading, a description, its own address, data that
@@ -47,7 +55,7 @@ for (const file of files) {
     titles.set(title, page);
     check((html.match(/<h1[\s>]/g) ?? []).length === 1, `${page}: needs exactly one h1`);
     check(/<meta name="description" content="[^"]{40,}"/.test(html), `${page}: no description`);
-    check(html.includes(`<link rel="canonical" href="https://nomadtaxhelp.com${page}"`), `${page}: canonical is not its own address`);
+    check(html.includes(`<link rel="canonical" href="https://nomadtaxhelp.com${address}"`), `${page}: canonical is not its own address`);
     if (page !== '/blog' && !page.startsWith('/blog/tag/')) check(html.includes('"BreadcrumbList"'), `${page}: no breadcrumb data`);
   }
   for (const [, json] of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
@@ -65,7 +73,7 @@ for (const file of files) {
   const header = html.match(/<header class="site-header[\s\S]*?<\/header>/)?.[0] ?? '';
   const menus = [...header.matchAll(/<nav[\s\S]*?<\/nav>/g)].map(([nav]) => [...nav.replace(/<span[\s\S]*?<\/span>/, '').matchAll(/<a[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, label]) => `${label} ${href}`).join());
   if (page !== '/blog/404' && !html.includes('http-equiv="refresh"')) {
-    check(menus.length === 2 && menus.every((menu) => menu === siteMenu), `${page}: the menu is not the main site's: ${menus.join(' | ')}`);
+    check(menus.length === 2 && menus.every((menu) => menu === (languagePages[page] ?? siteMenu)), `${page}: the menu is not the main site's: ${menus.join(' | ')}`);
     for (const offer of ['https://nomadtaxhelp.com/paraguay-setup', 'https://nomadtaxhelp.com/4']) check(header.split(`href="${offer}"`).length === 3, `${page}: the menu lacks ${offer}, or has it on one screen size only`);
   }
 

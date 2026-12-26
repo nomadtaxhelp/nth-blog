@@ -63,9 +63,10 @@ export default defineConfig({
   base: '/blog',
   trailingSlash: 'never',
   integrations: [mdx(), sitemap({
+    // The German and the Dutch page live at /de/... and /nl/..., so the main site's sitemap lists them.
     filter: (page) => {
       const tag = new URL(page).pathname.match(/^\/blog\/tag\/([^/]+)\/?$/)?.[1];
-      return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag);
+      return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag) && !/\/blog\/(de|nl)\//.test(page);
     },
     serialize: (item) => ({ ...item, ...(drawingOf.has(item.url) ? { img: drawingOf.get(item.url) } : {}), ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
   }), profileCheck(), seoCheck(), indexNow()],
