@@ -8,10 +8,10 @@ import { createHash } from 'node:crypto';
 const root = path.resolve(import.meta.dirname, '..');
 const guides = {
   'paraguay-tax-residency-guide': ['papers', ['Migraciones, the immigration office', 'The National Police', 'record of entries and exits', 'up to date']],
-  'paraguay-residency-ruc-tax-certificate': ['papers', ['Migraciones, the immigration office', 'The National Police', 'entries and exits', 'You need the cédula and the RUC first']],
+  'paraguay-residency-ruc-tax-certificate': ['papers', ['Migraciones, the immigration office', 'The National Police', 'entries and exits', 'You need the cédula and the travel record first']],
   'paraguay-residency-requirements': ['trip', ['4 to 7 days', 'INTERPOL record', 'police record for foreigners', 'two declarations', 'provisional status', 'entry stamp']],
   'paraguay-residency-days-and-timeline': ['trip', ['4 to 7 days', 'INTERPOL records', 'filing receipt', 'working days only']],
-  'paraguay-foreign-income-tax': ['income', ['PYG 80 million', 'US$12,800', '8% to 10%', '10% company tax', 'Colombia', 'client is a Paraguayan taxpayer', 'from the first invoice']],
+  'paraguay-foreign-income-tax': ['income', ['PYG 80 million', 'US$12,800', '8% to 10%', '10% company tax', 'Colombia', 'client pays Paraguayan company tax or personal income tax', 'from the first invoice']],
   'paraguay-residency-us-llc': ['setup', ['owner distribution', 'Form 5472', 'reportable transaction', '8% to 10%', 'no sales', '10% VAT on the fee']],
   'maintaining-paraguay-residency': ['years', ['Up to two years', 'One year in a row', 'Three years in a row', 'every ten years', 'last three months']],
   'paraguay-permanent-residency': ['years', ['three months before expiry', 'renewed every ten years', 'three years away', 'More than one year in a row']],

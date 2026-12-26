@@ -64,8 +64,8 @@ for (const file of everyPage) for (const [old] of text(read(file)).matchAll(/US\
 {
   const n = (value) => Number(value.replaceAll(',', ''));
   const words = text(prose('paraguay-tax-residency-cost-2026'));
-  const [, one, oneSum] = words.match(/with US\$([\d,]+) of paperwork: US\$([\d,]+)/) ?? [, '0', '0'];
-  check(n(one) === (850 + 1400) / 2 && n(oneSum) === n(one) + 1920, `cost guide: US$${one} of paperwork and US$${oneSum} for the first year do not add up`);
+  const [, one, oneSum] = words.match(/with US\$([\d,]+) of paperwork and three trips: US\$([\d,]+)/) ?? [, '0', '0'];
+  check(n(one) === (850 + 1400) / 2 && n(oneSum) === n(one) + 3 * 1920, `cost guide: US$${one} of paperwork and US$${oneSum} for the first year do not add up`);
   check(words.includes('About PYG 321,000, or US$51'), 'cost guide: the other papers for the ID card are missing');
   check(/about 563,700, or US\$90/.test(text(prose('paraguay-cedula-for-foreigners'))), 'cédula guide: its total for the ID card changed, so check the cost guide');
 }
