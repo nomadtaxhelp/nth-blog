@@ -40,6 +40,7 @@ for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))
 }
 
 for (const [hub, date] of hubLatest) editorialDates.set(hub, date);
+editorialDates.set('https://nomadtaxhelp.com/blog/category/us-llc', '2026-12-27');
 editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-27');
 
 // Topic pages with a curated reading path last changed when their guide text did.
