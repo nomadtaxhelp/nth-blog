@@ -28,6 +28,8 @@ for (const [slug, [says, gone, links]] of Object.entries(guides)) {
   for (const words of gone) if (words.test(page) || words.test(copy)) problems.push(`${slug}: the old wording is back, ${words}`);
   const prose = html.slice(html.indexOf('class="prose"')).split('<section class="mt-12"')[0];
   for (const target of links) if (!prose.includes(`/blog/posts/${target}`)) problems.push(`${slug}: its text no longer links to ${target}`);
+  // Only the three descriptions that were rewritten that day.
+  if (!['paraguay-residency-by-investment', 'paraguay-residency-scams-red-flags', 'paraguay-residency-in-numbers'].includes(slug)) continue;
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   if (description.length < 100 || description.length > 161) problems.push(`${slug}: description of ${description.length} characters`);
 }
