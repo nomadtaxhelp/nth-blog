@@ -8,7 +8,7 @@ export const guideVisualText: Record<string, string> = {
 4. Tax residency certificate, from DNIT. The application takes a valid cédula, a RUC with its returns and payments up to date, and the record of your entries and exits from Migraciones.`,
   FirstTrip: `**Diagram: your first trip, office by office**
 
-1. At home: your ID, birth certificate, police certificate and any marriage or divorce record. The records need an apostille and a Spanish translation.
+1. At home: your ID, birth certificate, police certificate and any marriage or divorce record. The records need an apostille or legalisation, and a Spanish translation if they are in another language.
 2. Paraguayan border: your passport or entry card is stamped, which is your proof of entry.
 3. INTERPOL: you get your INTERPOL record.
 4. National Police: you get the police record for foreigners.
@@ -18,7 +18,7 @@ export const guideVisualText: Record<string, string> = {
 - Outside Paraguay, 0%: work done in another country for clients abroad, pay from your own foreign company for work done abroad, and income from assets held abroad in your own name.
 - Inside Paraguay, 8% to 10%: the same work done from a flat in Asunción, once it brings in more than PYG 80 million a year. Gains on assets in Paraguay, and dividends from a Paraguayan company: 8%.
 - One project, two countries: code written in Colombia is 0%, testing done in Asunción is taxed.
-- Earned outside, but taxed as if it were inside: work abroad for a client who is a Paraguayan taxpayer, if you are one too, and money earned abroad through a Paraguayan company.
+- Earned outside, but taxed as if it were inside: work abroad for a client who pays Paraguayan company tax or personal income tax, if you come under the personal income tax too. Money earned abroad through a Paraguayan company pays 10% company tax: foreign dividends and bank interest always count, and other foreign income doesn't if it already paid at least that much income tax abroad.
 - This is income tax only. Freelance work done from Paraguay also carries VAT, from the first invoice.`,
   SetupMap: `**Diagram: where the money goes, and who asks about it**
 
@@ -42,7 +42,9 @@ Your clients pay your US LLC. The LLC pays its own costs and sends the profit to
 - Translations, police records and certified copies: US$340
 - Government fee for the residence, at Migraciones: US$470
 - ID card and the papers it needs, once the permit is granted: US$90
-- First year, with one trip: US$3,045, or US$3,083 if your passport pays the US$38 visa-waiver fee`,
+- The paperwork and the first trip: US$3,045, or US$3,083 if your passport pays the US$38 visa-waiver fee
+
+On your own you normally make three trips in the first year, and two with our team.`,
   PermitsByYear: `**Chart: Paraguay residence permits granted, 2024 to June 2026**
 
 - 2024: 28,464 (21,843 temporary and 6,621 permanent)
