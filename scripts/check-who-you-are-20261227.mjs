@@ -31,11 +31,11 @@ const guides = {
   'moving-from-spain-to-paraguay': [['three trips in the first year', 'Within 6 days of stopping work'], []],
   'paraguay-residency-us-llc': [['outside Paraguay for clients abroad', "on our reading of the tax office's answers", 'it takes you two trips'], []],
   'foreign-owned-us-llc-first-year-filings': [['If you were an employee with US tax withheld from your wages', 'enter the code for Form 1120 in Part I, line 1', 'or the owner paid one of its costs'], []],
-  'paraguay-residency-ecommerce-sellers': [['0% on the dividend from outside Paraguay', 'Sales to a business that gives its UK VAT number', 'or of two with us'], ['0% on the dividend, on the same condition']],
+  'paraguay-residency-ecommerce-sellers': [['0% on the dividend from outside Paraguay', 'Sales to a business that gives its UK VAT number', 'or of two with us', 'US filing for every year in which money moves'], ['0% on the dividend, on the same condition', 'yearly US filing']],
   'paraguay-tax-residency-remote-employee': [['0% on salary from a foreign employer', 'under Paraguayan company tax or personal income tax', 'three trips in the first year'], ['Paraguayan taxpayer', 'which has a residence permit and a tax number for me']],
   'paraguay-residency-living-in-bali-or-thailand': [['1 to 9 January', '19 July to 1 August', "as long as you weren't in Indonesia in the months before 21 April", 'for clients abroad'], []],
   'paraguay-tax-residency-estonian-company': [['an address in Estonia from a licensed virtual office', 'is not declared in Estonia', 'for every year in which money moves between you and the company'], ['Follow the stricter of the two', 'required when the management board is abroad']],
-  'where-is-your-company-taxed-while-you-travel': [['unless a tax treaty gives it to the country where you really run it', 'each one starts to pay more above £25,000', 'a certificate that it has a real link'], []],
+  'where-is-your-company-taxed-while-you-travel': [['unless a tax treaty gives it to the country where you really run it', 'each one starts to pay more above £25,000', 'a certificate that it has a real link', 'Paraguay has separate rules for trading'], []],
 };
 
 const text = {}, page = {};
