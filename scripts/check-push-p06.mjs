@@ -64,7 +64,7 @@ const class4 = bands(60000, [[12570, 50270, 0.06], [50270, Infinity, 0.02]]);
 const sums = {
   'uk-to-paraguay-tax-residency': [`£${money(ukTax)}`, `£${money(bands(60000, [[12570, 50270, 0.08], [50270, Infinity, 0.02]]))}`, `£${money(class4)}`, `£${money(ukTax + class4)}`, `£${money((200000 - 3000) * 0.24)}`, `£${money((200000 - 3000) * 0.18)}`],
   'paraguay-residency-for-canadians': [`₲${money(2926925 + 234154)}`, `₲${money(2926925 + 2 * 234154)}`],
-  'moving-from-australia-to-paraguay': [`A$${money(bands(150000, au) + 150000 * 0.02)}`, `A$${money(bands(110000, au) - bands(90000, au) + 20000 * 0.02)}`, `A$${money(13464 + (4736 / 12) * 9)}`, `A$${money((100000 - 69528) * 0.15)}`, `A$${money(57 + 70 + 2 * 105)}`],
+  'moving-from-australia-to-paraguay': [`A$${money(bands(150000, au) + 150000 * 0.02)}`, `A$${money(bands(110000, au) - bands(90000, au) + 20000 * 0.02 * (274 / 365))}`, `A$${money(13464 + (4736 / 12) * 9)}`, `A$${money((100000 - 69528) * 0.15)}`, `A$${money(57 + 70 + 2 * 105)}`, `A$${money(57 + 70 + 2 * 109)}`],
 };
 for (const [slug, amounts] of Object.entries(sums)) {
   const text = plain(page(slug));
