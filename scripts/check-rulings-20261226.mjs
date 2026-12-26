@@ -23,6 +23,8 @@ for (const { name, text } of [...guides, ...pages.filter(({ name }) => /client\/
 never('a nationality in what we are', /travelling founders who are not US citizens|excluding United States persons|United States persons|low-tax setups\. Paraguay residency, US LLC formation/);
 // 6. The refund as a percentage only.
 never('our refund in dollars', /\$ ?7,140/);
+// 8. The tax certificate: about a year from filing. (The police guide's fourteen months are somebody's stay in a country.)
+never('the old time to a tax certificate', /(about|plan|allow) (about )?fourteen months|two months after the (RUC|tax number)/i);
 
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
 console.log(`PASS: ${pages.length} pages keep the rulings of 26 December 2026`);

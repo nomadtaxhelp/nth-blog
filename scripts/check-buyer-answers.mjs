@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '../dist/client/posts');
 // guide: [words the page must say, questions the structured data must hold, wrong lines that must stay gone]
 const guides = {
-  'paraguay-tax-residency-guide': [['183 days there in any 12 months', '180 days or more there in a calendar year', 'fourteen months from the day you file'], ['What if I live in Bali or another country most of the year?'], ['allow about a year from your first trip']],
+  'paraguay-tax-residency-guide': [['183 days there in any 12 months', '180 days or more there in a calendar year', 'about a year from the day you file'], ['What if I live in Bali or another country most of the year?'], ['allow about a year from your first trip']],
   'is-paraguay-tax-residency-legit': [['that country can tax you as its own resident', "request from another country's tax office about a named person"], [], []],
   'paraguay-company-vs-foreign-company': [['22% when it pays profit out', 'profits that arise in Hong Kong'], ['Can I keep my UK, Estonian or Hong Kong company when I move to Paraguay?'], ["pays its own country's tax first", 'that company goes on paying tax and filing accounts']],
   'paraguay-residency-us-llc': [['follows where you do the work, not which company you use', 'a US address where you can get mail that is not a PO box'], ['Do you need a US LLC for 0% tax in Paraguay?', 'Can a US LLC owned by a Paraguay resident use Stripe?'], []],
