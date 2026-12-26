@@ -134,3 +134,15 @@ const jsonLd = {
     </div>
   </article>
 </BaseLayout>
+
+<style is:global>
+  /* German words such as Aufenthaltsgenehmigung are wider than a phone's column: they break where a hyphen belongs, and
+     where a browser has no hyphenation for the language they still stay inside the page. */
+  .language-page :is(h1, h2, h3, p, li, a, summary, th, td) { hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: break-word; }
+  .language-page :is(h1, h2, h3) { overflow-wrap: anywhere; }
+  @media (max-width: 639px) {
+    .language-page h1 { font-size: 1.7rem; }
+    .language-page table:not(.stack) td:first-child:nth-last-child(2) { width: 42%; min-width: 6.5rem; }
+  }
+  @media (min-width: 640px) { .language-page :is(h1, h2, h3, p, li, a, summary) { hyphens: manual; } }
+</style>

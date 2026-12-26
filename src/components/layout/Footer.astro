@@ -93,7 +93,7 @@ const companyPages = [
   </div>
 
   <div class="max-w-[1200px] mx-auto mt-8 pt-6 border-t border-cream-100/10 text-center text-xs text-cream-soft/60">
-    <nav class="flex justify-center gap-4 mb-3 text-sm" aria-label={t('Legal and contact')}>
+    <nav class="flex flex-wrap justify-center gap-x-4 mb-3 text-sm" aria-label={t('Legal and contact')}>
       {[['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/contact', 'Contact']].map(([href, label]) => (
         <a href={href} class="px-2 py-2 text-cream-soft/80 hover:text-amber-600 no-underline transition-colors duration-200">{t(label)}</a>
       ))}

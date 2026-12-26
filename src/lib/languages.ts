@@ -68,7 +68,7 @@ export function translator(lang: Lang) {
 // Below the logo in the footer, where English pages print the description of the company record.
 export const footerText = {
   de: 'Nomad Tax Help hilft digitalen Nomaden, Remote-Arbeitern und Gründern, sich in Paraguay eine feste Basis aufzubauen. Die verlinkten Seiten und unsere Betreuung sind auf Englisch.',
-  nl: 'Nomad Tax Help helpt digital nomads, thuiswerkers en ondernemers aan een vaste basis in Paraguay. De pagina’s waar we naar linken en onze begeleiding zijn in het Engels.',
+  nl: 'Nomad Tax Help helpt digital nomads, ondernemers en mensen die op afstand werken aan een vaste basis in Paraguay. De pagina’s waar we naar linken en onze begeleiding zijn in het Engels.',
 };
 
 // Said before anything is offered: the reader's language stops at this page.
