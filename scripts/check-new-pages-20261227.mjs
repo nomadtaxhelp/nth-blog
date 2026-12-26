@@ -13,10 +13,6 @@ const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').repla
 const read = (slug) => { const file = path.join(root, slug, 'index.html'); if (!existsSync(file)) { failures.push(`${slug}: the page was not built`); return ''; } return readFileSync(file, 'utf8'); };
 
 const pages = {
-  'paraguay-fiscal-address-proof-of-address': {
-    says: ['justice of the peace', 'PYG 234,154', '$5,950', '$7'],
-    links: ['policianacional.gov.py', 'dnit.gov.py', 'migraciones.gov.py'],
-  },
   'paraguay-immigration-lawyer': {
     says: ['has to be a registered lawyer', 'fifteen working days', 'Consulta sobre matrícula de abogado', 'is not a law firm and not a tax adviser', 'Ten working days', '$5,950', '$7 masterclass', 'over 500 clients in person over the course of 10 years'],
     links: ['pj.gov.py/contenido/1854', 'faolex.fao.org/docs/pdf/par174284.pdf', 'ley-n-6715-procedimientos-administrativos', 'gov.uk/government/publications/list-of-english-speaking-lawyers'],

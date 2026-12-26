@@ -29,7 +29,6 @@
   "paraguay-crs-bank-reporting": ["bank-tax-residency-self-certification-paraguay", "paraguay-residency-banking", "paraguay-tax-residency-guide"],
   "paraguay-crypto-tax-residency": ["paraguay-foreign-income-tax", "bank-tax-residency-self-certification-paraguay", "paraguay-residency-banking"],
   "paraguay-digital-nomad-visa": ["paraguay-residency-requirements", "paraguay-tax-residency-guide", "paraguay-residency-proof-of-income"],
-  "paraguay-fiscal-address-proof-of-address": ["paraguay-residency-ruc-tax-certificate", "paraguay-cedula-for-foreigners", "paraguay-residency-banking"],
   "paraguay-foreign-income-tax": ["territorial-tax-countries", "paraguay-residency-us-llc", "paraguay-tax-residency-guide"],
   "paraguay-immigration-lawyer": ["paraguay-residency-diy-vs-agency", "paraguay-residency-scams-red-flags", "paraguay-residency-providers-compared"],
   "paraguay-passport-visa-free-countries": ["paraguay-residency-vs-citizenship", "paraguay-permanent-residency", "paraguay-cedula-for-foreigners"],
