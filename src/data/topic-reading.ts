@@ -256,7 +256,7 @@ export const readingGuides: Record<string, ReadingGuide> = {
   },
   'nomad-setup': {
     title: 'Planning the paperwork before a move to Paraguay',
-    description: 'What to prepare before a move to Paraguay: documents, the first trip, the later visit, children’s papers and what to do yourself or hand over.',
+    description: 'What to prepare before a move to Paraguay: documents, the trip to file, the yearly visit, children’s papers and what to do yourself or hand over.',
     introduction: 'Build a plan you can use before buying flights. Start with the documents you can obtain from abroad, work out when you need to attend in person and decide what you want help arranging.',
     articles: {
       'paraguay-residency-requirements': 'Prepare a checklist based on nationality and previous places of residence.',

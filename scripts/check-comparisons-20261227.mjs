@@ -16,7 +16,7 @@ const incomeTax = (usd) => {
 const near = (value, step) => (Math.round(value / step) * step).toLocaleString('en-US');
 const freelancer = (gross) => [new RegExp(`US\\$${near(incomeTax(gross / 1.1), 10)}`), new RegExp(`US\\$${near(gross / 11, 10)}`)];
 
-// One traveller, one total: paperwork, plus three trips on your own or two with help.
+// One traveller, one total: paperwork, plus three trips on your own or two with help, the first yearly visit counted on both sides.
 const trip = 1920;
 const total = (paper, trips) => new RegExp(`US\\$${(paper + trips * trip).toLocaleString('en-US')}`);
 const alone = total(1125, 3);
@@ -24,7 +24,7 @@ const withUs = total(5950 + 110, 2);
 
 const uae = /centre of (your|her|his)( personal and financial)? life|life is centred there|main home and centre of life/;
 const client = /pays Paraguayan company tax or personal income tax/;
-const trips = /[Tt]hree trips|three visits/;
+const trips = /[Tt]hree trips|three visits|one more trip, to collect her card/;
 
 // [what the page says, what is gone]. The gone lines are looked for in the page, its data and its .md copy.
 const pages = {
@@ -59,7 +59,7 @@ const pages = {
     [alone, withUs, trips, /US\$9,275/, /US\$15,090 to US\$15,890/, /US\$3,090/, /Up to 30 days after it still works, but with a fine/],
     [/US\$7,355/, /US\$2,450/, /only three months wide/, /Bank data will be shared/]],
   'paraguay-residency-providers-compared': [
-    [/Plan two trips in the first year with an agency, or three on your own/, /Two for the full setup/, /\$7,350 to \$7,750/, /in writing after we have validated your documents/],
+    [/With our team it['’]s one trip of about 4 to 7 days to set it up, then one visit a year/, /One to set it up, normally 4 to 7 days/, /\$7,350 to \$7,750/, /in writing after we have validated your documents/],
     [/One, normally of 4 to 7 days/]],
   'paraguay-vs-andorra-tax-residency': [
     [trips, /Monday to Friday between 12:30 and 13:00/, /with the personal tax worked out above/, /Short absences count as days in Andorra/],
@@ -86,7 +86,7 @@ const pages = {
     [trips, /31 March of the next year/, /€100,000 in the EU/, /in full even in the year you join/, /€6,970/],
     [/Malta: Tax Residency Compared for 2026/, /changes this month/]],
   'paraguay-vs-other-countries': [
-    [uae, /60 days or less/, /earned in 2024 or later/, /bought since July 2020/, /one more trip with us or two more on her own/],
+    [uae, /60 days or less/, /earned in 2024 or later/, /bought since July 2020/, /one trip of about 4 to 7 days to set it up with our team, then one visit a year/],
     [/An employee gets 60 days free/]],
   'paraguay-vs-panama-tax-residency': [
     [client, uae, trips, ...freelancer(80000), /US\$6,960/, /What the Panamanian tax office wants to see/],

@@ -6,7 +6,7 @@ export const guideVisualText: Record<string, string> = {
 2. ID card (cédula), from the National Police, once the permit is granted.
 3. Tax number (RUC), from DNIT. You need the cédula to register.
 4. Tax residency certificate, from DNIT. The application takes a valid cédula, a RUC with its returns and payments up to date, and the record of your entries and exits from Migraciones.`,
-  FirstTrip: `**Diagram: your first trip, office by office**
+  FirstTrip: `**Diagram: the trip to file, office by office**
 
 1. At home: your ID, birth certificate, police certificate and any marriage or divorce record. The records need an apostille or legalisation, and a Spanish translation if they are in another language.
 2. Paraguayan border: your passport or entry card is stamped, which is your proof of entry.
@@ -30,9 +30,9 @@ Your clients pay your US LLC. The LLC pays its own costs and sends the profit to
 - Your old country asks whether you have really stopped being resident there.`,
   ResidencyYears: `**Diagram: your residency, year by year**
 
-1. First trip: you file for temporary residence, which lasts up to two years.
-2. Within a year of leaving: first return visit. No more than one year away in a row while you are temporary.
-3. Last three months of the temporary card: second return visit, and you apply for permanent residence.
+1. Trip to file: you file for temporary residence, which lasts up to two years.
+2. Within a year of leaving: first yearly visit. No more than one year away in a row while you are temporary.
+3. Last three months of the temporary card: second yearly visit, and you apply for permanent residence.
 4. As a permanent resident: no more than three years away in a row, and a new card every ten years.`,
   CostSteps: `**Diagram: what you pay at each step, doing it yourself (an example for one adult from Europe)**
 
@@ -42,9 +42,9 @@ Your clients pay your US LLC. The LLC pays its own costs and sends the profit to
 - Translations, police records and certified copies: US$340
 - Government fee for the residence, at Migraciones: US$470
 - ID card and the papers it needs, once the permit is granted: US$90
-- The paperwork and the first trip: US$3,045, or US$3,083 if your passport pays the US$38 visa-waiver fee
+- The paperwork and the trip to file: US$3,045, or US$3,083 if your passport pays the US$38 visa-waiver fee
 
-On your own you normally make three trips in the first year, and two with our team.`,
+On your own you normally make three trips in the first year, counting the first yearly visit. With our team it’s one trip to set it up, then one visit a year.`,
   PermitsByYear: `**Chart: Paraguay residence permits granted, 2024 to June 2026**
 
 - 2024: 28,464 (21,843 temporary and 6,621 permanent)
