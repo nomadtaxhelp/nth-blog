@@ -12,7 +12,7 @@ const guides = {
     ['Can I live in Bali and be a tax resident of Paraguay?', 'Is the Thai limit 180 or 183 days?', 'Can I work remotely from Bali on a tourist visa?'],
   ],
   'paraguay-tax-residency-remote-employee': [
-    ['Paraguay charges 0% on the salary for work you do outside Paraguay', 'form P85', 'verwertet', 'A German employer may have to carry on', 'about €13,760', 'All of the pay', 'the full €60,000', 'Directors of Dutch companies', 'Are you allowed to work in the countries you visit?', 'Order the police certificate and its apostille now and not earlier', '£45,357', '£56,789', 'first 52 weeks', 'loonheffingen', 'What should you send to HR?', 'Who should not do this?'],
+    ['Paraguay charges 0% on the salary for work you do outside Paraguay', 'form P85', 'verwertet', 'A German employer can stop as well if you never work a day in Germany', 'About €13,760', 'All of the pay', 'the full €60,000', 'Directors of Dutch companies', 'Are you allowed to work in the countries you visit?', 'Order the police certificate and its apostille now and not earlier', '£45,357', '£56,789', 'first 52 weeks', 'loonheffingen', 'What should you send to HR?', 'Who should not do this?'],
     ['gov.uk/guidance/paying-employees-working-abroad', 'gesetze-im-internet.de/estg/__49.html', 'belastingdienst.nl', 'handboek-loonheffingen', 'bacn.gov.py'],
     ['Can I keep my job and become a tax resident of Paraguay?', 'Can an employer of record in Paraguay employ me?', 'Can I visit my Dutch office if I live in Paraguay?'],
   ],
