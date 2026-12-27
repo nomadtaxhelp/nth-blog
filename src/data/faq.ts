@@ -218,19 +218,19 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "How often do I have to go back to Paraguay?",
-        a: "Once a year while your residence is temporary, and at least once every three years after it becomes permanent. Count from the day you last left Paraguay, not from the date on your card. The return visit usually takes about 4 to 7 days, because that is when you collect what is ready and deal with your tax number.",
+        a: "Once a year while your residence is temporary, and at least once every three years after it becomes permanent. Count from the day you last left Paraguay, not from the date on your card. The yearly visit usually takes about 4 to 7 days, and we normally arrange your tax number on the first one.",
         seeAlso: { url: "/blog/posts/paraguay-residency-days-and-timeline", label: "Every visit and how long it takes" },
         source: { url: "https://migraciones.gov.py/migraciones-recuerda-las-causales-de-cancelacion-de-residencia-a-extranjeros-por-ausencia-injustificada-del-pais/", label: "Migraciones on absences" },
       },
       {
         q: "Can I get Paraguay residency without going there?",
-        a: "No. Migraciones requires you to apply in person, so plan about 4 to 7 days in Asunción for the first trip. The full setup takes two trips with us, or three on your own. You can leave as soon as you have filed, and a legal representative can follow the case while you are away. Anyone who offers residency without a trip is not describing the ordinary route.",
+        a: "No. Migraciones requires you to apply in person, so plan about 4 to 7 days in Asunción for the trip to file. With our team it’s one trip to set it up, then one visit a year. On your own, plan three trips in the first year, counting the first yearly visit. You can leave as soon as you have filed, and a legal representative can follow the case while you are away. Anyone who offers residency without a trip is not describing the ordinary route.",
         seeAlso: { url: "/blog/posts/is-paraguay-tax-residency-legit", label: "How to check a Paraguay residency provider" },
         source: { url: "https://migraciones.gov.py/residencia-temporal/", label: "Migraciones, temporary residence checklist" },
       },
       {
         q: "How long does Paraguay residency take to set up?",
-        a: "You need about 4 to 7 days in Paraguay to file. The full setup takes two trips with us, or three on your own. After the first trip we normally allow 2 to 4 months for the residence permit and 6 to 10 months for the cédula, the ID card, both counted from the application. A tax residence certificate takes about a year from filing. You can leave while you wait. These are our planning times in December 2026, not government deadlines.",
+        a: "You need about 4 to 7 days in Paraguay to file. With our team it’s one trip to set it up, then one visit a year. On your own, plan three trips in the first year, counting the first yearly visit. After you file we normally allow 2 to 4 months for the residence permit and 6 to 10 months for the cédula, the ID card, both counted from the application. A tax residence certificate takes about a year from filing. You can leave while you wait. These are our planning times in December 2026, not government deadlines.",
         seeAlso: { url: "/blog/posts/paraguay-residency-days-and-timeline", label: "How long Paraguay residency takes" },
       },
       {

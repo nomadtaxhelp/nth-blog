@@ -16,7 +16,7 @@ const pages = {
     notice: /Videokurs, das Anmeldeformular, alle Gespräche und die Betreuung sind auf Englisch/,
     english: /Englisch/,
     says: [
-      /5\.950 Dollar/, /7 Dollar/, /1\.400 bis 1\.800 Dollar im Jahr/, /120 %/, /ein Besuch im Jahr/, /dreimal, wenn du alles selbst machst, und zweimal/,
+      /5\.950 Dollar/, /7 Dollar/, /1\.400 bis 1\.800 Dollar im Jahr/, /120 %/, /ein Besuch im Jahr/, /eine Reise für die Einrichtung, danach ein Besuch im Jahr/,
       /0 % Einkommensteuer/, /Einkommen von außerhalb Paraguays/, /US-Staatsbürger/, /Green Card/, /100 % unserer Anträge genehmigt/,
       /2\.926\.925 Guaraníes/, /Zusatzgebühr für deutsche und österreichische Pässe 234\.154/, /3\.169\.579/, /3\.403\.733/,
       /verlängerst die befristete Genehmigung um bis zu zwei weitere Jahre/, /sechs Monate ab dem Tag der Ausstellung/,
@@ -32,7 +32,7 @@ const pages = {
     notice: /videocursus, het aanvraagformulier, alle gesprekken en de begeleiding zijn in het Engels/,
     english: /Engels/,
     says: [
-      /5\.950 dollar/, /7 dollar/, /1\.400 tot 1\.800 dollar per jaar/, /120%/, /één bezoek per jaar/i, /drie keer als je alles zelf doet, en twee keer/,
+      /5\.950 dollar/, /7 dollar/, /1\.400 tot 1\.800 dollar per jaar/, /120%/, /één bezoek per jaar/i, /één reis om alles te regelen, daarna één bezoek per jaar/,
       /0% inkomstenbelasting/, /inkomen van buiten Paraguay/, /Amerikaans staatsburger/, /green card/, /100% van onze aanvragen goedgekeurd/,
       /2\.926\.925 guaraní/, /3\.169\.579/, /niet voor Nederlandse en Belgische/, /zes maanden vanaf de dag van afgifte/,
       /verlengt de tijdelijke vergunning met maximaal twee jaar/, /8 tot 10%/, /10% btw/,

@@ -48,11 +48,11 @@ const pages = {
     gone: ['Give the same country, address and tax number to all of them'],
   },
   'posts/tax-residency-without-living-there': {
-    says: ['€8,500', 'until the end of 2031', 'two trips with us or three on his own', 'within ten working days of the day you apply', 'A separate test has no fixed number of days'],
+    says: ['€8,500', 'until the end of 2031', 'to set it up, then one visit a year. On his own there is one more trip', 'within ten working days of the day you apply', 'A separate test has no fixed number of days'],
     gone: ['One trip, about 4 to 7 days', 'once it accepts the request', 'only after more than three years', 'the country whose certificate you can show'],
   },
   faq: {
-    says: ['on the residence pages (SA109) if you file a tax return, or with form P85', 'outside the EU and the EEA', 'within ten working days of the day you apply', 'or legalisation at the Paraguayan consulate', 'to its own tax office', 'your civil partner or a charity', 'two trips with us, or three on your own'],
+    says: ['on the residence pages (SA109) if you file a tax return, or with form P85', 'outside the EU and the EEA', 'within ten working days of the day you apply', 'or legalisation at the Paraguayan consulate', 'to its own tax office', 'your civil partner or a charity', 'then one visit a year. On your own, plan three trips in the first year, counting the first yearly visit'],
     gone: ['of an application it accepts', 'reports the account to that country', 'once you stay 61 days or more'],
   },
   glossary: {
@@ -60,9 +60,9 @@ const pages = {
     gone: ['Paraguayan taxpayers', 'reports the account to that country'],
     ids: ['tax-residence', 'self-certification', 'tin'],
   },
-  about: { says: ['4 to 7 days in Paraguay', 'two trips with our team, or three'], gone: ['4–7 days'] },
+  about: { says: ['4 to 7 days in Paraguay', 'one trip to set it up, then one visit a year'], gone: ['4–7 days'] },
   resources: { says: ['which police certificate you need', 'doing it yourself and paying an agency'], gone: [] },
-  'resources/compare-paraguay-residency-quotes': { says: ['two trips with our team and three on your own', 'before you pay a deposit', '$1,400 to $1,800 a year', 'if you pay by card'], gone: ['leaves out. The official fees are PYG'] },
+  'resources/compare-paraguay-residency-quotes': { says: ['one trip to set it up, then one visit a year', 'before you pay a deposit', '$1,400 to $1,800 a year', 'if you pay by card'], gone: ['leaves out. The official fees are PYG'] },
   'category/paraguay': { says: ['Prepare your Paraguay residency application', 'Download the document checklist'], gone: ['Guides on Paraguay tax residency: setup process'] },
   'category/tax-residency': { says: ['when a new one starts', 'the country you are leaving'], gone: ['How to establish, exit, and manage tax residency'] },
   'category/us-llc': { says: ['before the first sale'], gone: ['formation, banking, compliance, and tax treatment'] },
@@ -94,7 +94,7 @@ const ten = (n) => (Math.round(n / 10) * 10).toLocaleString('en-US');
 const nomad = text(read('posts/digital-nomad-taxes'));
 check(nomad.includes(`About $${ten(irp((25000 / 1.1) * rate) / rate)}`), `digital-nomad-taxes: three months of work should be taxed at $${ten(irp((25000 / 1.1) * rate) / rate)}`);
 check(nomad.includes(`About $${ten(25000 / 11)}`), `digital-nomad-taxes: the VAT should be $${ten(25000 / 11)}`);
-check(nomad.includes(`About $${(Math.round((5950 + 110 + 2 * 1920) / 100) * 100).toLocaleString('en-US')}`), 'digital-nomad-taxes: the first year is the setup, the translations and two trips');
+check(nomad.includes(`About $${(Math.round((5950 + 110 + 2 * 1920) / 100) * 100).toLocaleString('en-US')}`), 'digital-nomad-taxes: the first year is the setup, the translations, the setup trip and the first yearly visit');
 check(Math.round((5950 + 110 + 2 * 1920) / (20000 / 12)) === 6, 'digital-nomad-taxes: the months to earn it back');
 const pay = text(read('posts/remote-worker-take-home-pay-by-country'));
 const month = (100000 * rate) / 13, ips = 0.09 * 12 * month;

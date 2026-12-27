@@ -7,9 +7,9 @@ const root = path.resolve(process.argv[2] ?? path.resolve(import.meta.dirname, '
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const failures = [];
 
-// The cost example: paperwork, plus three trips on your own or two with help.
+// The cost example: paperwork, plus three trips on your own or two with help, the first yearly visit counted on both sides.
 const trip = 1920;
-const sum = (paper, trips) => new RegExp(`${trips === 3 ? 'three' : 'two'} trips: US\\$${(paper + trips * trip).toLocaleString('en-US')}`);
+const sum = (paper, trips) => new RegExp(`${trips === 3 ? 'three trips, the yearly visit included' : 'one setup trip and the yearly visit'}: US\\$${(paper + trips * trip).toLocaleString('en-US')}`);
 
 // [what the page says, what is gone]. The gone lines are looked for in the page, its data and its .md copy.
 const pages = {
@@ -17,10 +17,10 @@ const pages = {
     [/8 Steps/, /a client who pays Paraguayan company tax or personal income tax, that fee counts as Paraguayan income/, /resident in Paraguay and subject to tax there, from one date to another/, /Every country whose rules make you resident today/, /disclose all your tax residences/, /within ten working days of the day you apply/],
     [/ten working days of an accepted application/, /both Paraguayan taxpayers/, /the stamp that makes it valid in Paraguay/]],
   'paraguay-residency-requirements': [
-    [/two or three trips of 4 to 7 days/, /Normally three on your own, or two with us/, /Argentina, Brazil, Uruguay, Bolivia, Chile, Peru, Colombia and Ecuador/, /legalised instead/, /haven't left the country since you arrived/, /certified copies of both parents' ID/, /health checks for the first six days/],
+    [/a trip of 4 to 7 days to file/, /With our team it['’]s one trip to set it up, then one visit a year/, /Argentina, Brazil, Uruguay, Bolivia, Chile, Peru, Colombia and Ecuador/, /legalised instead/, /haven't left the country since you arrived/, /certified copies of both parents' ID/, /health checks for the first six days/],
     [/It proves the document is genuine/, /the documents, one trip/, /your 90 days as a visitor/, /how fast the queue is growing/]],
   'paraguay-tax-residency-cost-2026': [
-    [sum(1125, 3), sum(2500, 2), sum(5950 + 110, 2), /three trips: US\$12,610/, /two trips: US\$11,840/, /three trips: US\$24,270/, /two trips: US\$23,680/, /makes the agency US\$545 cheaper/, /The paperwork and the first trip/],
+    [sum(1125, 3), sum(2500, 2), sum(5950 + 110, 2), /three trips, the yearly visit included: US\$12,610/, /yearly visit: US\$11,840/, /three trips, the yearly visit included: US\$24,270/, /yearly visit: US\$23,680/, /makes the agency US\$545 cheaper/, /The paperwork and the trip to file/],
     [/US\$7,980/, /US\$4,420/, /First year, with one trip/, /investor visa/, /Yes, if everything goes right/]],
   'is-paraguay-tax-residency-legit': [
     [/Is it legal to pay 0% tax on foreign income through Paraguay\?/, /lists no express service/, /SEDECO/, /Can another company take over your application\?/, /DNIT's own model/, /46,879/],
@@ -29,7 +29,7 @@ const pages = {
     [/if the rest of your file is complete/, /the first day you can file is Monday 12 March/, /10 December 2029/, /no longer printed on the card/, /Dependiente/, /Valid ten years/],
     []],
   'paraguay-residency-days-and-timeline': [
-    [/How many trips does it take\?/, /Normally three in the first year on your own, and two with us/, /Can you get Paraguay residency in 30 hours\?/, /three months before the expiry date printed on your temporary card/, /49,538/],
+    [/How many trips does it take\?/, /With our team it['’]s one trip to set it up, then one visit a year/, /Can you get Paraguay residency in 30 hours\?/, /three months before the expiry date printed on your temporary card/, /49,538/],
     [/6 to 10 months and two months/, /Plan on two in the first year/, /Spring 2029/, /The queue has grown/, /once an application is accepted/]],
   'paraguay-residency-banking': [
     [/US\$250,000 for each depositor/, /Basic or full account: which one do you need\?/, /in person at a branch/, /use your activated card until it expires/, /The general list above it names the cédula/, /what you owe that bank is taken off/],
