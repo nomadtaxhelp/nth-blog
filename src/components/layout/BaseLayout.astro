@@ -308,6 +308,53 @@ const pageJsonLd = {
       })();
     </script>
 
+    {/* One row per page view in our own visit records (27 Dec 2026), so an application or sale can be traced to the guide
+        read first. Sent once the page has loaded and is idle, or as the reader leaves. The receiver is the masterclass
+        app's /api/funnel-track (its shared/blogVisit.ts). The app's visitor id also goes to Meta, so it is only read here,
+        never made or changed: a reader without one gets an id of the blog's own. */}
+    <script is:inline id="nth-visit">
+      (function () {
+        var sent = false;
+        var valid = function (value, prefix) { return new RegExp('^' + prefix + '_[A-Za-z0-9-]{8,150}$').test(value || '') ? value : ''; };
+        var stored = function (store, key, prefix) { try { return valid(window[store].getItem(key), prefix); } catch (e) { return ''; } };
+        var make = function (prefix) { return prefix + '_' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)); };
+        var own = function (store, key, prefix) {
+          var id = stored(store, key, prefix) || make(prefix);
+          try { window[store].setItem(key, id); } catch (e) { /* storage blocked: this page view only */ }
+          return id;
+        };
+        function send() {
+          if (sent || document.prerendering) return;
+          sent = true;
+          try {
+            var query = new URLSearchParams(location.search), team = '';
+            try { team = localStorage.getItem('nth_ga4_internal'); } catch (e) { /* storage blocked */ }
+            if (location.origin !== 'https://nomadtaxhelp.com' || navigator.webdriver || team === '1' ||
+                ['qa', 'test', 'preview', 'nth_qa'].some(function (key) { return query.has(key); })) return;
+            var arrival = {};
+            query.forEach(function (value, key) {
+              var name = key.toLowerCase(), kept = value.trim().slice(0, 300);
+              if (kept && !arrival[name] && /^(utm_[a-z0-9_]{1,60}|gclid|gbraid|wbraid|msclkid|fbclid|ad_id|adset_id|campaign_id)$/.test(name)) arrival[name] = kept;
+            });
+            if (document.referrer) { var from = new URL(document.referrer); arrival.referrer = (from.origin + from.pathname).slice(0, 500); }
+            var cookie = (document.cookie.match(/(?:^|; )nth_visitor_id_v1=([^;]*)/) || [])[1];
+            fetch('/api/funnel-track', {
+              method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'origin', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                eventId: make('page'), eventType: 'blog_page_view', pagePath: location.pathname.replace(/\/+$/, ''),
+                visitorId: stored('localStorage', 'nth-visitor-id-v1', 'visitor') || valid(cookie, 'visitor') || own('localStorage', 'nth-blog-visitor-id-v1', 'visitor'),
+                browserSessionId: stored('sessionStorage', 'nth-browser-session-id-v1', 'session') || own('sessionStorage', 'nth-blog-session-id-v1', 'session'),
+                attribution: { latest: arrival },
+              }),
+            }).catch(function () {});
+          } catch (e) { /* never in the way of the page */ }
+        }
+        addEventListener('load', function () { window.requestIdleCallback ? requestIdleCallback(send, { timeout: 3000 }) : setTimeout(send, 500); });
+        document.addEventListener('prerenderingchange', send);
+        addEventListener('pagehide', send);
+      })();
+    </script>
+
     {/* Vercel Web Analytics + Speed Insights — official Astro components.
         Free on Hobby plan, cookie-free, no consent banner needed.
         Enable at: Vercel → Project → Analytics tab. */}
