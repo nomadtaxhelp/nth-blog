@@ -7,9 +7,9 @@ const root = path.resolve(process.argv[2] ?? path.resolve(import.meta.dirname, '
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const failures = [];
 
-// The cost example: paperwork, plus three trips on your own or two with help, the first yearly visit counted on both sides.
+// The cost example: paperwork, one setup trip and the first yearly visit, on every route (29 Dec 2026).
 const trip = 1920;
-const sum = (paper, trips) => new RegExp(`${trips === 3 ? 'three trips, the yearly visit included' : 'one setup trip and the yearly visit'}: US\\$${(paper + trips * trip).toLocaleString('en-US')}`);
+const sum = (paper) => new RegExp(`one setup trip and the yearly visit: US\\$${(paper + 2 * trip).toLocaleString('en-US')}`);
 
 // [what the page says, what is gone]. The gone lines are looked for in the page, its data and its .md copy.
 const pages = {
@@ -20,8 +20,8 @@ const pages = {
     [/a trip of 4 to 7 days to file/, /With our team it['’]s one trip to set it up, then one visit a year/, /Argentina, Brazil, Uruguay, Bolivia, Chile, Peru, Colombia and Ecuador/, /legalised instead/, /haven't left the country since you arrived/, /certified copies of both parents' ID/, /health checks for the first six days/],
     [/It proves the document is genuine/, /the documents, one trip/, /your 90 days as a visitor/, /how fast the queue is growing/]],
   'paraguay-tax-residency-cost-2026': [
-    [sum(1125, 3), sum(2500, 2), sum(5950 + 110, 2), /three trips, the yearly visit included: US\$12,610/, /yearly visit: US\$11,840/, /three trips, the yearly visit included: US\$24,270/, /yearly visit: US\$23,680/, /makes the agency US\$545 cheaper/, /The paperwork and the trip to file/],
-    [/US\$7,980/, /US\$4,420/, /First year, with one trip/, /investor visa/, /Yes, if everything goes right/]],
+    [sum(1125), sum(2500), sum(5950 + 110), /yearly visit: US\$9,190/, /yearly visit: US\$11,840/, /yearly visit: US\$17,430/, /yearly visit: US\$23,680/, /US\$1,375 less than with the US\$2,500 agency/, /The paperwork and the trip to file/],
+    [/US\$7,980/, /US\$4,420/, /First year, with one trip/, /investor visa/, /Yes, if everything goes right/, /US\$6,885/, /[Tt]hree trips/]],
   'is-paraguay-tax-residency-legit': [
     [/Is it legal to pay 0% tax on foreign income through Paraguay\?/, /lists no express service/, /SEDECO/, /Can another company take over your application\?/, /DNIT's own model/, /46,879/],
     [/Is it legal to pay 0% tax through Paraguay\?/]],
