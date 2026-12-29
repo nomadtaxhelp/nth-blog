@@ -1,0 +1,35 @@
+---
+import GuideFigure from './GuideFigure.astro';
+// Months are counted from the day you file. A "wait" bar runs over the months you wait, darker over the months in which
+// we normally expect the paper. A "visit" is a stay in Paraguay. The figures are the guide's own planning times.
+const from = -2;
+const to = 26;
+const rows = [
+  { when: 'Before you file', what: 'Papers, apostilles and checks at home. We drew two months; your country sets the pace.', wait: [-2, 0] },
+  { when: 'Day one', what: 'The trip to file', visit: 0, stay: '4 to 7 days in Paraguay' },
+  { when: '2 to 4 months later', what: 'Residence permit', wait: [0, 4], due: 2 },
+  { when: '6 to 10 months after you filed', what: 'ID card (cédula)', wait: [0, 10], due: 6 },
+  { when: 'Before a year is up', what: 'First yearly visit. We normally arrange the tax number on it, and the tax certificate can follow.', visit: 11.5, stay: '4 to 7 days in Paraguay' },
+  { when: 'Around two years in', what: 'Second yearly visit, timed for the last three months of your card, so that you can apply for permanent residence on it', visit: 23.2, stay: 'About a week in Paraguay' },
+];
+const at = (month: number) => `${((month - from) / (to - from)) * 100}%`;
+const width = (start: number, end: number) => `left:${at(start)};width:${((end - start) / (to - from)) * 100}%`;
+---
+<GuideFigure name="path" title="The first two years: how long you wait, and how little of it is in Paraguay">
+  <p class="gv-key"><span><i class="gv-k-wait" aria-hidden="true" />Waiting, wherever you like</span> <span><i class="gv-k-due" aria-hidden="true" />When we normally expect the paper</span> <span><i class="gv-k-visit" aria-hidden="true" />You are in Paraguay</span></p>
+  <ol class="gv-path-list">
+    {rows.map((row) => (
+      <li>
+        <p><span class="gv-when">{row.when}</span>{row.what}</p>
+        {row.stay && <p class="gv-stay">{row.stay}</p>}
+        <span class="gv-bar" aria-hidden="true">
+          {row.wait && <i class="gv-wait" style={width(row.wait[0], row.wait[1])} />}
+          {row.due !== undefined && row.wait && <i class="gv-due" style={width(row.due, row.wait[1])} />}
+          {row.visit !== undefined && <i class="gv-visit" style={`left:${at(row.visit)}`} />}
+        </span>
+      </li>
+    ))}
+  </ol>
+  <p class="gv-axis" aria-hidden="true"><span style={`left:${at(0)}`}>You file</span><span style={`left:${at(12)}`}>1 year</span><span style={`left:${at(24)}`}>2 years</span></p>
+  <Fragment slot="caption">This is the calendar with our team, because we collect the cards for you. It adds up to about two or three weeks in Paraguay over two years. On your own, add one more trip about three months after you file, to collect the residence card. The waiting times are what we plan with, not government deadlines.</Fragment>
+</GuideFigure>

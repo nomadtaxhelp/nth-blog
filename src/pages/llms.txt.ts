@@ -27,6 +27,7 @@ export const GET: APIRoute = async () => {
 ## Main pages
 
 - [Nomad Tax Help](https://nomadtaxhelp.com)
+- [Paraguay residency: the main guide](https://nomadtaxhelp.com/paraguay-residency)
 - [Services](https://nomadtaxhelp.com/services)
 - [Client reviews](https://nomadtaxhelp.com/reviews)
 - [Paraguay Residency Masterclass](https://nomadtaxhelp.com/4)
