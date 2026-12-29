@@ -32,7 +32,7 @@ const pages = {
     [uae, alone, withUs, trips, ...freelancer(100000), /separate one for wealthy people/, /no income tax on a salary you earn/],
     [/US\$7,980/, /US\$3,045/, /that never comes back/]],
   'best-tax-residency-digital-nomads': [
-    [uae, client, ...freelancer(80000), /60 days or less/, /0% on capital gains is for gains from outside Paraguay/],
+    [uae, client, trips, ...freelancer(80000), /60 days or less/, /0% on capital gains is for gains from outside Paraguay/],
     [/first 60 days free/, /stays 61 days or more/, /that never comes back/]],
   'dubai-vs-georgia-vs-paraguay-tax-residency': [
     [uae, client, trips, ...freelancer(100000), /US\$21,150 to US\$22,750/, /electronic services, advertising and consulting are placed where the customer lives/],
@@ -89,7 +89,7 @@ const pages = {
     [uae, /60 days or less/, /earned in 2024 or later/, /bought since July 2020/, /one trip of about 4 to 7 days to set it up with our team, then one visit a year/],
     [/An employee gets 60 days free/]],
   'paraguay-vs-panama-tax-residency': [
-    [client, uae, ...freelancer(80000), /US\$6,960/, /What the Panamanian tax office wants to see/],
+    [client, uae, trips, ...freelancer(80000), /US\$6,960/, /What the Panamanian tax office wants to see/],
     [/investor visa/, /US\$7,700/]],
   'paraguay-vs-thailand-tax-residency': [
     [client, /current Thai social security/, /fewer than 180 days there stays outside the tax/, /Wealthy global citizens show US\$1 million/],

@@ -44,7 +44,7 @@ Your clients pay your US LLC. The LLC pays its own costs and sends the profit to
 - ID card and the papers it needs, once the permit is granted: US$90
 - The paperwork and the trip to file: US$3,045, or US$3,083 if your passport pays the US$38 visa-waiver fee
 
-You need one trip to set it up, then one visit a year, if somebody in Paraguay can collect your residence card.`,
+On your own you normally make three trips in the first year, counting the first yearly visit. With our team it’s one trip to set it up, then one visit a year.`,
   PermitsByYear: `**Chart: Paraguay residence permits granted, 2024 to June 2026**
 
 - 2024: 28,464 (21,843 temporary and 6,621 permanent)
