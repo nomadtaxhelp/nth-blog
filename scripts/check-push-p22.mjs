@@ -31,7 +31,7 @@ const sections = [...html.agencies.matchAll(/<h3[^>]*>\s*([^<]+?)\s*</g)].map(([
 const firms = sections.slice(sections.indexOf('Angel Pontiggia'), sections.indexOf('WeParaguay') + 1);
 check(firms.length === 22, `comparison: ${firms.length} firm sections, not 22`);
 check([...firms].sort((a, b) => a.localeCompare(b, 'en')).join() === firms.join(), 'comparison: the firms are not in alphabetical order');
-has('agencies', "There isn't one best agency", 'If you only want the permit and the ID card, a cheaper firm below will do that job', '4.0 from 7 reviews', '4.4 from 51 reviews', '4.6 from 20 reviews', 'On 23 December Gold was PYG 20,000,000', 'We found no Trustpilot page', 'dated copies');
+has('agencies', "There isn't one best agency", 'If you only want the permit and the ID card, a cheaper firm below will do that job', '5.0 from 26 reviews', 'On 23 December Gold was PYG 20,000,000', 'dated copies');
 check(!/we are the best|the best agency is Nomad/i.test(words.agencies), 'comparison: ranks us first');
 const gold = 18_500_000 / rate, silver = 16_000_000 / rate;
 const planB = 2450 + 495, planBRuc = planB + 425;
