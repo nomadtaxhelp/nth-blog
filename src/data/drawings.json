@@ -22,7 +22,8 @@
     "title": "Which side of the border is your income on?",
     "words": "41d8b507448bcbcd",
     "guides": [
-      "paraguay-foreign-income-tax"
+      "paraguay-foreign-income-tax",
+      "paraguay-residency"
     ]
   },
   "accounts": {
@@ -89,6 +90,14 @@
     "words": "62f4cd76e5e70c91",
     "guides": [
       "police-certificate-apostille-paraguay-residency"
+    ]
+  },
+  "path": {
+    "file": "/blog/images/drawings/paraguay-residency-first-two-years.webp",
+    "title": "The first two years: how long you wait, and how little of it is in Paraguay",
+    "words": "6a1ba8a3e9d24b99",
+    "guides": [
+      "paraguay-residency"
     ]
   }
 }

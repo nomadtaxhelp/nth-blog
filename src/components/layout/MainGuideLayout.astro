@@ -1,0 +1,122 @@
+---
+// The layout of the main Paraguay guide (src/pages/paraguay-residency.mdx). It looks like a guide in PostLayout, but its
+// public address has no /blog in it: the main site passes https://nomadtaxhelp.com/paraguay-residency on to the blog
+// (vercel.json in remix-of-nth-website-v2), as it does for the German and the Dutch page, and lists it in its own sitemap.
+import BaseLayout from './BaseLayout.astro';
+import AnswerCapsule from '../post/AnswerCapsule.astro';
+import AuthorByline from '../post/AuthorByline.astro';
+import FAQAccordion from '../post/FAQAccordion.astro';
+import LastUpdated from '../post/LastUpdated.astro';
+import TableOfContents from '../post/TableOfContents.astro';
+import EndOfPostCTA from '../cta/EndOfPostCTA.astro';
+import SidebarCTA from '../cta/SidebarCTA.astro';
+import saved from '../../data/saved-copies.json';
+import { companyRecord } from '../../data/felix';
+
+interface Props {
+  frontmatter: {
+    path: string; title: string; heading: string; description: string; answer: string;
+    publishDate: string; updatedDate: string; readingTime: number;
+    sources: { name: string; url: string }[];
+    faqItems: { question: string; answer: string }[];
+  };
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { frontmatter: page, headings } = Astro.props;
+const canonicalUrl = `https://nomadtaxhelp.com${page.path}`;
+const ogImage = `https://nomadtaxhelp.com/blog/og${page.path}.png`;
+const savedCopies: Record<string, string> = saved;
+const updated = new Date(page.updatedDate);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: page.heading,
+      description: page.description,
+      author: companyRecord,
+      publisher: companyRecord,
+      datePublished: new Date(page.publishDate).toISOString(),
+      dateModified: updated.toISOString(),
+      image: ogImage,
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      publishingPrinciples: 'https://nomadtaxhelp.com/blog/about#how-we-check-our-guides',
+      inLanguage: 'en',
+      about: { '@type': 'Thing', name: 'Paraguay residency' },
+      url: canonicalUrl,
+      citation: page.sources.map(({ url }) => url),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Nomad Tax Help', item: 'https://nomadtaxhelp.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Paraguay residency' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: page.faqItems.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={page.title} description={page.description} canonicalUrl={canonicalUrl} ogImage={ogImage} ogType="article" jsonLd={jsonLd}>
+  <article class="max-w-[1200px] mx-auto px-5 sm:px-8 py-10">
+    <nav class="text-sm text-cream-soft/60 mb-5" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-1.5 flex-wrap">
+        <li><a href="/" class="inline-block py-1.5 hover:text-amber-600 no-underline text-cream-soft/60">Nomad Tax Help</a></li>
+        <li class="text-cream-soft/40">/</li>
+        <li class="text-cream-100">Paraguay residency</li>
+      </ol>
+    </nav>
+
+    <div class="post-layout lg:grid lg:grid-cols-[1fr_300px] lg:gap-10">
+      <div class="post-main max-w-[760px]">
+        <h1 class="text-3xl sm:text-5xl text-cream-100 font-heading font-bold leading-[1.1] tracking-[-0.01em] mb-5">{page.heading}</h1>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-cream-soft/70 mb-8">
+          <AuthorByline author="nth" />
+          <span class="text-cream-soft/30">&middot;</span>
+          <LastUpdated date={updated} />
+          <span class="text-cream-soft/30">&middot;</span>
+          <span>{page.readingTime} min read</span>
+        </div>
+
+        <AnswerCapsule text={page.answer} />
+        <TableOfContents headings={headings} title="On this page" />
+
+        <div class="post-reading bg-cream-100 text-teal-900 mt-10 p-6 sm:p-10" style="border-radius: 0.625rem; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);">
+          <div class="prose">
+            <slot />
+            <section aria-label="Sources">
+              <h2>Sources</h2>
+              <p>We read each of these again on {updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. Paraguay’s immigration and police websites often don’t open from abroad, so those have a saved copy beside them.</p>
+              <ul>{page.sources.map(({ name, url }) => <li><a href={url}>{name}</a>{savedCopies[url] && <> (<a href={`https://web.archive.org/web/${savedCopies[url]}/${url}`}>saved copy</a>)</>}</li>)}</ul>
+            </section>
+            <p class="guide-notice">This guide is general information, not tax or legal advice for your situation.</p>
+          </div>
+        </div>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-heading font-bold text-cream-100 mb-6">Frequently asked questions</h2>
+          <FAQAccordion items={page.faqItems} />
+        </section>
+
+        <div class="mt-12 p-6 surface-muted" data-guide-author>
+          <p class="font-heading font-semibold text-cream-100">Nomad Tax Help</p>
+          <p class="text-sm text-cream-soft/80">We help digital nomads and travelling founders get residency in Paraguay, so we earn money when you choose it. That is why this page also says who shouldn’t. <a href="/blog/about#how-we-check-our-guides" class="inline-block py-1 text-amber-600 hover:text-amber-700">How we check and correct our guides</a></p>
+        </div>
+
+        <EndOfPostCTA />
+      </div>
+
+      <aside class="post-service-sidebar hidden lg:block">
+        <div class="sticky top-24">
+          <SidebarCTA />
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

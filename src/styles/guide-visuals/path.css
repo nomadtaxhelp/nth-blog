@@ -1,0 +1,20 @@
+/* 12. The first two years, month by month. Rows start with ".prose .gv", because a second drawing on the page loads frame.css again after this. */
+.prose .gv-path .gv-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;font-size:14px;color:#415850}
+.prose .gv-path .gv-key span{display:inline-flex;align-items:center;gap:7px}
+.prose .gv-path .gv-key i{display:block;width:18px;height:10px;border-radius:2px}
+.prose .gv-path .gv-k-wait{background:#c3dacb}
+.prose .gv-path .gv-k-due{background:#36856b}
+.prose .gv-path .gv-key .gv-k-visit{width:12px;height:12px;background:#f5c542;border:2px solid #123e32;border-radius:50%}
+.prose .gv .gv-path-list>li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end;padding:0 0 20px}
+.prose .gv .gv-path-list>li:last-child{padding-bottom:6px}
+.prose .gv-path-list .gv-stay{padding:3px 9px;background:#fdf0c4;border-radius:4px;font-size:14px;font-weight:700;color:#123e32}
+.prose .gv-path-list .gv-bar{position:relative;grid-column:1/-1;height:16px;background:linear-gradient(#d8e1dc,#d8e1dc) center/100% 1px no-repeat}
+.prose .gv-path-list .gv-bar i{position:absolute;top:3px;bottom:3px;border-radius:2px}
+.prose .gv-path-list .gv-wait{background:#c3dacb}
+.prose .gv-path-list .gv-due{background:#36856b}
+.prose .gv-path-list .gv-bar .gv-visit{top:0;bottom:auto;width:16px;height:16px;margin-left:-8px;background:#f5c542;border:2px solid #123e32;border-radius:50%}
+.prose .gv-path .gv-axis{position:relative;height:22px;border-top:1px solid #9fb3a7;font-size:13.5px;font-weight:700;color:#53645c}
+.prose .gv-path .gv-axis span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.prose .gv-path .gv-axis span::before{content:'';position:absolute;left:50%;top:-4px;height:5px;border-left:1px solid #9fb3a7}
+@container(max-width:480px){.prose .gv .gv-path-list>li{grid-template-columns:1fr}.prose .gv-path-list .gv-stay{width:fit-content}}
+@media(forced-colors:active){.prose .gv-path :is(.gv-wait,.gv-due,.gv-visit,.gv-key i){forced-color-adjust:none}}
