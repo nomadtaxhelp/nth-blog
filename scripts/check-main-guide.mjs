@@ -66,6 +66,16 @@ for (const slug of readdirSync(path.join(root, 'posts'))) {
   if (existsSync(guide)) for (const sentence of sentences(readFileSync(guide, 'utf8'))) check(!own.has(sentence), `the same sentence as ${slug}: "${sentence}"`);
 }
 
+// The pages that lead here, in the words people search with, and one title for each search.
+const leading = ['paraguay-residency-requirements', 'paraguay-tax-residency-guide', 'paraguay-tax-residency-cost-2026', 'paraguay-permanent-residency', 'maintaining-paraguay-residency', 'paraguay-residency-vs-citizenship', 'paraguay-residency-by-investment',
+  'paraguay-digital-nomad-visa', 'is-paraguay-tax-residency-legit', 'paraguay-residency-pros-and-cons', 'easiest-countries-to-get-residency', 'paraguay-vs-other-countries', 'living-in-paraguay', 'paraguay-residency-for-british-citizens'];
+for (const page of [...leading.map((slug) => `posts/${slug}`), 'category/paraguay']) {
+  const words = readFileSync(path.join(root, page, 'index.html'), 'utf8').match(/<main[\s\S]*<\/main>/)[0].replace(/<aside class="post-service-sidebar[\s\S]*?<\/aside>/, '');
+  check(/<a[^>]*href="\/paraguay-residency"[^>]*>[^<]*Paraguay[^<]*<\/a>/.test(words), `/blog/${page} does not link here`);
+}
+const titleOf = (slug) => readFileSync(path.join(root, 'posts', slug, 'index.html'), 'utf8').match(/<title>([^<]*)/)[1];
+check(/^Paraguay Residency Requirements\b/.test(titleOf('paraguay-residency-requirements')), 'the requirements guide competes for "Paraguay residency" again: its title must start with "Paraguay Residency Requirements"');
+
 // Its two drawings: words beside them, a caption, and a picture that still matches.
 const drawings = JSON.parse(readFileSync(path.join(import.meta.dirname, '../src/data/drawings.json'), 'utf8'));
 const figures = main.match(/<figure class="gv[\s\S]*?<\/figure>/g) ?? [];
