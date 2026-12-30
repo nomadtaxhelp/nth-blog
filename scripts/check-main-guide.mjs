@@ -46,11 +46,11 @@ for (const fact of [
   /PYG 2,926,925, about US\$470/, /US\$850 to US\$1,400/, /\$5,950, with the government fees for temporary residence included/, /\$1,400 to \$1,800, plus your yearly visit/, /\$1,800, with the government fee included/,
   /One trip to set it up, then one visit a year/, /Normally three, counting the first yearly visit/, /4 to 7 days/, /2 to 4 months for the permit and 6 to 10 months for the ID card/,
   /0% personal income tax on income earned outside Paraguay/, /PYG 80 million/, /more than one year in a row outside Paraguay, and a permanent one after more than three/, /at most 24 months/, /set no number of days/,
-  /US citizen or have a green card/, /worked with over 500 clients in person over the course of 10 years/, /100% approval rate so far/, /120% of your payment back/, /\$7 masterclass/,
+  /US citizen or have a green card/, /100% approval rate so far/, /120% of your payment back/, /\$7 masterclass/,
 ]) check(fact.test(text), `no longer says ${fact}`);
 // Tax is always tied to where the income is earned.
 for (const { 0: found, index } of text.matchAll(/\b0%/g)) check(/outside Paraguay|abroad|Outside Paraguay|inside Paraguay|Paraguayan income/i.test(text.slice(Math.max(0, index - 160), index + 160)), `"${found}" without saying where the income is earned: ${text.slice(Math.max(0, index - 40), index + 60)}`);
-for (const wrong of [/—/, /\b120 days\b(?! on 23 December)/, /Trustpilot/i, /taxfreeparaguay/i, /price goes up/i, /\$67\b/, /our visa|visa service/i, /tax[- ]free/i, /100% legal/i]) check(!wrong.test(text), `says ${wrong}: ${text.slice(Math.max(0, text.search(wrong) - 40), text.search(wrong) + 60)}`);
+for (const wrong of [/—/, /500\+? clients|course of 10 years/i, /\b120 days\b(?! on 23 December)/, /Trustpilot/i, /taxfreeparaguay/i, /price goes up/i, /\$67\b/, /our visa|visa service/i, /tax[- ]free/i, /100% legal/i]) check(!wrong.test(text), `says ${wrong}: ${text.slice(Math.max(0, text.search(wrong) - 40), text.search(wrong) + 60)}`);
 
 // A guide to every question, and no paragraph taken from one of them.
 const links = [...main.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href.replace('https://nomadtaxhelp.com', ''));
@@ -58,7 +58,7 @@ const guides = new Set(links.filter((href) => href.startsWith('/blog/posts/')).m
 check(guides.size >= 35, `links to only ${guides.size} guides`);
 for (const slug of ['paraguay-residency-requirements', 'paraguay-tax-residency-guide', 'paraguay-tax-residency-cost-2026', 'paraguay-permanent-residency', 'maintaining-paraguay-residency', 'paraguay-residency-days-and-timeline']) check(guides.has(`/blog/posts/${slug}`), `no link to ${slug}`);
 for (const offer of ['/paraguay-setup', '/4', '/guarantee', '/reviews']) check(links.includes(offer), `no link to ${offer}`);
-const sentences = (page) => new Set(plain((page.match(/<div class="prose">[\s\S]*?<section aria-label="Sources"/)?.[0] ?? '').replace(/<figure class="gv[\s\S]*?<\/figure>/g, ' ').replace(/<\/(p|li|td|h\d)>/g, '. ')).split(/(?<=[.?!])\s+/).map((one) => one.trim()).filter((one) => one.split(' ').length >= 11 && !/worked with over 500 clients|^Paraguay charges 0% personal income tax on income earned outside Paraguay\.$/.test(one))); // these two lines are the same everywhere on purpose
+const sentences = (page) => new Set(plain((page.match(/<div class="prose">[\s\S]*?<section aria-label="Sources"/)?.[0] ?? '').replace(/<figure class="gv[\s\S]*?<\/figure>/g, ' ').replace(/<\/(p|li|td|h\d)>/g, '. ')).split(/(?<=[.?!])\s+/).map((one) => one.trim()).filter((one) => one.split(' ').length >= 11 && !/^Paraguay charges 0% personal income tax on income earned outside Paraguay\.$/.test(one))); // this line is the same everywhere on purpose
 const own = sentences(html);
 check(own.size > 80, `only ${own.size} sentences read`);
 for (const slug of readdirSync(path.join(root, 'posts'))) {

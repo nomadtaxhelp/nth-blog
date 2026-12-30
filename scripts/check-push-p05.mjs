@@ -43,7 +43,7 @@ for (const [slug, { says, links, never }] of Object.entries(guides)) {
   for (const [pattern, what] of never) check(!pattern.test(words), `${slug}: shows ${what}`);
   for (const href of links) check(html.includes(`${href}"`), `${slug}: does not link to ${href}`);
   check(/no tax treaty|There is no treaty/i.test(words), `${slug}: does not say there is no treaty`);
-  check(words.includes('Our team on the ground in Paraguay has worked with over 500 clients in person over the course of 10 years.'), `${slug}: the 500 clients line is missing or changed`);
+  check(words.includes('We have a 100% approval rate so far') && !/500\+? clients|course of 10 years/i.test(words), `${slug}: the approval line is missing, or the client count is back (not true: Fran and Felix, 30 Dec 2026)`);
   check(/outside Paraguay/.test(words) && /0% personal income tax/.test(words), `${slug}: the 0% is not tied to income from outside Paraguay`);
   check(!/120 days|24\/7|US\$7\b|\$67/.test(words), `${slug}: shows a figure or promise we never use`);
   const article = text(html.slice(html.indexOf('class="prose"')));
