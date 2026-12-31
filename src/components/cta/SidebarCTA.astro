@@ -1,8 +1,10 @@
 ---
 import TwoChoices from './TwoChoices.astro';
 // The pages someone thinking about the move needs next, without the one they are reading.
-const here = Astro.url.pathname.replace(/\/$/, '');
+// The main guide is built at /blog/paraguay-residency, but its address has no /blog in it.
+const here = Astro.url.pathname.replace(/\/$/, '').replace(/^\/blog(?=\/paraguay-residency$)/, '');
 const buyerPages = [
+  { href: '/paraguay-residency', label: 'Paraguay residency: the main guide' },
   { href: '/blog/posts/paraguay-tax-residency-guide', label: 'Paraguay tax residency' },
   { href: '/blog/posts/paraguay-residency-requirements', label: 'Paraguay residency requirements' },
   { href: '/blog/posts/paraguay-tax-residency-cost-2026', label: 'What the setup costs in 2026' },

@@ -17,11 +17,13 @@ const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsW
 const footerLinks = ['/services', '/reviews', '/paraguay-residency-for-digital-nomads', '/paraguay-residency-for-founders', '/country-guides', '/paraguay-faqs'];
 const buyerPages = ['/blog/posts/paraguay-tax-residency-guide', '/blog/posts/paraguay-residency-requirements', '/blog/posts/paraguay-tax-residency-cost-2026', '/reviews'];
 const siteMenu = 'Services /services,Client stories /reviews,Guides /blog,About /our-story';
-// The German and the Dutch page: their address has no /blog in it, the main site's sitemap lists them, and the menu is
-// the same one in their own words. scripts/check-languages.mjs checks the rest of them.
+// Pages whose address has no /blog in it: the main site's sitemap lists them. The German and the Dutch page have the menu
+// in their own words. scripts/check-languages.mjs checks the rest of them.
 const languagePages = {
   '/blog/de/paraguay-aufenthaltsgenehmigung': 'Leistungen /services,Kundenstimmen /reviews,Ratgeber /blog,Über uns /our-story',
   '/blog/nl/verblijfsvergunning-paraguay': 'Diensten /services,Klantverhalen /reviews,Gidsen /blog,Over ons /our-story',
+  // The main Paraguay guide, https://nomadtaxhelp.com/paraguay-residency: scripts/check-main-guide.mjs checks the rest.
+  '/blog/paraguay-residency': siteMenu,
 };
 const legalLinks = ['/privacy', '/terms', '/contact'];
 const indexedTags = [];

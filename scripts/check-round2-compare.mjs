@@ -13,8 +13,8 @@ const section = (id) => { const from = html.indexOf(`id="${id}"`); return from <
 
 // Both pair sections, with their figures and the way to our own comparisons.
 for (const [id, figures, links] of [
-  ['weparaguay-or-paraguay-pathways-which-one-fits-you', ['$2,850', 'PYG 18,500,000', '4.6 from 20', '5.0 from 26', 'Nothing upfront'], ['weparaguay', 'paraguay-pathways']],
-  ['weparaguay-or-nomad-elite-which-one-fits-you', ['$2,850', '$3,450', '4.6 from 20', '4.4 from 51', '96% give five stars and 4% give one'], ['weparaguay', 'nomad-elite']],
+  ['weparaguay-or-paraguay-pathways-which-one-fits-you', ['$2,850', 'PYG 18,500,000', '5.0 from 26', 'Nothing upfront'], ['weparaguay', 'paraguay-pathways']],
+  ['weparaguay-or-nomad-elite-which-one-fits-you', ['$2,850', '$3,450', '9 in Gold'], ['weparaguay', 'nomad-elite']],
 ]) {
   const part = section(id), words = text(part);
   check(part, `no section #${id}`);
@@ -39,7 +39,7 @@ for (const [firm, ...parts] of [
 ]) for (const part of parts) check(row(firm).includes(part), `refusal table: ${firm} does not say "${part}"`);
 const words = text(html);
 check(/Paraguay Residents Trips:.*?Bank accounts: Offered as a service ?, no price published/.test(words), 'Paraguay Residents: its bank account service is missing');
-check(/Paraguay Resident No page found 5\.0, without a count/.test(words), "Paraguay Resident: its Google score is missing");
+check(/Paraguay Resident 5\.0, without a count/.test(words), "Paraguay Resident: its Google score is missing");
 for (const wrong of [/half once (it|the residency) is granted/i, /cheap quote/i, /It started from US companies/, /pay once you are (there|in Asunción)/]) check(!wrong.test(words), `the article still says ${wrong}`);
 // No payment split of our own.
 check(/Nomad Tax Help .*?Paid by then: What your written proposal says\./.test(rows.join(' ')), 'refusal table: our own payment line changed');

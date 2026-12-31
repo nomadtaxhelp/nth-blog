@@ -13,7 +13,8 @@ FIGURE = re.compile(r'<figure class="gv[\s\S]*?</figure>')
 FILES = {'papers': 'paraguay-residency-papers-in-order', 'trip': 'paraguay-residency-first-trip', 'income': 'paraguay-tax-income-inside-outside',
          'setup': 'us-llc-money-flow', 'years': 'paraguay-residency-year-by-year', 'cost': 'paraguay-residency-cost-by-step',
          'permits': 'paraguay-residence-permits-by-year', 'nationalities': 'paraguay-residence-permits-by-nationality', 'cedula': 'paraguay-cedula-papers-in-order',
-         'accounts': 'paraguay-bank-accounts-by-stage', 'clock': 'police-certificate-apostille-timeline'}
+         'accounts': 'paraguay-bank-accounts-by-stage', 'clock': 'police-certificate-apostille-timeline',
+         'path': 'paraguay-residency-first-two-years'}
 
 def words(figure):  # the same steps as in check-guide-visuals.mjs
     figure = re.sub(r'<a class="gv-save"[\s\S]*?</a>', '', figure)
@@ -30,11 +31,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
         file = file / 'index.html' if file.is_dir() else file
         route.fulfill(path=file) if route.request.url.startswith('http://build/blog/') and file.is_file() else route.abort()
     page.route('**/*', local)
-    for guide in sorted((ROOT / 'dist/client/posts').glob('*/index.html')):
+    # the main guide lives beside posts/, not in it (src/pages/paraguay-residency.mdx)
+    for guide in [*sorted((ROOT / 'dist/client/posts').glob('*/index.html')), ROOT / 'dist/client/paraguay-residency/index.html']:
         for found in FIGURE.findall(guide.read_text()):
             name = re.search(r'data-guide-visual="(\w+)"', found)[1]
             if name in record: record[name]['guides'].append(guide.parent.name); continue
-            page.goto(f'http://build/blog/posts/{guide.parent.name}', wait_until='load')
+            page.goto(f'http://build/blog/{guide.parent.relative_to(ROOT / "dist/client")}', wait_until='load')
             page.add_style_tag(content='.prose .gv{width:760px!important;margin:0!important;border-radius:0!important}.gv-save,.site-header,.offer-bar{display:none!important}')
             page.evaluate('document.fonts.ready')
             shot = pathlib.Path(tmp) / f'{name}.png'

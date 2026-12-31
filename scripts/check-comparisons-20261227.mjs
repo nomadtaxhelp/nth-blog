@@ -35,7 +35,7 @@ const pages = {
     [uae, client, trips, ...freelancer(80000), /60 days or less/, /0% on capital gains is for gains from outside Paraguay/],
     [/first 60 days free/, /stays 61 days or more/, /that never comes back/]],
   'dubai-vs-georgia-vs-paraguay-tax-residency': [
-    [uae, client, trips, ...freelancer(100000), /US\$21,150 to US\$22,750/, /electronic services, advertising and consulting are placed where the customer lives/],
+    [uae, client, trips, ...freelancer(100000), /from Europe come to US\$22,750/, /electronic services, advertising and consulting are placed where the customer lives/],
     [/Services to private people count in Georgia/, /you have until 1 January 2027/]],
   'easiest-countries-to-get-residency': [
     [uae, client, trips, /60 days or less/, /€3,880/, /legalisation/],
@@ -56,10 +56,10 @@ const pages = {
     [alone, withUs, total(2500, 2), trips, /Could a translator or a lawyer do the same job for less\?/, /don't need a translation/, /is our record so far/],
     [/can often save you that second trip/, /often needs its own trip/]],
   'paraguay-residency-pros-and-cons': [
-    [alone, withUs, trips, /US\$9,275/, /US\$15,090 to US\$15,890/, /US\$3,090/, /Up to 30 days after it still works, but with a fine/],
+    [alone, withUs, trips, /US\$9,275/, /US\$9,275 US\$15,890/, /US\$3,090/, /Up to 30 days after it still works, but with a fine/],
     [/US\$7,355/, /US\$2,450/, /only three months wide/, /Bank data will be shared/]],
   'paraguay-residency-providers-compared': [
-    [/With our team it['’]s one trip of about 4 to 7 days to set it up, then one visit a year/, /One to set it up, normally 4 to 7 days/, /\$7,350 to \$7,750/, /in writing after we have validated your documents/],
+    [/With our team it['’]s one trip of about 4 to 7 days to set it up, then one visit a year/, /One to set it up, normally 4 to 7 days/, /two years with us come to \$7,750/, /in writing after we have validated your documents/],
     [/One, normally of 4 to 7 days/]],
   'paraguay-vs-andorra-tax-residency': [
     [trips, /Monday to Friday between 12:30 and 13:00/, /with the personal tax worked out above/, /Short absences count as days in Andorra/],

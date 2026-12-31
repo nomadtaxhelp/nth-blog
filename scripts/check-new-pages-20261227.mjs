@@ -14,7 +14,7 @@ const read = (slug) => { const file = path.join(root, slug, 'index.html'); if (!
 
 const pages = {
   'paraguay-immigration-lawyer': {
-    says: ['has to be a registered lawyer', 'fifteen working days', 'Consulta sobre matrícula de abogado', 'is not a law firm and not a tax adviser', 'Ten working days', '$5,950', '$7 masterclass', 'over 500 clients in person over the course of 10 years'],
+    says: ['has to be a registered lawyer', 'fifteen working days', 'Consulta sobre matrícula de abogado', 'is not a law firm and not a tax adviser', 'Ten working days', '$5,950', '$7 masterclass'],
     links: ['pj.gov.py/contenido/1854', 'faolex.fao.org/docs/pdf/par174284.pdf', 'ley-n-6715-procedimientos-administrativos', 'gov.uk/government/publications/list-of-english-speaking-lawyers'],
   },
   'paraguay-residency-plan-b': {
@@ -26,7 +26,7 @@ const pages = {
     links: ['saps.gov.za', 'dirco.gov.za/legalisation-services', 'sars.gov.za/individuals/cease-to-be', 'resbank.co.za', 'dirco.gov.za/canberra/yellow-fever'],
   },
 };
-const never = [/—/, /\$67\b/, /24\/7/, /\b120 days\b/, /US\$7\b(?![,.]?\d)/, /guaranteed approval/i, /border run/i, /taxfreeparaguay/i];
+const never = [/—/, /\$67\b/, /24\/7/, /\b120 days\b/, /US\$7\b(?![,.]?\d)/, /guaranteed approval/i, /border run/i, /taxfreeparaguay/i, /500\+? clients|course of 10 years/i];
 
 for (const [slug, page] of Object.entries(pages)) {
   const html = read(slug);

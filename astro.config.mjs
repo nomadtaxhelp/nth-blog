@@ -22,7 +22,7 @@ const editorialDates = new Map([
   ['https://nomadtaxhelp.com/blog/category/us-llc', '2026-11-25'],
   ['https://nomadtaxhelp.com/blog/category/paraguay', '2026-11-25'],
   ['https://nomadtaxhelp.com/blog/category/tax-residency', '2026-11-25'],
-  ['https://nomadtaxhelp.com/blog/faq', '2026-12-27'],
+  ['https://nomadtaxhelp.com/blog/faq', '2026-12-31'],
   ['https://nomadtaxhelp.com/blog/glossary', '2026-12-27'],
 ]);
 const hubLatest = new Map();
@@ -41,7 +41,7 @@ for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))
 
 for (const [hub, date] of hubLatest) editorialDates.set(hub, date);
 editorialDates.set('https://nomadtaxhelp.com/blog/category/us-llc', '2026-12-27');
-editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-27');
+editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-31');
 
 // Topic pages with a curated reading path last changed when their guide text did.
 // Date each tag's reading text last changed (Changelog); other tags keep the launch date.
@@ -63,10 +63,10 @@ export default defineConfig({
   base: '/blog',
   trailingSlash: 'never',
   integrations: [mdx(), sitemap({
-    // The German and the Dutch page live at /de/... and /nl/..., so the main site's sitemap lists them.
+    // The German page, the Dutch page and the main Paraguay guide live outside /blog, so the main site's sitemap lists them.
     filter: (page) => {
       const tag = new URL(page).pathname.match(/^\/blog\/tag\/([^/]+)\/?$/)?.[1];
-      return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag) && !/\/blog\/(de|nl)\//.test(page);
+      return !page.endsWith('/blog/v2') && !page.endsWith('.xml') && !navigationOnly(tag) && !/\/blog\/((de|nl)\/|paraguay-residency\/?$)/.test(page);
     },
     serialize: (item) => ({ ...item, ...(drawingOf.has(item.url) ? { img: drawingOf.get(item.url) } : {}), ...(editorialDates.get(item.url) ? { lastmod: editorialDates.get(item.url) } : {}) }),
   }), profileCheck(), seoCheck(), indexNow()],

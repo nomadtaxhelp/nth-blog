@@ -15,9 +15,9 @@ const html = readFileSync(file, 'utf8');
 const words = text(html);
 const [, front, body] = readFileSync(path.resolve(import.meta.dirname, `../src/content/posts/${slug}.mdx`), 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
 
-for (const phrase of ['form 120', 'form 515', 'form 516', 'obligation 955', 'obligation 956', 'obligation 959', 'US$5,000 in a year', 'due in March 2027', 'PYG 80 million', '30 working days', '1.5% a month', 'up to 60 months', 'form 623', 'Until late 2021', 'income earned outside Paraguay is not taxed', '$1,400 to $1,800 a year', '$5,950', 'government fees included', 'one visit a year', 'US citizens or green-card holders']) fail(words.includes(phrase), `no longer says "${phrase}"`);
+for (const phrase of ['form 120', 'form 515', 'form 516', 'obligation 955', 'obligation 956', 'obligation 959', 'US$5,000 in a year', 'due in March 2027', 'PYG 80 million', '30 working days', '1.5% a month', 'up to 60 months', 'form 623', 'Until late 2021', 'income earned outside Paraguay is not taxed', '$1,800 a year', '$5,950', 'government fees included', 'one visit a year', 'US citizens or green-card holders']) fail(words.includes(phrase), `no longer says "${phrase}"`);
 for (const link of ['resolucion-general-n-38-20', 'resolucion-general-n-90-21', 'resolucion-general-n-69-20', 'resolucion-general-n-79-21-1', 'resolucion-general-n-13-19-anexo', 'n%C2%B0-47/26', 'n.%C2%B0-63/2026', 'n.%C2%B0-34/25', 'd-ley-n-6380-19', 'Ley+125-91.pdf', 'cambio-de-categoria-de-residente-temporal']) fail(html.includes(link), `no source link to ${link}`);
-for (const pattern of [/—/, /\$67\b/, /24\/7/, /\b120 days\b/, /two trips/i, /price (is )?going up/i, /guaranteed approval/i, /web\.archive\.org/]) fail(!pattern.test(front + body), `contains ${pattern}`);
+for (const pattern of [/—/, /\$67\b/, /24\/7/, /\b120 days\b/, /two trips/i, /\$1,400/, /price (is )?going up/i, /guaranteed approval/i, /web\.archive\.org/]) fail(!pattern.test(front + body), `contains ${pattern}`);
 
 // The due days: returns on 7 + 2 x digit, registers a day later (General Resolution 38/2020, Articles 3 and 6).
 for (let digit = 0; digit < 10; digit++) {

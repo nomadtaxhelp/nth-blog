@@ -20,6 +20,9 @@ const pages = Object.fromEntries(
     },
   ])
 );
+// The main Paraguay guide is a page of its own (src/pages/paraguay-residency.mdx), not a post.
+const { frontmatter: hub } = Object.values(import.meta.glob<{ frontmatter: { title: string; description: string } }>('../paraguay-residency.mdx', { eager: true }))[0];
+pages['paraguay-residency'] = { title: hub.title, description: hub.description, category: 'paraguay' };
 
 // OGImageRoute returns a Promise — must await before destructuring.
 const { getStaticPaths, GET } = await OGImageRoute({

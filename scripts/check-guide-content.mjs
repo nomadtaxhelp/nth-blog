@@ -13,16 +13,18 @@ const pages = Object.fromEntries(slugs.map((slug) => [slug, read(`posts/${slug}/
 // The guide's own words: from the start of the text to the topic links and sources that the template adds.
 const prose = (slug) => pages[slug].slice(pages[slug].indexOf('class="prose"')).split('<section class="mt-12"')[0];
 
-// One yearly cost of ours after year one, on every built page: $1,400 to $1,800. The one other range is WeParaguay's own
+// One yearly price of ours after year one, on every built page: $1,800, and no range (Fran, 31 Dec 2026). The one range is WeParaguay's own
 // estimate for its clients, and only in a sentence that names it (24 Dec 2026).
 const weParaguays = /WeParaguay says a simple case typically costs $/;
 const everyPage = readdirSync(root, { recursive: true }).filter((file) => /\.(html|md|txt|json)$/.test(file));
 for (const file of everyPage) {
   const words = text(read(file));
-  for (const { 0: found, index } of words.matchAll(/\$[\d,]+ to \$?[\d,]+ (a|per|each) year\b/g)) check(/^\$1,400 to \$1,800/.test(found) || (found === '$650 to $950 a year' && weParaguays.test(words.slice(0, index))), `${file}: another yearly figure, "${found}"`);
+  for (const { 0: found, index } of words.matchAll(/\$[\d,]+ to \$?[\d,]+ (a|per|each) year\b/g)) check(found === '$650 to $950 a year' && weParaguays.test(words.slice(0, index)), `${file}: another yearly figure, "${found}"`);
   check(!/1,775|go through it on a call/.test(words), `${file}: the old yearly cost`);
+  // The page data and the German and Dutch pages too, and every sum that was built on the low end of the old range.
+  for (const [old] of read(file).replace(/<[^>]+>/g, ' ').matchAll(/1[,.]400 ?(to|bis|tot|–|-) ?(US)?\$?1[,.]800|\$7,350 to|\$11,550|\$2,800 to \$3,600|\$13,350 to|\$14,855|US\$(21,150|15,090|5,050|13,200|3,320) to|£1,100 to|\$16,300 to/g)) check(false, `${file}: the old yearly range, "${old}"`);
 }
-for (const slug of ['paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'best-tax-residency-digital-nomads']) check(/\$1,400 to \$1,800 with our service/.test(text(prose(slug))), `${slug}: the table does not give the yearly cost for Paraguay`);
+for (const slug of ['paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'best-tax-residency-digital-nomads']) check(/(?<! to )\$1,800 with our service/.test(text(prose(slug))), `${slug}: the table does not give the yearly cost for Paraguay`);
 
 // Films: the words under four of them, and a film beside the step it explains.
 for (const slug of ['best-tax-residency-digital-nomads', 'paraguay-residency-banking', 'paraguay-residency-diy-vs-agency', 'paraguay-residency-us-llc']) {
