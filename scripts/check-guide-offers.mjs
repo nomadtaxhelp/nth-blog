@@ -15,7 +15,7 @@ const stories = {};
 for (const file of files) {
   const text = readFileSync(file, 'utf8');
   const name = path.relative(root, file);
-  if (/href="[^"]*\/call(?:[?#"])|nomadtaxhelp\.com\/call\b|\$67\b/.test(text.replace(/<script[\s\S]*?<\/script>/g, ''))) failures.push(`${name}: still sells the $67 call`);
+  if (/href="[^"]*\/call(?:[?#"])|nomadtaxhelp\.com\/call\b|\$67\b(?!,)/.test(text.replace(/<script[\s\S]*?<\/script>/g, ''))) failures.push(`${name}: still sells the $67 call`);
   if (!/posts\/(?!index\.html)[^/]+(\/index)?\.html$/.test(name) || /http-equiv="refresh"/.test(text)) continue;
   guides += 1;
   for (const place of ['end', 'sidebar', 'popup', 'header', 'bar', 'footer']) {

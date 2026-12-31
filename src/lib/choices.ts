@@ -23,7 +23,7 @@ const masterclassFirst = new Set([
   'leaving-the-netherlands-tax-residency', 'leaving-the-uk-tax-checklist', 'paraguay-crypto-tax-residency', 'paraguay-foreign-income-tax',
   'paraguay-vs-dubai-tax-residency', 'paraguay-vs-georgia-tax-residency', 'paraguay-vs-panama-tax-residency', 'portugal-nhr-replacement-2026',
   'paraguay-vs-andorra-tax-residency', 'paraguay-vs-malta-tax-residency', 'paraguay-vs-portugal-tax-residency',
-  'paraguay-vs-costa-rica-tax-residency', 'paraguay-vs-cyprus-tax-residency', 'paraguay-vs-malaysia-tax-residency', 'paraguay-vs-thailand-tax-residency',
+  'paraguay-vs-costa-rica-tax-residency', 'paraguay-vs-cyprus-tax-residency', 'paraguay-vs-malaysia-tax-residency', 'paraguay-vs-mexico-residency', 'paraguay-vs-thailand-tax-residency',
   'paraguay-vs-uruguay-tax-residency', 'paraguay-vs-dubai-for-british-expats', 'dubai-vs-georgia-vs-paraguay-tax-residency', 'alternatives-to-dubai-tax-residency',
   'easiest-countries-to-get-residency', 'easiest-residency-in-latin-america', 'low-tax-countries-for-uk-citizens', 'territorial-tax-countries',
   'tax-residency-without-living-there', 'perpetual-traveler-flag-theory', 'paraguay-crs-bank-reporting', 'paraguay-tax-residency-remote-employee',
