@@ -27,7 +27,7 @@ const usd = (n) => `$${n.toLocaleString('en-US')}`;
 const pages = {
   'paraguay-vs-portugal-tax-residency': [eur(irs(30000)), eur(later(80000)), eur(contributions(80000)), eur(80000 - later(80000) - contributions(80000)), about(paraguay(80000)), `about ${about(later(40000) + contributions(40000))} from the third year`, '€3,680 a month in 2026', 'eight months in total', 'within 60 days', '29 December 2025', 'seven years of legal residence'],
   'paraguay-vs-malta-tax-residency': [eur(malta(80000)), eur(0.1 * 80000), eur(malta(30000)), about(paraguay(80000)), '€42,000 a year', 'at least five months', 'four-year limit', '€35,000', 'From €700,000', 'more than 183 days in a year in any other single country', 'closed to EU citizens'],
-  'paraguay-vs-andorra-tax-residency': [eur(andorra(80000)), eur(12 * 146.99), eur(12 * 808.44), eur(andorra(80000) + 12 * 808.44), `About ${about(fiveYears)}`, `About ${about(50000 + fiveYears)}`, `${usd(5950 + 4 * 1400)} to ${usd(5950 + 4 * 1800)}`, '€1,000,000 invested', '€12,000 for each dependant', 'since 22 December 2025', '100 permits', '+376 872 056'],
+  'paraguay-vs-andorra-tax-residency': [eur(andorra(80000)), eur(12 * 146.99), eur(12 * 808.44), eur(andorra(80000) + 12 * 808.44), `About ${about(fiveYears)}`, `About ${about(50000 + fiveYears)}`, `after the first Total About ${about(50000 + fiveYears)}, or US$122,300 ${usd(5950 + 4 * 1800)}`, '€1,000,000 invested', '€12,000 for each dependant', 'since 22 December 2025', '100 permits', '+376 872 056'],
 };
 let links = 0;
 for (const [slug, figures] of Object.entries(pages)) {

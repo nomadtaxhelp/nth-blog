@@ -22,7 +22,7 @@ const editorialDates = new Map([
   ['https://nomadtaxhelp.com/blog/category/us-llc', '2026-11-25'],
   ['https://nomadtaxhelp.com/blog/category/paraguay', '2026-11-25'],
   ['https://nomadtaxhelp.com/blog/category/tax-residency', '2026-11-25'],
-  ['https://nomadtaxhelp.com/blog/faq', '2026-12-27'],
+  ['https://nomadtaxhelp.com/blog/faq', '2026-12-31'],
   ['https://nomadtaxhelp.com/blog/glossary', '2026-12-27'],
 ]);
 const hubLatest = new Map();
@@ -41,7 +41,7 @@ for (const name of readdirSync(new URL('./src/content/posts/', import.meta.url))
 
 for (const [hub, date] of hubLatest) editorialDates.set(hub, date);
 editorialDates.set('https://nomadtaxhelp.com/blog/category/us-llc', '2026-12-27');
-editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-27');
+editorialDates.set('https://nomadtaxhelp.com/blog/resources/compare-paraguay-residency-quotes', '2026-12-31');
 
 // Topic pages with a curated reading path last changed when their guide text did.
 // Date each tag's reading text last changed (Changelog); other tags keep the launch date.

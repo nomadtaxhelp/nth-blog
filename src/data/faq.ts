@@ -241,7 +241,7 @@ export const faqSections: FAQSection[] = [
       },
       {
         q: "What does it cost each year after the first?",
-        a: "About $1,400 to $1,800 a year with our team, for your lease renewal and accounting, including your US company’s filings. Your yearly trip comes on top. Permanent residence is a separate cost about two years in, and the government fee for it is the same PYG 2,926,925, about US$470.",
+        a: "$1,800 a year with our team, for your lease renewal and accounting, including your US company’s filings. Your yearly trip comes on top. Permanent residence is a separate cost about two years in, and the government fee for it is the same PYG 2,926,925, about US$470.",
         seeAlso: { url: "/blog/posts/maintaining-paraguay-residency", label: "What continues after the first year" },
       },
       {
