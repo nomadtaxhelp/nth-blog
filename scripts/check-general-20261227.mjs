@@ -62,7 +62,7 @@ const pages = {
   },
   about: { says: ['4 to 7 days in Paraguay', 'one trip to set it up, then one visit a year'], gone: ['4–7 days'] },
   resources: { says: ['which police certificate you need', 'doing it yourself and paying an agency'], gone: [] },
-  'resources/compare-paraguay-residency-quotes': { says: ['one trip to set it up, then one visit a year', 'before you pay a deposit', '$1,400 to $1,800 a year', 'if you pay by card'], gone: ['leaves out. The official fees are PYG'] },
+  'resources/compare-paraguay-residency-quotes': { says: ['one trip to set it up, then one visit a year', 'before you pay a deposit', 'From the second year it costs $1,800 a year', 'if you pay by card'], gone: ['leaves out. The official fees are PYG'] },
   'category/paraguay': { says: ['Prepare your Paraguay residency application', 'Download the document checklist'], gone: ['Guides on Paraguay tax residency: setup process'] },
   'category/tax-residency': { says: ['when a new one starts', 'the country you are leaving'], gone: ['How to establish, exit, and manage tax residency'] },
   'category/us-llc': { says: ['before the first sale'], gone: ['formation, banking, compliance, and tax treatment'] },

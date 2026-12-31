@@ -43,7 +43,7 @@ for (const { name, acceptedAnswer } of questions) check(text.includes(plain(name
 const headings = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(([, words]) => plain(words)).join(' | ');
 for (const part of [/what isn't it/, /Which route/, /What documents/, /step by step/, /cost/, /keep it/, /tax\?/, /who should skip it/, /old rules/, /yourself or get help/, /Sources/, /Frequently asked/]) check(part.test(headings), `no part on ${part}`);
 for (const fact of [
-  /PYG 2,926,925, about US\$470/, /US\$850 to US\$1,400/, /\$5,950, with the government fees for temporary residence included/, /\$1,400 to \$1,800, plus your yearly visit/, /\$1,800, with the government fee included/,
+  /PYG 2,926,925, about US\$470/, /US\$850 to US\$1,400/, /\$5,950, with the government fees for temporary residence included/, /(?<! to )\$1,800, plus your yearly visit/, /\$1,800, with the government fee included/,
   /One trip to set it up, then one visit a year/, /Normally three, counting the first yearly visit/, /4 to 7 days/, /2 to 4 months for the permit and 6 to 10 months for the ID card/,
   /0% personal income tax on income earned outside Paraguay/, /PYG 80 million/, /more than one year in a row outside Paraguay, and a permanent one after more than three/, /at most 24 months/, /set no number of days/,
   /US citizen or have a green card/, /100% approval rate so far/, /120% of your payment back/, /\$7 masterclass/,
