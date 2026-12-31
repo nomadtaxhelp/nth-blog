@@ -31,9 +31,9 @@ for (const cop of colombia) has(latin, `COP ${n(cop)}, about US$${n(cop / rate.C
 for (const ars of argentina) has(latin, `ARS ${n(ars)}, about US$${n(ars / rate.ARS)}`);
 for (const usd of ecuador) has(latin, `US$${n(usd)}`);
 has(latin, `ARS ${n(5 * 437000)}`);
-has(latin, `US$${n(83640 / rate.MXN)} a month`);
-has(latin, `US$${n(1394000 / rate.MXN)} in savings`);
-has(latin, `MXN 11,141, about US$${n(11141 / rate.MXN)}`);
+has(latin, `US$${n(79771 / rate.MXN)} a month`);
+has(latin, `US$${n(1344373 / rate.MXN)} in savings`);
+has(latin, `MXN 11,572, about US$${n(11572 / rate.MXN)}`);
 has(latin, `PYG 2,926,925, about US$${n(2926925 / rate.PYG)}`);
 has(latin, `ARS 100,000 or about US$${n(100000 / rate.ARS)}`);
 has(latin, `would have cleared by US$${n(1600 - Math.round(colombia[0] / rate.COP))}`);
@@ -75,7 +75,7 @@ check(/Paraguay No No No/.test(words[uk]), `${uk}: the pension table no longer s
 
 for (const slug of [latin, uk]) {
   check(!/—|–/.test(words[slug].split('general information, not tax or legal advice')[0]), `${slug}: a dash in the text`);
-  check(!/\$67|24\/7|120 days|taxfreeparaguay/i.test(words[slug]), `${slug}: a claim or offer we don't use`);
+  check(!/\$67(?!,)|24\/7|120 days|taxfreeparaguay/i.test(words[slug]), `${slug}: a claim or offer we don't use`);
   check(!/\b0% on (?!income from outside Paraguay)/i.test(words[slug]), `${slug}: a 0% that does not say "income from outside Paraguay"`);
   for (const [, href] of html[slug].slice(html[slug].indexOf('class="prose"')).matchAll(/href="\/blog\/posts\/([^"#?]+)/g)) {
     if (existsSync(path.join(root, `posts/${href}/index.html`))) continue;
