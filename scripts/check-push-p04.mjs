@@ -36,6 +36,7 @@ if (easiest) {
   for (const [local, currency, dollars, tolerance] of [[79771, 'MXN', 3980, 10], [1344373, 'MXN', 67100, 100], [11572, 'MXN', 577, 1], [1440, 'MYR', 344, 2], [2926925, 'PYG', 470, 2], [740, 'AED', 201, 1], [200, 'GEL', 77, 1], [30000, 'GEL', 11600, 20], [3001, 'EUR', 3200, 10]]) {
     check(near(local / perDollar[currency], dollars, tolerance) && easiest.includes(`US$${dollars.toLocaleString('en-US')}`), `easiest: ${local} ${currency} is not shown as US$${dollars}`);
   }
+  check(easiest.includes('US$88 for the visa') && !easiest.includes('US$56 for the visa'), "easiest: Mexico's visa fee since 1 January 2027");
   check(near((1286 * 14 * 2) / 12, 3001, 1) && easiest.includes('€3,001') && easiest.includes('€2,572'), "easiest: Spain's 2027 income figure");
   check(easiest.includes(`US$${(5200 * 12).toLocaleString('en-US')}`), "easiest: Tom's yearly salary");
   check(/One year, renewable for one more/.test(easiest) && /180 days in the country/.test(easiest) && !/wants 80 days/.test(easiest), 'easiest: how long Costa Rica lasts');

@@ -33,6 +33,7 @@ for (const usd of ecuador) has(latin, `US$${n(usd)}`);
 has(latin, `ARS ${n(5 * 437000)}`);
 has(latin, `US$${n(79771 / rate.MXN)} a month`);
 has(latin, `US$${n(1344373 / rate.MXN)} in savings`);
+has(latin, 'US$88 for the visa');
 has(latin, `MXN 11,572, about US$${n(11572 / rate.MXN)}`);
 has(latin, `PYG 2,926,925, about US$${n(2926925 / rate.PYG)}`);
 has(latin, `ARS 100,000 or about US$${n(100000 / rate.ARS)}`);
