@@ -21,7 +21,7 @@ for (const slug of ['easiest-countries-to-get-residency', 'paraguay-vs-cyprus-ta
   const source = readFileSync(path.resolve(import.meta.dirname, `../src/content/posts/${slug}.mdx`), 'utf8');
   check(html.match(/<meta name="description" content="([^"]*)"/)[1].replace(/&#39;/g, "'").length <= 165, `${slug}: the description is too long for Google`);
   check(!source.includes('\u2014'), `${slug}: an em dash`);
-  check(!/\$67\b|\/call\b|taxfreeparaguay|120 days|24\/7/.test(source), `${slug}: something we never put in a guide`);
+  check(!/\$67\b(?!,)|\/call\b|taxfreeparaguay|120 days|24\/7/.test(source), `${slug}: something we never put in a guide`);
   check(source.includes('](/4)') && source.includes('](/services)') && source.includes('$5,950'), `${slug}: the two offers are not both there`);
   check((source.match(/checked 24 December 2026/g) ?? []).length >= 20, `${slug}: fewer than 20 sources dated 24 December 2026`);
   for (const [, target] of source.matchAll(/\]\(\/blog\/posts\/([a-z0-9-]+)/g)) check(existsSync(path.join(root, 'posts', target, 'index.html')), `${slug}: links to a guide that does not exist (${target})`);
@@ -33,9 +33,10 @@ const easiest = pages['easiest-countries-to-get-residency'];
 if (easiest) {
   // Rates: European Central Bank and National Bank of Georgia, 23 and 24 Dec 2026; the dirham is pegged.
   const perDollar = { MXN: 21.4044 / 1.0678, MYR: 4.4527 / 1.0678, PYG: 6243, AED: 3.6725, GEL: 2.5843, EUR: 1 / 1.0678 };
-  for (const [local, currency, dollars, tolerance] of [[83640, 'MXN', 4170, 10], [1394000, 'MXN', 69500, 100], [11141, 'MXN', 556, 1], [1440, 'MYR', 344, 2], [2926925, 'PYG', 470, 2], [740, 'AED', 201, 1], [200, 'GEL', 77, 1], [30000, 'GEL', 11600, 20], [3001, 'EUR', 3200, 10]]) {
+  for (const [local, currency, dollars, tolerance] of [[79771, 'MXN', 3980, 10], [1344373, 'MXN', 67100, 100], [11572, 'MXN', 577, 1], [1440, 'MYR', 344, 2], [2926925, 'PYG', 470, 2], [740, 'AED', 201, 1], [200, 'GEL', 77, 1], [30000, 'GEL', 11600, 20], [3001, 'EUR', 3200, 10]]) {
     check(near(local / perDollar[currency], dollars, tolerance) && easiest.includes(`US$${dollars.toLocaleString('en-US')}`), `easiest: ${local} ${currency} is not shown as US$${dollars}`);
   }
+  check(easiest.includes('US$88 for the visa') && !easiest.includes('US$56 for the visa'), "easiest: Mexico's visa fee since 1 January 2027");
   check(near((1286 * 14 * 2) / 12, 3001, 1) && easiest.includes('€3,001') && easiest.includes('€2,572'), "easiest: Spain's 2027 income figure");
   check(easiest.includes(`US$${(5200 * 12).toLocaleString('en-US')}`), "easiest: Tom's yearly salary");
   check(/One year, renewable for one more/.test(easiest) && /180 days in the country/.test(easiest) && !/wants 80 days/.test(easiest), 'easiest: how long Costa Rica lasts');
