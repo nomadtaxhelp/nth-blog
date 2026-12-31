@@ -22,7 +22,7 @@ const has = (name, ...parts) => { for (const part of parts) check(words[name].in
 const rate = 6243;
 
 // Titles and headings match the searches; the addresses stay the same.
-const titles = { agencies: '22 Services and Prices', cost: 'Paraguay Residency Cost 2026', lawyer: 'Do You Need a Lawyer or an Agency for Paraguay Residency?', scams: 'Paraguay Residency Scams and Red Flags' };
+const titles = { agencies: '22 Services and Prices', cost: 'Paraguay Residency Cost 2027', lawyer: 'Do You Need a Lawyer or an Agency for Paraguay Residency?', scams: 'Paraguay Residency Scams and Red Flags' };
 for (const [name, title] of Object.entries(titles)) check((html[name].match(/<title>([^<]*)/)?.[1] ?? '').includes(title), `${slugs[name]}: the title lacks "${title}"`);
 check(/<h2[^>]*>\s*Which is the best Paraguay residency agency\?/.test(html.agencies), 'comparison: no heading for "best Paraguay residency agency"');
 
